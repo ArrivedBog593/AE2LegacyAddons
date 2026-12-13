@@ -1,0 +1,12 @@
+{
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2legacyaddons:item_hard_drive_1m",
+  "cell_disassembly_items": [
+    {
+      "id": "ae2legacyaddons:mega_item_hard_drive_housing"
+    },
+    {
+      "id": "ae2legacyaddons:cell_component_1m"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "ae2legacyaddons:cell_component_256m",
+    "h": "ae2legacyaddons:mega_fluid_cell_housing",
+    "n": "#c:ingots/netherite",
+    "q": "ae2:quartz_vibrant_glass",
+    "r": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "qrq",
+    "rcr",
+    "nhn"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:fluid_hard_drive_256m"
+  }
+}

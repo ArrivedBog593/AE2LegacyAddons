@@ -1,0 +1,46 @@
+package com.github.arrivedbog593.ae2legacyaddons.item.cell;
+
+import appeng.api.stacks.AEKeyType;
+import appeng.items.storage.StorageTier;
+import appeng.items.tools.powered.PortableCellItem;
+import appeng.menu.me.common.MEStorageMenu;
+import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.Objects;
+
+public class MEGAPortableCell extends PortableCellItem {
+    public MEGAPortableCell(
+            Properties props, StorageTier tier, AEKeyType keyType, MenuType<MEStorageMenu> menu, int defaultColour) {
+        super(
+                keyType,
+                18 + (keyType.equals(AEKeyType.items()) ? (tier.index() - 5) * 9 : 0),
+                menu,
+                tier,
+                props.stacksTo(1),
+                defaultColour);
+    }
+
+    @Override
+    public double getIdleDrain() {
+        return 1.0;
+    }
+
+    @Override
+    public Identifier getRecipeId() {
+        return MEGACells.makeId(
+                "cells/portable/" + Objects.requireNonNull(getRegistryName()).getPath());
+    }
+
+    @Override
+    public double getChargeRate(ItemStack stack) {
+        return super.getChargeRate(stack) * 2;
+    }
+
+    @Override
+    public double getAEMaxPower(ItemStack stack) {
+        return super.getAEMaxPower(stack) * 8;
+    }
+}

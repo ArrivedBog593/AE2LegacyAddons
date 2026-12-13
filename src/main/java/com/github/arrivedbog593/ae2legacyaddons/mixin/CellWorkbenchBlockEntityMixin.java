@@ -1,0 +1,21 @@
+package com.github.arrivedbog593.ae2legacyaddons.mixin;
+
+import appeng.blockentity.misc.CellWorkbenchBlockEntity;
+import appeng.util.inv.AppEngInternalInventory;
+import com.github.arrivedbog593.ae2legacyaddons.misc.CellWorkbenchHost;
+import net.minecraft.world.item.ItemStack;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@Mixin(CellWorkbenchBlockEntity.class)
+public abstract class CellWorkbenchBlockEntityMixin implements CellWorkbenchHost {
+    @Shadow
+    @Final
+    private AppEngInternalInventory cell;
+
+    @Override
+    public ItemStack mega$getContainedStack() {
+        return cell.getStackInSlot(0);
+    }
+}

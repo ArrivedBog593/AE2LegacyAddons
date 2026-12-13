@@ -1,7 +1,6 @@
 package com.github.arrivedbog593.ae2legacyaddons.client;
 
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
-import com.github.arrivedbog593.ae2legacyaddons.megacells.client.MEGACellsClient;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -11,5 +10,6 @@ import net.neoforged.fml.common.Mod;
 public final class AE2LegacyAddonsClient {
     public AE2LegacyAddonsClient(IEventBus modEventBus) {
         MEGACellsClient.init(modEventBus);
+        HardDrivesClient.init(modEventBus);
     }
 }

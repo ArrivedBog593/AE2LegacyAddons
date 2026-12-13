@@ -1,0 +1,222 @@
+{
+  "itemGroup.ae2legacyaddons.integration": "AE2 Legacy Addons: %s",
+
+  "_comment.megacells": "MEGA Cells",
+  "itemGroup.ae2legacyaddons.mega_cells": "AE2 Legacy Addons: MEGA Cells",
+
+  "block.ae2legacyaddons.sky_steel_block": "Bloque de acero del cielo",
+  "block.ae2legacyaddons.sky_bronze_block": "Bloque de bronce del cielo",
+
+  "block.ae2legacyaddons.mega_crafting_unit": "Unidad de fabricación MEGA",
+  "block.ae2legacyaddons.mega_crafting_accelerator": "Unidad de coprocesamiento de fabricación MEGA",
+  "gui.tooltips.ae2legacyaddons.AcceleratorThreads": "Proporciona 4 hilos de coprocesamiento por bloque.",
+  "block.ae2legacyaddons.mega_crafting_monitor": "Monitor de fabricación MEGA",
+
+  "block.ae2legacyaddons.1m_crafting_storage": "Almacenamiento de fabricación MEGA de 1M",
+  "block.ae2legacyaddons.4m_crafting_storage": "Almacenamiento de fabricación MEGA de 4M",
+  "block.ae2legacyaddons.16m_crafting_storage": "Almacenamiento de fabricación MEGA de 16M",
+  "block.ae2legacyaddons.64m_crafting_storage": "Almacenamiento de fabricación MEGA de 64M",
+  "block.ae2legacyaddons.256m_crafting_storage": "Almacenamiento de fabricación MEGA de 256M",
+
+  "block.ae2legacyaddons.mega_interface": "Interfaz MEGA",
+  "block.ae2legacyaddons.mega_pattern_provider": "Proveedor de patrones MEGA",
+  "gui.tooltips.ae2legacyaddons.ProcessingOnly": "Solo admite patrones de procesamiento.",
+
+  "block.ae2legacyaddons.mega_energy_cell": "Celda de energía superdensa",
+
+  "item.ae2legacyaddons.sky_steel_ingot": "Lingote de acero del cielo",
+  "item.ae2legacyaddons.sky_bronze_ingot": "Lingote de bronce del cielo",
+
+  "item.ae2legacyaddons.accumulation_processor_press": "Prensa de inscripción de acumulación",
+  "item.ae2legacyaddons.printed_accumulation_processor": "Circuito de acumulación impreso",
+  "item.ae2legacyaddons.accumulation_processor": "Procesador de acumulación",
+
+  "item.ae2legacyaddons.cell_component_1m": "Componente de almacenamiento MEGA de 1M",
+  "item.ae2legacyaddons.cell_component_4m": "Componente de almacenamiento MEGA de 4M",
+  "item.ae2legacyaddons.cell_component_16m": "Componente de almacenamiento MEGA de 16M",
+  "item.ae2legacyaddons.cell_component_64m": "Componente de almacenamiento MEGA de 64M",
+  "item.ae2legacyaddons.cell_component_256m": "Componente de almacenamiento MEGA de 256M",
+
+  "item.ae2legacyaddons.mega_item_cell_housing": "Carcasa de celda de objetos MEGA",
+  "item.ae2legacyaddons.mega_fluid_cell_housing": "Carcasa de celda de fluidos MEGA",
+
+  "item.ae2legacyaddons.item_storage_cell_1m": "Celda de almacenamiento de objetos MEGA de 1M",
+  "item.ae2legacyaddons.item_storage_cell_4m": "Celda de almacenamiento de objetos MEGA de 4M",
+  "item.ae2legacyaddons.item_storage_cell_16m": "Celda de almacenamiento de objetos MEGA de 16M",
+  "item.ae2legacyaddons.item_storage_cell_64m": "Celda de almacenamiento de objetos MEGA de 64M",
+  "item.ae2legacyaddons.item_storage_cell_256m": "Celda de almacenamiento de objetos MEGA de 256M",
+
+  "item.ae2legacyaddons.fluid_storage_cell_1m": "Celda de almacenamiento de fluidos MEGA de 1M",
+  "item.ae2legacyaddons.fluid_storage_cell_4m": "Celda de almacenamiento de fluidos MEGA de 4M",
+  "item.ae2legacyaddons.fluid_storage_cell_16m": "Celda de almacenamiento de fluidos MEGA de 16M",
+  "item.ae2legacyaddons.fluid_storage_cell_64m": "Celda de almacenamiento de fluidos MEGA de 64M",
+  "item.ae2legacyaddons.fluid_storage_cell_256m": "Celda de almacenamiento de fluidos MEGA de 256M",
+
+  "item.ae2legacyaddons.portable_item_cell_1m": "Celda de objetos portátil de 1M",
+  "item.ae2legacyaddons.portable_item_cell_4m": "Celda de objetos portátil de 4M",
+  "item.ae2legacyaddons.portable_item_cell_16m": "Celda de objetos portátil de 16M",
+  "item.ae2legacyaddons.portable_item_cell_64m": "Celda de objetos portátil de 64M",
+  "item.ae2legacyaddons.portable_item_cell_256m": "Celda de objetos portátil de 256M",
+
+  "item.ae2legacyaddons.portable_fluid_cell_1m": "Celda de fluidos portátil de 1M",
+  "item.ae2legacyaddons.portable_fluid_cell_4m": "Celda de fluidos portátil de 4M",
+  "item.ae2legacyaddons.portable_fluid_cell_16m": "Celda de fluidos portátil de 16M",
+  "item.ae2legacyaddons.portable_fluid_cell_64m": "Celda de fluidos portátil de 64M",
+  "item.ae2legacyaddons.portable_fluid_cell_256m": "Celda de fluidos portátil de 256M",
+
+  "item.ae2legacyaddons.bulk_cell_component": "Componente de almacenamiento MEGA a granel",
+  "item.ae2legacyaddons.bulk_item_cell": "Celda de almacenamiento de objetos MEGA a granel",
+  "gui.tooltips.ae2legacyaddons.Contains": "Contiene: %s",
+  "gui.tooltips.ae2legacyaddons.Quantity": "Cantidad: %s",
+  "gui.tooltips.ae2legacyaddons.Empty": "Vacío",
+  "gui.tooltips.ae2legacyaddons.PartitionedFor": "Repartido para: %s",
+  "gui.tooltips.ae2legacyaddons.NotPartitioned": "Sin repartir",
+  "gui.tooltips.ae2legacyaddons.MismatchedFilter": "¡El filtro no coincide! (%s)",
+  "gui.tooltips.ae2legacyaddons.Compression": "Compresión: %s",
+  "gui.tooltips.ae2legacyaddons.Enabled": "Activada",
+  "gui.tooltips.ae2legacyaddons.Disabled": "Desactivada",
+  "gui.tooltips.ae2legacyaddons.Cutoff": "Límite: %s",
+  "gui.tooltips.ae2legacyaddons.CompressionCutoff": "Límite de compresión a granel",
+  "gui.tooltips.ae2legacyaddons.TraceUnits": "Unidades residuales: %s (%s)",
+  "gui.tooltips.ae2legacyaddons.ContainsTraceUnits": "¡Contiene unidades residuales!",
+  "gui.tooltips.ae2legacyaddons.ALot": "Muchísimos.",
+  "item.ae2legacyaddons.compression_card": "Tarjeta de compresión",
+  "item.ae2legacyaddons.decompression_module": "Módulo de descompresión MEGA",
+
+  "item.ae2legacyaddons.cable_mega_interface": "Interfaz MEGA",
+  "item.ae2legacyaddons.cable_mega_pattern_provider": "Proveedor de patrones MEGA",
+
+  "item.ae2legacyaddons.greater_energy_card": "Tarjeta de energía superior",
+
+  "item.ae2legacyaddons.cell_dock": "Base de celdas ME",
+  "item.ae2legacyaddons.portable_cell_workbench": "Banco de trabajo de celdas portátil",
+  "gui.tooltips.ae2legacyaddons.WorkbenchCell": "Celda:",
+  "gui.tooltips.ae2legacyaddons.WorkbenchConfig": "Configuración:",
+
+  "gui.tooltips.ae2legacyaddons.NotInstalled": "%s no está instalado.",
+  "gui.tooltips.ae2legacyaddons.NotYetAvailable": "Aún no está disponible.",
+
+  "pack.ae2legacyaddons.ClassicCellColours": "MEGA: colores clásicos de celdas",
+  "pack.ae2legacyaddons.ClassicCellColoursDesc": "Los antiguos colores rojo-morado para los niveles de celdas de AE2 y MEGA.",
+
+  "_comment.megacells.appmek": "MEGA Cells: Applied Mekanistics integration (Mekanism chemicals)",
+  "block.ae2legacyaddons.sky_osmium_block": "Bloque de osmio del cielo",
+  "item.ae2legacyaddons.sky_osmium_ingot": "Lingote de osmio del cielo",
+
+  "item.ae2legacyaddons.mega_chemical_cell_housing": "Carcasa de celda de químicos MEGA",
+
+  "item.ae2legacyaddons.chemical_storage_cell_1m": "Celda de almacenamiento de químicos MEGA de 1M",
+  "item.ae2legacyaddons.chemical_storage_cell_4m": "Celda de almacenamiento de químicos MEGA de 4M",
+  "item.ae2legacyaddons.chemical_storage_cell_16m": "Celda de almacenamiento de químicos MEGA de 16M",
+  "item.ae2legacyaddons.chemical_storage_cell_64m": "Celda de almacenamiento de químicos MEGA de 64M",
+  "item.ae2legacyaddons.chemical_storage_cell_256m": "Celda de almacenamiento de químicos MEGA de 256M",
+
+  "item.ae2legacyaddons.portable_chemical_cell_1m": "Celda de químicos portátil de 1M",
+  "item.ae2legacyaddons.portable_chemical_cell_4m": "Celda de químicos portátil de 4M",
+  "item.ae2legacyaddons.portable_chemical_cell_16m": "Celda de químicos portátil de 16M",
+  "item.ae2legacyaddons.portable_chemical_cell_64m": "Celda de químicos portátil de 64M",
+  "item.ae2legacyaddons.portable_chemical_cell_256m": "Celda de químicos portátil de 256M",
+
+  "item.ae2legacyaddons.radioactive_cell_component": "Componente de almacenamiento MEGA radiactivo",
+  "item.ae2legacyaddons.radioactive_chemical_cell": "Celda de almacenamiento de químicos radiactivos MEGA",
+  "gui.tooltips.ae2legacyaddons.FilterChemicalUnsupported": "¡El químico del filtro no es compatible!",
+
+  "_comment.megacells.appbot": "MEGA Cells: Applied Botanics integration (Botania mana)",
+  "item.ae2legacyaddons.mega_mana_cell_housing": "Carcasa de celda de maná MEGA",
+
+  "item.ae2legacyaddons.mana_storage_cell_1m": "Celda de almacenamiento de maná MEGA de 1M",
+  "item.ae2legacyaddons.mana_storage_cell_4m": "Celda de almacenamiento de maná MEGA de 4M",
+  "item.ae2legacyaddons.mana_storage_cell_16m": "Celda de almacenamiento de maná MEGA de 16M",
+  "item.ae2legacyaddons.mana_storage_cell_64m": "Celda de almacenamiento de maná MEGA de 64M",
+  "item.ae2legacyaddons.mana_storage_cell_256m": "Celda de almacenamiento de maná MEGA de 256M",
+
+  "item.ae2legacyaddons.portable_mana_cell_1m": "Celda de maná portátil de 1M",
+  "item.ae2legacyaddons.portable_mana_cell_4m": "Celda de maná portátil de 4M",
+  "item.ae2legacyaddons.portable_mana_cell_16m": "Celda de maná portátil de 16M",
+  "item.ae2legacyaddons.portable_mana_cell_64m": "Celda de maná portátil de 64M",
+  "item.ae2legacyaddons.portable_mana_cell_256m": "Celda de maná portátil de 256M",
+
+  "_comment.megacells.appex": "MEGA Cells: Applied Experienced integration (experience)",
+  "item.ae2legacyaddons.mega_experience_cell_housing": "Carcasa de celda de experiencia MEGA",
+
+  "item.ae2legacyaddons.experience_storage_cell_1m": "Celda de almacenamiento de experiencia MEGA de 1M",
+  "item.ae2legacyaddons.experience_storage_cell_4m": "Celda de almacenamiento de experiencia MEGA de 4M",
+  "item.ae2legacyaddons.experience_storage_cell_16m": "Celda de almacenamiento de experiencia MEGA de 16M",
+  "item.ae2legacyaddons.experience_storage_cell_64m": "Celda de almacenamiento de experiencia MEGA de 64M",
+  "item.ae2legacyaddons.experience_storage_cell_256m": "Celda de almacenamiento de experiencia MEGA de 256M",
+
+  "item.ae2legacyaddons.portable_experience_cell_1m": "Celda de experiencia portátil de 1M",
+  "item.ae2legacyaddons.portable_experience_cell_4m": "Celda de experiencia portátil de 4M",
+  "item.ae2legacyaddons.portable_experience_cell_16m": "Celda de experiencia portátil de 16M",
+  "item.ae2legacyaddons.portable_experience_cell_64m": "Celda de experiencia portátil de 64M",
+  "item.ae2legacyaddons.portable_experience_cell_256m": "Celda de experiencia portátil de 256M",
+
+  "_comment.megacells.arseng": "MEGA Cells: Ars Énergistique integration (Ars Nouveau source)",
+  "item.ae2legacyaddons.mega_source_cell_housing": "Carcasa de celda de fuente MEGA",
+
+  "item.ae2legacyaddons.source_storage_cell_1m": "Celda de almacenamiento de fuente MEGA de 1M",
+  "item.ae2legacyaddons.source_storage_cell_4m": "Celda de almacenamiento de fuente MEGA de 4M",
+  "item.ae2legacyaddons.source_storage_cell_16m": "Celda de almacenamiento de fuente MEGA de 16M",
+  "item.ae2legacyaddons.source_storage_cell_64m": "Celda de almacenamiento de fuente MEGA de 64M",
+  "item.ae2legacyaddons.source_storage_cell_256m": "Celda de almacenamiento de fuente MEGA de 256M",
+
+  "item.ae2legacyaddons.portable_source_cell_1m": "Celda de fuente portátil de 1M",
+  "item.ae2legacyaddons.portable_source_cell_4m": "Celda de fuente portátil de 4M",
+  "item.ae2legacyaddons.portable_source_cell_16m": "Celda de fuente portátil de 16M",
+  "item.ae2legacyaddons.portable_source_cell_64m": "Celda de fuente portátil de 64M",
+  "item.ae2legacyaddons.portable_source_cell_256m": "Celda de fuente portátil de 256M",
+
+  "_comment.megacells.appsoul": "MEGA Cells: Applied Soul integration (souls)",
+  "item.ae2legacyaddons.mega_soul_cell_housing": "Carcasa de celda de almas MEGA",
+
+  "item.ae2legacyaddons.soul_storage_cell_1m": "Celda de almacenamiento de almas MEGA de 1M",
+  "item.ae2legacyaddons.soul_storage_cell_4m": "Celda de almacenamiento de almas MEGA de 4M",
+  "item.ae2legacyaddons.soul_storage_cell_16m": "Celda de almacenamiento de almas MEGA de 16M",
+  "item.ae2legacyaddons.soul_storage_cell_64m": "Celda de almacenamiento de almas MEGA de 64M",
+  "item.ae2legacyaddons.soul_storage_cell_256m": "Celda de almacenamiento de almas MEGA de 256M",
+
+  "_comment.megacells.appliede": "MEGA Cells: AppliedE integration (ProjectE EMC)",
+  "block.ae2legacyaddons.mega_emc_interface": "Interfaz de transmutación MEGA",
+  "item.ae2legacyaddons.cable_mega_emc_interface": "Interfaz de transmutación MEGA",
+
+  "_comment.harddrives": "Hard Drives (AE2 Things and AE2 MEGA Things)",
+  "itemGroup.ae2legacyaddons.ae2_things": "AE2 Legacy Addons: AE2 Things",
+  "item.ae2legacyaddons.item_hard_drive_housing": "Carcasa de disco duro de objetos ME",
+  "item.ae2legacyaddons.fluid_hard_drive_housing": "Carcasa de disco duro de fluidos ME",
+  "item.ae2legacyaddons.mega_item_hard_drive_housing": "Carcasa de disco duro de objetos MEGA",
+  "item.ae2legacyaddons.mega_fluid_hard_drive_housing": "Carcasa de disco duro de fluidos MEGA",
+
+  "item.ae2legacyaddons.item_hard_drive_1k": "Disco duro de objetos ME de 1k",
+  "item.ae2legacyaddons.item_hard_drive_4k": "Disco duro de objetos ME de 4k",
+  "item.ae2legacyaddons.item_hard_drive_16k": "Disco duro de objetos ME de 16k",
+  "item.ae2legacyaddons.item_hard_drive_64k": "Disco duro de objetos ME de 64k",
+  "item.ae2legacyaddons.item_hard_drive_256k": "Disco duro de objetos ME de 256k",
+
+  "item.ae2legacyaddons.fluid_hard_drive_1k": "Disco duro de fluidos ME de 1k",
+  "item.ae2legacyaddons.fluid_hard_drive_4k": "Disco duro de fluidos ME de 4k",
+  "item.ae2legacyaddons.fluid_hard_drive_16k": "Disco duro de fluidos ME de 16k",
+  "item.ae2legacyaddons.fluid_hard_drive_64k": "Disco duro de fluidos ME de 64k",
+  "item.ae2legacyaddons.fluid_hard_drive_256k": "Disco duro de fluidos ME de 256k",
+
+  "item.ae2legacyaddons.item_hard_drive_1m": "Disco duro de objetos MEGA de 1M",
+  "item.ae2legacyaddons.item_hard_drive_4m": "Disco duro de objetos MEGA de 4M",
+  "item.ae2legacyaddons.item_hard_drive_16m": "Disco duro de objetos MEGA de 16M",
+  "item.ae2legacyaddons.item_hard_drive_64m": "Disco duro de objetos MEGA de 64M",
+  "item.ae2legacyaddons.item_hard_drive_256m": "Disco duro de objetos MEGA de 256M",
+
+  "item.ae2legacyaddons.fluid_hard_drive_1m": "Disco duro de fluidos MEGA de 1M",
+  "item.ae2legacyaddons.fluid_hard_drive_4m": "Disco duro de fluidos MEGA de 4M",
+  "item.ae2legacyaddons.fluid_hard_drive_16m": "Disco duro de fluidos MEGA de 16M",
+  "item.ae2legacyaddons.fluid_hard_drive_64m": "Disco duro de fluidos MEGA de 64M",
+  "item.ae2legacyaddons.fluid_hard_drive_256m": "Disco duro de fluidos MEGA de 256M",
+  "gui.tooltips.ae2legacyaddons.HardDriveNoTypeLimit": "Admite cualquier cantidad de tipos",
+  "gui.tooltips.ae2legacyaddons.HardDriveStored": "Almacenado: %s de %s",
+  "gui.tooltips.ae2legacyaddons.HardDriveId": "ID del disco: %s",
+  "gui.ae2legacyaddons.HardDrives": "Discos duros",
+
+  "commands.ae2legacyaddons.harddrive.id.success": "ID de este disco duro: %s",
+  "commands.ae2legacyaddons.harddrive.id.empty": "Este disco duro está vacío, así que todavía no tiene ID",
+  "commands.ae2legacyaddons.harddrive.id.not_drive": "Sostén un disco duro en la mano principal",
+  "commands.ae2legacyaddons.harddrive.recover.success": "Se le ha dado a %s el disco duro %s",
+  "commands.ae2legacyaddons.harddrive.recover.unknown": "No existe ningún disco duro con el ID %s"
+}

@@ -43,3 +43,4 @@ replay_pid*
 
 # Local MCP config written by the IDE
 .mcp.json
+/.lib/

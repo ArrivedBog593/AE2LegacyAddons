@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8.5",
-  "package": "com.github.arrivedbog593.ae2legacyaddons.megacells.mixin",
+  "package": "com.github.arrivedbog593.ae2legacyaddons.mixin",
   "mixins": [
     "AbstractCraftingUnitBlockMixin",
     "CellWorkbenchBlockEntityMixin",

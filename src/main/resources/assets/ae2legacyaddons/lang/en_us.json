@@ -1,6 +1,8 @@
 {
+  "itemGroup.ae2legacyaddons.integration": "AE2 Legacy Addons: %s",
+
   "_comment.megacells": "MEGA Cells",
-  "gui.ae2legacyaddons.ModName": "MEGA Cells",
+  "itemGroup.ae2legacyaddons.mega_cells": "AE2 Legacy Addons: MEGA Cells",
 
   "block.ae2legacyaddons.sky_steel_block": "Sky Steel Block",
   "block.ae2legacyaddons.sky_bronze_block": "Sky Bronze Block",
@@ -175,5 +177,46 @@
 
   "_comment.megacells.appliede": "MEGA Cells: AppliedE integration (ProjectE EMC)",
   "block.ae2legacyaddons.mega_emc_interface": "MEGA Transmutation Interface",
-  "item.ae2legacyaddons.cable_mega_emc_interface": "MEGA Transmutation Interface"
+  "item.ae2legacyaddons.cable_mega_emc_interface": "MEGA Transmutation Interface",
+
+  "_comment.harddrives": "Hard Drives (AE2 Things and AE2 MEGA Things)",
+  "itemGroup.ae2legacyaddons.ae2_things": "AE2 Legacy Addons: AE2 Things",
+  "item.ae2legacyaddons.item_hard_drive_housing": "ME Item Hard Drive Housing",
+  "item.ae2legacyaddons.fluid_hard_drive_housing": "ME Fluid Hard Drive Housing",
+  "item.ae2legacyaddons.mega_item_hard_drive_housing": "MEGA Item Hard Drive Housing",
+  "item.ae2legacyaddons.mega_fluid_hard_drive_housing": "MEGA Fluid Hard Drive Housing",
+
+  "item.ae2legacyaddons.item_hard_drive_1k": "1K ME Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_4k": "4K ME Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_16k": "16K ME Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_64k": "64K ME Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_256k": "256K ME Item Hard Drive",
+
+  "item.ae2legacyaddons.fluid_hard_drive_1k": "1K ME Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_4k": "4K ME Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_16k": "16K ME Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_64k": "64K ME Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_256k": "256K ME Fluid Hard Drive",
+
+  "item.ae2legacyaddons.item_hard_drive_1m": "1M MEGA Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_4m": "4M MEGA Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_16m": "16M MEGA Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_64m": "64M MEGA Item Hard Drive",
+  "item.ae2legacyaddons.item_hard_drive_256m": "256M MEGA Item Hard Drive",
+
+  "item.ae2legacyaddons.fluid_hard_drive_1m": "1M MEGA Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_4m": "4M MEGA Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_16m": "16M MEGA Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_64m": "64M MEGA Fluid Hard Drive",
+  "item.ae2legacyaddons.fluid_hard_drive_256m": "256M MEGA Fluid Hard Drive",
+  "gui.tooltips.ae2legacyaddons.HardDriveNoTypeLimit": "Holds any number of types",
+  "gui.tooltips.ae2legacyaddons.HardDriveStored": "Stored: %s of %s",
+  "gui.tooltips.ae2legacyaddons.HardDriveId": "Drive ID: %s",
+  "gui.ae2legacyaddons.HardDrives": "Hard Drives",
+
+  "commands.ae2legacyaddons.harddrive.id.success": "This Hard Drive's ID: %s",
+  "commands.ae2legacyaddons.harddrive.id.empty": "This Hard Drive is empty, so it has no ID yet",
+  "commands.ae2legacyaddons.harddrive.id.not_drive": "Hold a Hard Drive in your main hand",
+  "commands.ae2legacyaddons.harddrive.recover.success": "Gave %s the Hard Drive %s",
+  "commands.ae2legacyaddons.harddrive.recover.unknown": "There is no Hard Drive with the ID %s"
 }

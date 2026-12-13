@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:mega_fluid_hard_drive_housing",
+    "ae2legacyaddons:cell_component_64m"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:fluid_hard_drive_64m"
+  }
+}

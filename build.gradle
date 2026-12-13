@@ -39,6 +39,15 @@ repositories {
             includeGroup('mekanism')
         }
     }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content {
+            includeGroup('mezz.jei')
+            // JEI's own config library, a dependency of JEI.
+            includeGroup('net.mezzdev.config')
+        }
+    }
     // Any mod published on CurseForge, as
     // curse.maven:<slug>-<project id>:<file id>.
     maven {
@@ -144,6 +153,10 @@ configurations {
 
 dependencies {
     implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+
+    // Recipe viewer for the dev runs only: AE2 brings its own JEI plugin, and
+    // MEGA's recipes are plain crafting or AE2 recipe types.
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Optional integrations (MEGA): compiled against, loaded in the dev runs
     // to test them, never required by the jar (see Addons#isLoaded).
