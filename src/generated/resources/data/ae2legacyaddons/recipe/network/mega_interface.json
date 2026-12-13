@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:interface",
+    "ae2legacyaddons:accumulation_processor"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mega_interface"
+  }
+}

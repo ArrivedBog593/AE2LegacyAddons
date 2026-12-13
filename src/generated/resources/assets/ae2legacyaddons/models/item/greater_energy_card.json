@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2legacyaddons:item/greater_energy_card"
+  }
+}

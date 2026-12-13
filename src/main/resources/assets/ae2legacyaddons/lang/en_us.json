@@ -1,0 +1,179 @@
+{
+  "_comment.megacells": "MEGA Cells",
+  "gui.ae2legacyaddons.ModName": "MEGA Cells",
+
+  "block.ae2legacyaddons.sky_steel_block": "Sky Steel Block",
+  "block.ae2legacyaddons.sky_bronze_block": "Sky Bronze Block",
+
+  "block.ae2legacyaddons.mega_crafting_unit": "MEGA Crafting Unit",
+  "block.ae2legacyaddons.mega_crafting_accelerator": "MEGA Crafting Co-Processing Unit",
+  "gui.tooltips.ae2legacyaddons.AcceleratorThreads": "Provides 4 co-processing threads per block.",
+  "block.ae2legacyaddons.mega_crafting_monitor": "MEGA Crafting Monitor",
+
+  "block.ae2legacyaddons.1m_crafting_storage": "1M MEGA Crafting Storage",
+  "block.ae2legacyaddons.4m_crafting_storage": "4M MEGA Crafting Storage",
+  "block.ae2legacyaddons.16m_crafting_storage": "16M MEGA Crafting Storage",
+  "block.ae2legacyaddons.64m_crafting_storage": "64M MEGA Crafting Storage",
+  "block.ae2legacyaddons.256m_crafting_storage": "256M MEGA Crafting Storage",
+
+  "block.ae2legacyaddons.mega_interface": "MEGA Interface",
+  "block.ae2legacyaddons.mega_pattern_provider": "MEGA Pattern Provider",
+  "gui.tooltips.ae2legacyaddons.ProcessingOnly": "Supports processing patterns only.",
+
+  "block.ae2legacyaddons.mega_energy_cell": "Superdense Energy Cell",
+
+  "item.ae2legacyaddons.sky_steel_ingot": "Sky Steel Ingot",
+  "item.ae2legacyaddons.sky_bronze_ingot": "Sky Bronze Ingot",
+
+  "item.ae2legacyaddons.accumulation_processor_press": "Inscriber Accumulation Press",
+  "item.ae2legacyaddons.printed_accumulation_processor": "Printed Accumulation Circuit",
+  "item.ae2legacyaddons.accumulation_processor": "Accumulation Processor",
+
+  "item.ae2legacyaddons.cell_component_1m": "1M MEGA Storage Component",
+  "item.ae2legacyaddons.cell_component_4m": "4M MEGA Storage Component",
+  "item.ae2legacyaddons.cell_component_16m": "16M MEGA Storage Component",
+  "item.ae2legacyaddons.cell_component_64m": "64M MEGA Storage Component",
+  "item.ae2legacyaddons.cell_component_256m": "256M MEGA Storage Component",
+
+  "item.ae2legacyaddons.mega_item_cell_housing": "MEGA Item Cell Housing",
+  "item.ae2legacyaddons.mega_fluid_cell_housing": "MEGA Fluid Cell Housing",
+
+  "item.ae2legacyaddons.item_storage_cell_1m": "1M MEGA Item Storage Cell",
+  "item.ae2legacyaddons.item_storage_cell_4m": "4M MEGA Item Storage Cell",
+  "item.ae2legacyaddons.item_storage_cell_16m": "16M MEGA Item Storage Cell",
+  "item.ae2legacyaddons.item_storage_cell_64m": "64M MEGA Item Storage Cell",
+  "item.ae2legacyaddons.item_storage_cell_256m": "256M MEGA Item Storage Cell",
+
+  "item.ae2legacyaddons.fluid_storage_cell_1m": "1M MEGA Fluid Storage Cell",
+  "item.ae2legacyaddons.fluid_storage_cell_4m": "4M MEGA Fluid Storage Cell",
+  "item.ae2legacyaddons.fluid_storage_cell_16m": "16M MEGA Fluid Storage Cell",
+  "item.ae2legacyaddons.fluid_storage_cell_64m": "64M MEGA Fluid Storage Cell",
+  "item.ae2legacyaddons.fluid_storage_cell_256m": "256M MEGA Fluid Storage Cell",
+
+  "item.ae2legacyaddons.portable_item_cell_1m": "1M Portable Item Cell",
+  "item.ae2legacyaddons.portable_item_cell_4m": "4M Portable Item Cell",
+  "item.ae2legacyaddons.portable_item_cell_16m": "16M Portable Item Cell",
+  "item.ae2legacyaddons.portable_item_cell_64m": "64M Portable Item Cell",
+  "item.ae2legacyaddons.portable_item_cell_256m": "256M Portable Item Cell",
+
+  "item.ae2legacyaddons.portable_fluid_cell_1m": "1M Portable Fluid Cell",
+  "item.ae2legacyaddons.portable_fluid_cell_4m": "4M Portable Fluid Cell",
+  "item.ae2legacyaddons.portable_fluid_cell_16m": "16M Portable Fluid Cell",
+  "item.ae2legacyaddons.portable_fluid_cell_64m": "64M Portable Fluid Cell",
+  "item.ae2legacyaddons.portable_fluid_cell_256m": "256M Portable Fluid Cell",
+
+  "item.ae2legacyaddons.bulk_cell_component": "MEGA Bulk Storage Component",
+  "item.ae2legacyaddons.bulk_item_cell": "MEGA Bulk Item Storage Cell",
+  "gui.tooltips.ae2legacyaddons.Contains": "Contains: %s",
+  "gui.tooltips.ae2legacyaddons.Quantity": "Quantity: %s",
+  "gui.tooltips.ae2legacyaddons.Empty": "Empty",
+  "gui.tooltips.ae2legacyaddons.PartitionedFor": "Partitioned for: %s",
+  "gui.tooltips.ae2legacyaddons.NotPartitioned": "Not Partitioned",
+  "gui.tooltips.ae2legacyaddons.MismatchedFilter": "Mismatched filter! (%s)",
+  "gui.tooltips.ae2legacyaddons.Compression": "Compression: %s",
+  "gui.tooltips.ae2legacyaddons.Enabled": "Enabled",
+  "gui.tooltips.ae2legacyaddons.Disabled": "Disabled",
+  "gui.tooltips.ae2legacyaddons.Cutoff": "Cutoff: %s",
+  "gui.tooltips.ae2legacyaddons.CompressionCutoff": "Bulk Compression Cutoff",
+  "gui.tooltips.ae2legacyaddons.TraceUnits": "Trace Units: %s (%s)",
+  "gui.tooltips.ae2legacyaddons.ContainsTraceUnits": "Contains trace units!",
+  "gui.tooltips.ae2legacyaddons.ALot": "A lot.",
+  "item.ae2legacyaddons.compression_card": "Compression Card",
+  "item.ae2legacyaddons.decompression_module": "MEGA Decompression Module",
+
+  "item.ae2legacyaddons.cable_mega_interface": "MEGA Interface",
+  "item.ae2legacyaddons.cable_mega_pattern_provider": "MEGA Pattern Provider",
+
+  "item.ae2legacyaddons.greater_energy_card": "Greater Energy Card",
+
+  "item.ae2legacyaddons.cell_dock": "ME Cell Dock",
+  "item.ae2legacyaddons.portable_cell_workbench": "Portable Cell Workbench",
+  "gui.tooltips.ae2legacyaddons.WorkbenchCell": "Cell:",
+  "gui.tooltips.ae2legacyaddons.WorkbenchConfig": "Config:",
+
+  "gui.tooltips.ae2legacyaddons.NotInstalled": "%s not installed.",
+  "gui.tooltips.ae2legacyaddons.NotYetAvailable": "Not yet available.",
+
+  "pack.ae2legacyaddons.ClassicCellColours": "MEGA: Classic Cell Colours",
+  "pack.ae2legacyaddons.ClassicCellColoursDesc": "Old red-purple colours for both AE2 and MEGA cell tiers.",
+
+  "_comment.megacells.appmek": "MEGA Cells: Applied Mekanistics integration (Mekanism chemicals)",
+  "block.ae2legacyaddons.sky_osmium_block": "Sky Osmium Block",
+  "item.ae2legacyaddons.sky_osmium_ingot": "Sky Osmium Ingot",
+
+  "item.ae2legacyaddons.mega_chemical_cell_housing": "MEGA Chemical Cell Housing",
+
+  "item.ae2legacyaddons.chemical_storage_cell_1m": "1M MEGA Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_4m": "4M MEGA Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_16m": "16M MEGA Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_64m": "64M MEGA Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_256m": "256M MEGA Chemical Storage Cell",
+
+  "item.ae2legacyaddons.portable_chemical_cell_1m": "1M Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_4m": "4M Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_16m": "16M Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_64m": "64M Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_256m": "256M Portable Chemical Cell",
+
+  "item.ae2legacyaddons.radioactive_cell_component": "MEGA Radioactive Storage Component",
+  "item.ae2legacyaddons.radioactive_chemical_cell": "MEGA Radioactive Chemical Storage Cell",
+  "gui.tooltips.ae2legacyaddons.FilterChemicalUnsupported": "Filter chemical unsupported!",
+
+  "_comment.megacells.appbot": "MEGA Cells: Applied Botanics integration (Botania mana)",
+  "item.ae2legacyaddons.mega_mana_cell_housing": "MEGA Mana Cell Housing",
+
+  "item.ae2legacyaddons.mana_storage_cell_1m": "1M MEGA Mana Storage Cell",
+  "item.ae2legacyaddons.mana_storage_cell_4m": "4M MEGA Mana Storage Cell",
+  "item.ae2legacyaddons.mana_storage_cell_16m": "16M MEGA Mana Storage Cell",
+  "item.ae2legacyaddons.mana_storage_cell_64m": "64M MEGA Mana Storage Cell",
+  "item.ae2legacyaddons.mana_storage_cell_256m": "256M MEGA Mana Storage Cell",
+
+  "item.ae2legacyaddons.portable_mana_cell_1m": "1M Portable Mana Cell",
+  "item.ae2legacyaddons.portable_mana_cell_4m": "4M Portable Mana Cell",
+  "item.ae2legacyaddons.portable_mana_cell_16m": "16M Portable Mana Cell",
+  "item.ae2legacyaddons.portable_mana_cell_64m": "64M Portable Mana Cell",
+  "item.ae2legacyaddons.portable_mana_cell_256m": "256M Portable Mana Cell",
+
+  "_comment.megacells.appex": "MEGA Cells: Applied Experienced integration (experience)",
+  "item.ae2legacyaddons.mega_experience_cell_housing": "MEGA Experience Cell Housing",
+
+  "item.ae2legacyaddons.experience_storage_cell_1m": "1M MEGA Experience Storage Cell",
+  "item.ae2legacyaddons.experience_storage_cell_4m": "4M MEGA Experience Storage Cell",
+  "item.ae2legacyaddons.experience_storage_cell_16m": "16M MEGA Experience Storage Cell",
+  "item.ae2legacyaddons.experience_storage_cell_64m": "64M MEGA Experience Storage Cell",
+  "item.ae2legacyaddons.experience_storage_cell_256m": "256M MEGA Experience Storage Cell",
+
+  "item.ae2legacyaddons.portable_experience_cell_1m": "1M Portable Experience Cell",
+  "item.ae2legacyaddons.portable_experience_cell_4m": "4M Portable Experience Cell",
+  "item.ae2legacyaddons.portable_experience_cell_16m": "16M Portable Experience Cell",
+  "item.ae2legacyaddons.portable_experience_cell_64m": "64M Portable Experience Cell",
+  "item.ae2legacyaddons.portable_experience_cell_256m": "256M Portable Experience Cell",
+
+  "_comment.megacells.arseng": "MEGA Cells: Ars Énergistique integration (Ars Nouveau source)",
+  "item.ae2legacyaddons.mega_source_cell_housing": "MEGA Source Cell Housing",
+
+  "item.ae2legacyaddons.source_storage_cell_1m": "1M MEGA Source Storage Cell",
+  "item.ae2legacyaddons.source_storage_cell_4m": "4M MEGA Source Storage Cell",
+  "item.ae2legacyaddons.source_storage_cell_16m": "16M MEGA Source Storage Cell",
+  "item.ae2legacyaddons.source_storage_cell_64m": "64M MEGA Source Storage Cell",
+  "item.ae2legacyaddons.source_storage_cell_256m": "256M MEGA Source Storage Cell",
+
+  "item.ae2legacyaddons.portable_source_cell_1m": "1M Portable Source Cell",
+  "item.ae2legacyaddons.portable_source_cell_4m": "4M Portable Source Cell",
+  "item.ae2legacyaddons.portable_source_cell_16m": "16M Portable Source Cell",
+  "item.ae2legacyaddons.portable_source_cell_64m": "64M Portable Source Cell",
+  "item.ae2legacyaddons.portable_source_cell_256m": "256M Portable Source Cell",
+
+  "_comment.megacells.appsoul": "MEGA Cells: Applied Soul integration (souls)",
+  "item.ae2legacyaddons.mega_soul_cell_housing": "MEGA Soul Cell Housing",
+
+  "item.ae2legacyaddons.soul_storage_cell_1m": "1M MEGA Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_4m": "4M MEGA Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_16m": "16M MEGA Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_64m": "64M MEGA Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_256m": "256M MEGA Soul Storage Cell",
+
+  "_comment.megacells.appliede": "MEGA Cells: AppliedE integration (ProjectE EMC)",
+  "block.ae2legacyaddons.mega_emc_interface": "MEGA Transmutation Interface",
+  "item.ae2legacyaddons.cable_mega_emc_interface": "MEGA Transmutation Interface"
+}

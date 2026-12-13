@@ -1,0 +1,13 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// Must match the folder's name: IntelliJ names the root module after this,
+// and one that differs from the folder is shown with the name in brackets.
+rootProject.name = 'AE2LegacyAddons'

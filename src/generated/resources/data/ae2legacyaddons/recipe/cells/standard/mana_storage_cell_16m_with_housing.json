@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "appbot"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:mega_mana_cell_housing",
+    "ae2legacyaddons:cell_component_16m"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mana_storage_cell_16m"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "ae2legacyaddons:block/crafting/unit",
+    "east": "ae2legacyaddons:block/crafting/unit",
+    "north": "ae2legacyaddons:block/crafting/monitor",
+    "particle": "ae2legacyaddons:block/crafting/monitor",
+    "south": "ae2legacyaddons:block/crafting/unit",
+    "up": "ae2legacyaddons:block/crafting/unit",
+    "west": "ae2legacyaddons:block/crafting/unit"
+  }
+}

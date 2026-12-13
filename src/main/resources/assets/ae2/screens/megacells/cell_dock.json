@@ -1,0 +1,14 @@
+{
+  "includes": ["../me_chest.json"],
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "item.ae2legacyaddons.cell_dock"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

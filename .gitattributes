@@ -1,0 +1,17 @@
+# Text is stored with LF in the repository and checked out however the
+# platform prefers (CRLF on Windows with core.autocrlf).
+* text=auto
+
+# Shell scripts break with CRLF: the wrapper script and scripts/ stay LF
+# everywhere, and the Windows one stays CRLF.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.jar binary
+*.png binary
+
+# The data generators write LF on every platform: checked out as CRLF, their
+# output would show as changed after every run when only line endings
+# differ. As in the NeoForge MDK.
+**/src/generated/**/*.json text eol=lf

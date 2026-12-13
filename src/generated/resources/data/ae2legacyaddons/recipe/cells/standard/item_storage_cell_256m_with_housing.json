@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:mega_item_cell_housing",
+    "ae2legacyaddons:cell_component_256m"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:item_storage_cell_256m"
+  }
+}

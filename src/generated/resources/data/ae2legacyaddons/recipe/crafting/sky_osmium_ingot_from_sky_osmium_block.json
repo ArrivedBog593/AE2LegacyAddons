@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:sky_osmium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "ae2legacyaddons:sky_osmium_ingot"
+  }
+}

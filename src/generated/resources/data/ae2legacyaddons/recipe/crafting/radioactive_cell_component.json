@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "appmek"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "ae2:sky_dust",
+    "b": "ae2legacyaddons:accumulation_processor",
+    "c": "mekanism:radioactive_waste_barrel",
+    "d": "ae2:quartz_vibrant_glass",
+    "e": "ae2:cell_component_256k"
+  },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aea"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:radioactive_cell_component"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "ae2:quartz_vibrant_glass",
+    "b": "ae2:sky_dust",
+    "c": "ae2legacyaddons:cell_component_1m",
+    "d": "#c:ingots/sky_bronze"
+  },
+  "pattern": [
+    "aba",
+    "bcb",
+    "ddd"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:fluid_storage_cell_1m"
+  }
+}

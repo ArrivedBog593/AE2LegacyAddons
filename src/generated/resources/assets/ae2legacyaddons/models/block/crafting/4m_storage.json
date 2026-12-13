@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ae2legacyaddons:block/crafting/4m_storage"
+  }
+}

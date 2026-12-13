@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ae2legacyaddons:block/crafting/4m_storage"
+    },
+    "formed=true": {
+      "type": "ae2legacyaddons:crafting_cube",
+      "unit_type": "4m_storage"
+    }
+  }
+}

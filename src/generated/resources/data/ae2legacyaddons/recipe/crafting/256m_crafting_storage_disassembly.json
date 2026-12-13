@@ -1,0 +1,5 @@
+{
+  "type": "ae2:crafting_unit_transform",
+  "upgrade_item": "ae2legacyaddons:cell_component_256m",
+  "upgraded_block": "ae2legacyaddons:256m_crafting_storage"
+}

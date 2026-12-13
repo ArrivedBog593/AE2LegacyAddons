@@ -1,0 +1,18 @@
+{
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2legacyaddons:portable_item_cell_64m",
+  "cell_disassembly_items": [
+    {
+      "id": "ae2legacyaddons:cell_component_64m"
+    },
+    {
+      "id": "ae2legacyaddons:mega_item_cell_housing"
+    },
+    {
+      "id": "ae2:me_chest"
+    },
+    {
+      "id": "ae2:dense_energy_cell"
+    }
+  ]
+}
