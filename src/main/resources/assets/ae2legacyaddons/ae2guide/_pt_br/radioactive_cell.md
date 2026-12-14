@@ -14,8 +14,8 @@ item_ids:
 # MEGA Cells: Célula de Químico Radioativo
 
 Como parte de sua ampla integração entre add-ons, o MEGA apresenta uma segunda célula especializada, exclusiva para jogadores que também usam
-o *Mekanism* e o add-on ***Applied Mekanistics***. Se você não estiver usando nenhum deles e as receitas abaixo estiverem
-com erro, pode ignorar esta página com segurança e fingir que esta célula não existe.
+o *Mekanism* e o add-on ***Applied Mekanistics***. Se você não estiver usando nenhum deles, as receitas abaixo não aparecerão e você
+pode ignorar esta página com segurança e fingir que esta célula não existe.
 
 ## Célula de Químico Radioativo
 
@@ -31,8 +31,8 @@ químico que seja *radioativo*, o que no Mekanism inclui principalmente *Lixo Nu
 A Célula Radioativa, claro, armazena apenas os químicos mencionados.
 
 <Row>
-  <RecipeFor id="radioactive_cell_component" />
-  <RecipeFor id="radioactive_chemical_cell" />
+  <RecipeFor id="radioactive_cell_component" fallbackText="" />
+  <RecipeFor id="radioactive_chemical_cell" fallbackText="" />
 </Row>
 
 A Célula Radioativa não é tão diferente da <ItemLink id="ae2legacyaddons:bulk_item_cell" />, pois só pode armazenar

@@ -22,8 +22,7 @@ import com.github.arrivedbog593.ae2legacyaddons.item.cell.PortableCellWorkbenchI
 import com.github.arrivedbog593.ae2legacyaddons.item.part.CellDockPart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.DecompressionModulePart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAInterfacePart;
-import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAPatternProviderPartItem;
-import net.minecraft.util.Util;
+import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAPatternProviderPart;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
@@ -112,7 +111,7 @@ public final class MEGAItems {
     public static final ItemDefinition<UpgradeCardItem> COMPRESSION_CARD = item("Compression Card", "compression_card", UpgradeCardItem::new);
     public static final ItemDefinition<PartItem<DecompressionModulePart>> DECOMPRESSION_MODULE = part("MEGA Decompression Module", "decompression_module", DecompressionModulePart.class, DecompressionModulePart::new);
     public static final ItemDefinition<PartItem<MEGAInterfacePart>> MEGA_INTERFACE = part("MEGA Interface", "cable_mega_interface", MEGAInterfacePart.class, MEGAInterfacePart::new);
-    public static final ItemDefinition<MEGAPatternProviderPartItem> MEGA_PATTERN_PROVIDER = Util.make(() -> item("MEGA Pattern Provider", "cable_mega_pattern_provider", MEGAPatternProviderPartItem::new));
+    public static final ItemDefinition<PartItem<MEGAPatternProviderPart>> MEGA_PATTERN_PROVIDER = part("MEGA Pattern Provider", "cable_mega_pattern_provider", MEGAPatternProviderPart.class, MEGAPatternProviderPart::new);
 
     public static final ItemDefinition<PartItem<CellDockPart>> CELL_DOCK = part("ME Cell Dock", "cell_dock", CellDockPart.class, CellDockPart::new);
     public static final ItemDefinition<PortableCellWorkbenchItem> PORTABLE_CELL_WORKBENCH = item("Portable Cell Workbench", "portable_cell_workbench", PortableCellWorkbenchItem::new);

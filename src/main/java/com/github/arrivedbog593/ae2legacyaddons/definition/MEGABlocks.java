@@ -14,7 +14,6 @@ import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGACraftingUnitType;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAInterfaceBlock;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAPatternProviderBlock;
-import com.github.arrivedbog593.ae2legacyaddons.block.MEGAPatternProviderBlockItem;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationBlock;
 import net.minecraft.network.chat.Component;
@@ -141,7 +140,7 @@ public final class MEGABlocks {
             "MEGA Pattern Provider",
             "mega_pattern_provider",
             MEGAPatternProviderBlock::new,
-            MEGAPatternProviderBlockItem::new);
+            AEBaseBlockItem::new);
 
     public static final BlockDefinition<?> MEGA_EMC_INTERFACE = integration(
             block(

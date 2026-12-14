@@ -82,6 +82,23 @@ sourceSets {
         runtimeClasspath += sourceSets.main.runtimeClasspath.filter { !it.name.startsWith('modern-mekanism-') } +
                 sourceSets.main.output
     }
+    // No sources: only the classpath of runClientWithoutMekanism, the mod's
+    // without Mekanism and Mekanism Generators.
+    withoutMekanism {
+        runtimeClasspath += sourceSets.main.runtimeClasspath.filter { !it.name.startsWith('modern-mekanism-') } +
+                sourceSets.main.output
+    }
+}
+
+// For the client runs.
+def guideFromSources = { run ->
+    // The AE2 guide reads our pages straight from the sources, so they
+    // reload while the game runs.
+    run.systemProperty 'guideme.ae2.guide.sources', file("src/main/resources/assets/${modId}/ae2guide").absolutePath
+    run.systemProperty 'guideme.ae2.guide.sourcesNamespace', modId
+    // On reaching the title screen, check every page of the AE2 guide
+    // (ours included) and log broken links, items and recipes.
+    run.systemProperty 'guideme.validateAtStartup', 'ae2:guide'
 }
 
 neoForge {
@@ -105,13 +122,17 @@ neoForge {
         client {
             client()
             gameDirectory = file("run/${minecraft_version}/client")
-            // The AE2 guide reads our pages straight from the sources, so they
-            // reload while the game runs.
-            systemProperty 'guideme.ae2.guide.sources', file("src/main/resources/assets/${modId}/ae2guide").absolutePath
-            systemProperty 'guideme.ae2.guide.sourcesNamespace', modId
-            // On reaching the title screen, check every page of the AE2 guide
-            // (ours included) and log broken links, items and recipes.
-            systemProperty 'guideme.validateAtStartup', 'ae2:guide'
+            guideFromSources(it)
+        }
+
+        // The client without Mekanism, to test the mod without it. Its own
+        // game directory: opening a world made with Mekanism without it
+        // deletes its Mekanism blocks and chemicals.
+        clientWithoutMekanism {
+            client()
+            sourceSet = sourceSets.withoutMekanism
+            gameDirectory = file("run/${minecraft_version}/client-without-mekanism")
+            guideFromSources(it)
         }
 
         // To join from the client run, set online-mode=false in its
@@ -166,6 +187,8 @@ dependencies {
     // runtime, see MekanismClientIntegration).
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // Block info overlay for the dev runs (AE2 ships a Jade plugin of its own).
+    localRuntime "maven.modrinth:jade:${jade_version}"
 
     // Optional integrations (MEGA): compiled against, loaded in the dev runs
     // to test them, never required by the jar (see Addons#isLoaded).
@@ -179,6 +202,7 @@ dependencies {
     localRuntime "maven.modrinth:experiencelib:${experiencelib_version}"
 
     // Chemicals (our Applied Mekanistics): Modern Mekanism, see gradle.properties.
+    // runClientWithoutMekanism leaves both out, to test the mod without it.
     compileOnly "curse.maven:modern-mekanism-1850483:${mekanism_file}"
     localRuntime "curse.maven:modern-mekanism-1850483:${mekanism_file}"
     localRuntime "curse.maven:modern-mekanism-generators-1850538:${mekanism_generators_file}"

@@ -110,8 +110,8 @@ from AE2's, and the MEGA housings from [MEGA's](mega_cells.md).
 With *Mekanism*, the chemical housings come from the [chemical cell housings](appmek.md):
 
 <Row>
-  <RecipeFor id="chemical_hard_drive_housing" />
-  <RecipeFor id="mega_chemical_hard_drive_housing" />
+  <RecipeFor id="chemical_hard_drive_housing" fallbackText="" />
+  <RecipeFor id="mega_chemical_hard_drive_housing" fallbackText="" />
 </Row>
 
 As with storage cells, the drive itself can be crafted either from scratch or by adding a storage component to its

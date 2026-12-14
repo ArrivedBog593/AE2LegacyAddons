@@ -32,7 +32,7 @@ item_ids:
 </Row>
 
 With *Mekanism* installed, the ME network handles its **chemicals** alongside items and fluids, as the *Applied
-Mekanistics* add-on did. Without Mekanism, everything on this page is unavailable and its recipes show as errors.
+Mekanistics* add-on did. Without Mekanism, everything on this page is unavailable and its recipes are not shown.
 
 Chemicals are measured like fluids, in buckets and millibuckets, and go everywhere fluids go:
 
@@ -54,15 +54,15 @@ Chemical storage cells hold up to 5 different chemicals each, in the same tiers 
 [Radioactive Chemical Cell](radioactive_cell.md).
 
 <Row>
-  <RecipeFor id="chemical_cell_housing" />
-  <RecipeFor id="chemical_storage_cell_1k" />
+  <RecipeFor id="chemical_cell_housing" fallbackText="" />
+  <RecipeFor id="chemical_storage_cell_1k" fallbackText="" />
 </Row>
 
 The **portable chemical cells** work like AE2's portable cells, with a terminal of their own.
 
 <Row>
   <ItemImage id="portable_chemical_cell_1k" scale="3" />
-  <RecipeFor id="portable_chemical_cell_1k" />
+  <RecipeFor id="portable_chemical_cell_1k" fallbackText="" />
 </Row>
 
 Higher capacities come with MEGA's chemical cells, from 1M to 256M, and with the chemical
@@ -78,6 +78,6 @@ tanks.
 
 ## QIO
 
-A <ItemLink id="ae2:storage_bus" /> placed against the front of a Mekanism QIO Dashboard reaches the items of the
+A <ItemLink id="ae2:storage_bus" /> placed against any face of a Mekanism QIO Dashboard reaches the items of the
 dashboard's QIO frequency. If the dashboard is not public, the player who placed the storage bus must be allowed to use
 it.

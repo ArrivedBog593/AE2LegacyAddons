@@ -74,8 +74,8 @@ em todo o seu multiblock de CPU.
 
 Servindo como um companheiro para o <ItemLink id="ae2:pattern_provider" />, o **Fornecedor de Padrões MEGA** mantém a
 tendência de fornecer variantes maiores de dispositivos AE2 apropriados, dobrando a capacidade de padrões, permitindo um total de
-18 padrões a serem armazenados e manuseados por ele. Isso, no entanto, vem com a desvantagem de só poder armazenar
-[**padrões de processamento**](ae2:items-blocks-machines/patterns.md), então não funcionará muito bem com o
+18 padrões a serem armazenados e manuseados por ele. Assim como o normal, aceita qualquer tipo de
+[padrão](ae2:items-blocks-machines/patterns.md), incluindo padrões de fabricação para o
 <ItemLink id="ae2:molecular_assembler" />.
 
 <Row>

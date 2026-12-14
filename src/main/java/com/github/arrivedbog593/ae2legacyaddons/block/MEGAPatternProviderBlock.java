@@ -5,14 +5,11 @@ import appeng.block.AEBaseBlock;
 import appeng.block.AEBaseEntityBlock;
 import appeng.block.crafting.PatternProviderBlock;
 import appeng.block.crafting.PushDirection;
-import appeng.core.definitions.AEItems;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.menu.locator.MenuLocators;
 import appeng.util.InteractionUtil;
 import appeng.util.Platform;
-import appeng.util.inv.AppEngInternalInventory;
-import appeng.util.inv.filter.AEItemDefinitionFilter;
 import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAPatternProviderBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,10 +38,7 @@ public class MEGAPatternProviderBlock extends AEBaseEntityBlock<MEGAPatternProvi
     }
 
     public static PatternProviderLogic createLogic(IManagedGridNode mainNode, PatternProviderLogicHost host) {
-        var logic = new PatternProviderLogic(mainNode, host, 18);
-        var filter = new AEItemDefinitionFilter(AEItems.PROCESSING_PATTERN);
-        ((AppEngInternalInventory) logic.getPatternInv()).setFilter(filter);
-        return logic;
+        return new PatternProviderLogic(mainNode, host, 18);
     }
 
     @Override

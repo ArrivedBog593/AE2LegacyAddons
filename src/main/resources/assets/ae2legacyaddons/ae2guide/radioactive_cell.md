@@ -14,7 +14,7 @@ item_ids:
 # MEGA Cells: Radioactive Chemical Cell
 
 As part of its wider cross-add-on integration, MEGA features a second specialised cell exclusive to players also using
-*Mekanism*. If you're not using it and the recipes below are errored out instead, you can safely ignore this page and
+*Mekanism*. If you're not using it, the recipes below won't show up, and you can safely ignore this page and
 pretend this cell doesn't exist.
 
 ## Radioactive Chemical Cell
@@ -31,8 +31,8 @@ regular chemical cells, one might have noticed that these come with a caveat: th
 Cell, of course, stores nothing *but* the aforementioned chemicals.
 
 <Row>
-  <RecipeFor id="radioactive_cell_component" />
-  <RecipeFor id="radioactive_chemical_cell" />
+  <RecipeFor id="radioactive_cell_component" fallbackText="" />
+  <RecipeFor id="radioactive_chemical_cell" fallbackText="" />
 </Row>
 
 The Radioactive Cell is not too dissimilar to the <ItemLink id="ae2legacyaddons:bulk_item_cell" /> in that it can only store

@@ -69,9 +69,8 @@ item_ids:
 </Row>
 
 **MEGA样板供应器**可协同<ItemLink id="ae2:pattern_provider" />运作；同时，为顺应提供大容量好用AE2设备的潮流，它的样板容量
-是标准供应器的两倍，也即可存储并处理18个样板。然而，它也因此进行了功能上的取舍——它只接受
-[**处理样板**](ae2:items-blocks-machines/patterns.md)。也就是说，它不太能和<ItemLink id="ae2:molecular_assembler" />一起
-运作。
+是标准供应器的两倍，也即可存储并处理18个样板。与标准供应器一样，它接受任何种类的
+[样板](ae2:items-blocks-machines/patterns.md)，包括供<ItemLink id="ae2:molecular_assembler" />使用的合成样板。
 
 <Row>
   <RecipeFor id="mega_pattern_provider" />

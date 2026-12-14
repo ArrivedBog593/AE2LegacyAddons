@@ -14,7 +14,7 @@ item_ids:
 # MEGA Cells: Celda de químicos radiactivos
 
 Como parte de su integración más amplia con otros complementos, MEGA incluye una segunda celda especializada, exclusiva
-para quienes también usen *Mekanism*. Si no lo usas y las recetas de abajo aparecen con error, puedes ignorar esta
+para quienes también usen *Mekanism*. Si no lo usas, las recetas de abajo no aparecerán y puedes ignorar esta
 página y hacer como si esta celda no existiera.
 
 ## Celda de químicos radiactivos
@@ -31,8 +31,8 @@ almacenan ningún químico *radiactivo*, que en Mekanism incluye principalmente 
 el *plutonio*. La celda radiactiva, por supuesto, no almacena *nada más* que esos químicos.
 
 <Row>
-  <RecipeFor id="radioactive_cell_component" />
-  <RecipeFor id="radioactive_chemical_cell" />
+  <RecipeFor id="radioactive_cell_component" fallbackText="" />
+  <RecipeFor id="radioactive_chemical_cell" fallbackText="" />
 </Row>
 
 La celda radiactiva se parece bastante a la <ItemLink id="ae2legacyaddons:bulk_item_cell" /> en que solo puede almacenar

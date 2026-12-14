@@ -32,7 +32,7 @@ item_ids:
 </Row>
 
 Con *Mekanism* instalado, la red ME maneja sus **químicos** junto a los objetos y los fluidos, como hacía el complemento
-*Applied Mekanistics*. Sin Mekanism, todo lo de esta página no está disponible y sus recetas aparecen con error.
+*Applied Mekanistics*. Sin Mekanism, nada de esta página está disponible y sus recetas no se muestran.
 
 Los químicos se miden como los fluidos, en cubos, y van a todos los sitios a los que van los fluidos:
 
@@ -54,15 +54,15 @@ celdas de AE2. No admiten químicos *radiactivos*, como los residuos nucleares, 
 [celda de químicos radiactivos](radioactive_cell.md) de MEGA.
 
 <Row>
-  <RecipeFor id="chemical_cell_housing" />
-  <RecipeFor id="chemical_storage_cell_1k" />
+  <RecipeFor id="chemical_cell_housing" fallbackText="" />
+  <RecipeFor id="chemical_storage_cell_1k" fallbackText="" />
 </Row>
 
 Las **celdas de químicos portátiles** funcionan como las celdas portátiles de AE2, con su propio terminal.
 
 <Row>
   <ItemImage id="portable_chemical_cell_1k" scale="3" />
-  <RecipeFor id="portable_chemical_cell_1k" />
+  <RecipeFor id="portable_chemical_cell_1k" fallbackText="" />
 </Row>
 
 Las capacidades mayores llegan con las celdas de químicos de MEGA, de 1M a 256M, y con los
@@ -78,6 +78,6 @@ con uno de los tanques de químicos de Mekanism.
 
 ## OEC
 
-Un <ItemLink id="ae2:storage_bus" /> colocado contra el frente de un monitor OEC de Mekanism accede a los objetos de la
+Un <ItemLink id="ae2:storage_bus" /> colocado contra cualquier cara de un monitor OEC de Mekanism accede a los objetos de la
 frecuencia OEC del monitor. Si el monitor no es público, quien colocó el bus de almacenamiento debe tener permiso para
 usarlo.

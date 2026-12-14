@@ -14,7 +14,7 @@ item_ids:
 # MEGA元件：放射性化学品元件
 
 作为广泛兼容的一部分，MEGA为使用&zwnj;*通用机械（Mekanism）*&zwnj;和**_应用能源：通用机械附属（Applied Mekanistics）_**
-的玩家们添加了第二套专用的元件。而如果你没有安装这两者中的任意一个，下方的配方出了错，大可放心无视本页，假装这个元件不存在即可。
+的玩家们添加了第二套专用的元件。而如果你没有安装这两者中的任意一个，下方的配方将不会显示，大可放心无视本页，假装这个元件不存在即可。
 
 ## 放射性化学品元件
 
@@ -29,8 +29,8 @@ item_ids:
 而放射性元件则自然*只会*存储上述化学品。
 
 <Row>
-  <RecipeFor id="radioactive_cell_component" />
-  <RecipeFor id="radioactive_chemical_cell" />
+  <RecipeFor id="radioactive_cell_component" fallbackText="" />
+  <RecipeFor id="radioactive_chemical_cell" fallbackText="" />
 </Row>
 
 放射性元件和<ItemLink id="ae2legacyaddons:bulk_item_cell" />较为相似：它只能存储给定的单种放射性化学品，运作前也必须先分区。但

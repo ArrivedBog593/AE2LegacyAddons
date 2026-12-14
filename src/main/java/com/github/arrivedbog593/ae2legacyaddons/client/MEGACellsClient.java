@@ -3,16 +3,15 @@ package com.github.arrivedbog593.ae2legacyaddons.client;
 import appeng.api.client.StorageCellModels;
 import appeng.client.InitScreens;
 import appeng.client.api.renderer.parts.RegisterPartRendererEvent;
-import appeng.client.gui.implementations.InterfaceScreen;
 import appeng.client.gui.implementations.PatternProviderScreen;
 import appeng.client.renderer.blockentity.CraftingMonitorRenderer;
-import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.PatternProviderMenu;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.CellDockPartRenderer;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.MEGACraftingUnitModelProvider;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.PortableCellWorkbenchClientTooltipComponent;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.CellDockScreen;
+import com.github.arrivedbog593.ae2legacyaddons.client.screen.MEGAInterfaceScreen;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.PortableCellWorkbenchScreen;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlockEntities;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
@@ -60,7 +59,7 @@ public final class MEGACellsClient {
         InitScreens.register(
                 event,
                 MEGAMenus.MEGA_INTERFACE.get(),
-                InterfaceScreen<InterfaceMenu>::new,
+                MEGAInterfaceScreen::new,
                 "/screens/megacells/mega_interface.json");
         InitScreens.register(
                 event,

@@ -110,8 +110,8 @@ almacenamiento correspondiente: las carcasas ME parten de las de AE2, y las carc
 Con *Mekanism*, las carcasas de químicos parten de las [carcasas de celda de químicos](appmek.md):
 
 <Row>
-  <RecipeFor id="chemical_hard_drive_housing" />
-  <RecipeFor id="mega_chemical_hard_drive_housing" />
+  <RecipeFor id="chemical_hard_drive_housing" fallbackText="" />
+  <RecipeFor id="mega_chemical_hard_drive_housing" fallbackText="" />
 </Row>
 
 Al igual que las celdas de almacenamiento, el disco se puede fabricar desde cero o añadiendo un componente de

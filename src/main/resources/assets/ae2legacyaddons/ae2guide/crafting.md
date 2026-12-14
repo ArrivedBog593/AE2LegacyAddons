@@ -74,8 +74,8 @@ look across their whole CPU multiblock.
 
 Serving as a companion to the <ItemLink id="ae2:pattern_provider" />, the **MEGA Pattern Provider** maintains the
 trend of providing larger variants of appropriate AE2 devices by doubling the pattern capacity, allowing for a total of
-18 patterns to be held within and handled by it. This does, however, come with the trade-off of only being able to hold
-[**processing patterns**](ae2:items-blocks-machines/patterns.md), so it will not quite work with the
+18 patterns to be held within and handled by it. Like the regular one, it takes any kind of
+[pattern](ae2:items-blocks-machines/patterns.md), including crafting patterns for the
 <ItemLink id="ae2:molecular_assembler" />.
 
 <Row>

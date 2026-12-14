@@ -73,8 +73,8 @@ cierta coherencia estética y conservar el mismo aspecto oscuro y elegante en to
 
 Como complemento del <ItemLink id="ae2:pattern_provider" />, el **proveedor de patrones MEGA** sigue la tendencia de
 ofrecer variantes más grandes de los dispositivos de AE2 al duplicar la capacidad de patrones, permitiendo guardar y
-manejar un total de 18 patrones. Sin embargo, a cambio solo puede contener
-[**patrones de procesamiento**](ae2:items-blocks-machines/patterns.md), por lo que no funcionará del todo con el
+manejar un total de 18 patrones. Como el normal, admite cualquier tipo de
+[patrón](ae2:items-blocks-machines/patterns.md), incluidos los patrones de fabricación para el
 <ItemLink id="ae2:molecular_assembler" />.
 
 <Row>

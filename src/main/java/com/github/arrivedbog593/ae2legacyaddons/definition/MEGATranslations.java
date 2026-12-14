@@ -21,7 +21,6 @@ public enum MEGATranslations implements LocalizationEnum {
     NotInstalled("%s not installed."),
     NotYetAvailable("Not yet available."),
     PartitionedFor("Partitioned for: %s"),
-    ProcessingOnly("Supports processing patterns only."),
     Quantity("Quantity: %s"),
     NotPartitioned("Not Partitioned"),
     TraceUnits("Trace Units: %s (%s)"),
