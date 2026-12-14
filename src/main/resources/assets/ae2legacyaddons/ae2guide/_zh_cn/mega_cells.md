@@ -1,7 +1,9 @@
 ---
 navigation:
-  title: "附属：MEGA元件"
-  position: 80
+  title: MEGA元件
+  icon: accumulation_processor
+  parent: index.md
+  position: 010
 item_ids:
   - accumulation_processor
   - accumulation_processor_press

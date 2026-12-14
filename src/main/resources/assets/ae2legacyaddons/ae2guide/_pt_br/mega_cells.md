@@ -1,7 +1,9 @@
 ---
 navigation:
-  title: "Add-on: MEGA Cells"
-  position: 80
+  title: MEGA Cells
+  icon: accumulation_processor
+  parent: index.md
+  position: 010
 item_ids:
   - accumulation_processor
   - accumulation_processor_press

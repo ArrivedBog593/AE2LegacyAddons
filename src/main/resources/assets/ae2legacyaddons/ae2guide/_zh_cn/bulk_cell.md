@@ -2,7 +2,7 @@
 navigation:
   title: 大宗物品元件
   icon: bulk_item_cell
-  parent: index.md
+  parent: mega_cells.md
   position: 040
 categories:
   - megacells

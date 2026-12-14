@@ -2,7 +2,7 @@
 navigation:
   title: Fabricação Automática MEGA
   icon: 256m_crafting_storage
-  parent: index.md
+  parent: mega_cells.md
   position: 020
 categories:
   - megacells

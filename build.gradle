@@ -106,6 +106,9 @@ neoForge {
             // reload while the game runs.
             systemProperty 'guideme.ae2.guide.sources', file("src/main/resources/assets/${modId}/ae2guide").absolutePath
             systemProperty 'guideme.ae2.guide.sourcesNamespace', modId
+            // On reaching the title screen, check every page of the AE2 guide
+            // (ours included) and log broken links, items and recipes.
+            systemProperty 'guideme.validateAtStartup', 'ae2:guide'
         }
 
         // To join from the client run, set online-mode=false in its

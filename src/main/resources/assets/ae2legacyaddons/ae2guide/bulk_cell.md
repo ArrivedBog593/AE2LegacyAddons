@@ -2,7 +2,7 @@
 navigation:
   title: Bulk Item Cell
   icon: bulk_item_cell
-  parent: index.md
+  parent: mega_cells.md
   position: 040
 categories:
   - megacells

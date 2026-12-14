@@ -2,7 +2,7 @@
 navigation:
   title: 能量存储
   icon: greater_energy_card
-  parent: index.md
+  parent: mega_cells.md
   position: 030
 categories:
   - megacells

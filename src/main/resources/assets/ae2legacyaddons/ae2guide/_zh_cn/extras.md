@@ -2,7 +2,7 @@
 navigation:
   title: 附加
   icon: mega_interface
-  parent: index.md
+  parent: mega_cells.md
   position: 060
 categories:
   - megacells
@@ -51,7 +51,7 @@ item_ids:
 
 最后，还有一个设备同样是相较更小型而非更大型；也正因此它更加不合群，甚至都无法心安理得地称其为“MEGA”物品。
 
-从某种方面看来，**ME元件坞**像是一个设计更紧凑的<ItemLink id="ae2:chest" />：同一时刻下它可容纳单个存储元件。虽然它缺失了
+从某种方面看来，**ME元件坞**像是一个设计更紧凑的<ItemLink id="ae2:me_chest" />：同一时刻下它可容纳单个存储元件。虽然它缺失了
 ME箱子的部分额外功能——比如自带的终端，它也依然可用作小体积的存储空间。特别来说，因为它是“面板”形态的
 [线缆子部件](ae2:ae2-mechanics/cable-subparts.md)，所以单格内的单个线缆可安装多个元件坞。或许在紧凑的子网络需要某种暂时的
 缓存时，会有人用到它。

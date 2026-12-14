@@ -2,7 +2,7 @@
 navigation:
   title: MEGA Storage
   icon: item_storage_cell_256m
-  parent: index.md
+  parent: mega_cells.md
   position: 010
 categories:
   - megacells

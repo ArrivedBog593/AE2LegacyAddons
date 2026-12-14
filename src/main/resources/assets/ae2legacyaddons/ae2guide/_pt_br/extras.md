@@ -2,7 +2,7 @@
 navigation:
   title: Extras
   icon: mega_interface
-  parent: index.md
+  parent: mega_cells.md
   position: 060
 categories:
   - megacells
@@ -55,7 +55,7 @@ Resta imaginar como uma bancada de trabalho inteira pôde caber nesta coisa.
 Finalmente, temos algo que é, mais uma vez, menor em vez de maior, e é por isso que parecia mais deslocado
 do que qualquer outra coisa chamá-lo de item "MEGA".
 
-A **Doca de Células ME** é, de certa forma, como uma versão mais compacta do <ItemLink id="ae2:chest" />, capaz de armazenar
+A **Doca de Células ME** é, de certa forma, como uma versão mais compacta do <ItemLink id="ae2:me_chest" />, capaz de armazenar
 dentro de si uma célula de armazenamento por vez. Embora possa não ter algumas das funcionalidades extras do Baú — a saber, seu
 terminal embutido — ela ainda é um bom provedor de armazenamento compacto. Em particular, como vem na forma de uma
 [peça de cabo](ae2:ae2-mechanics/cable-subparts.md) "plana", um único cabo pode conter várias Docas de Células no mesmo

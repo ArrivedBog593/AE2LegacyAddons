@@ -2,7 +2,7 @@
 navigation:
   title: Extras
   icon: mega_interface
-  parent: index.md
+  parent: mega_cells.md
   position: 060
 categories:
   - megacells
@@ -55,7 +55,7 @@ One can only wonder how a whole workbench could have fit into this thing.
 Finally, we have something else that's once again smaller rather than larger, which is why it seemed more out-of-place
 than anything to call it a "MEGA" item.
 
-The **ME Cell Dock** is, in some ways, like a more compact version of the <ItemLink id="ae2:chest" />, able to hold
+The **ME Cell Dock** is, in some ways, like a more compact version of the <ItemLink id="ae2:me_chest" />, able to hold
 within itself one storage cell at a time. While it may lack  some of the extra functionality of the Chest — namely, its
 built-in terminal — it still makes for a fine compact storage provider. In particular, since it comes in the form of a
 "flat" [cable part](ae2:ae2-mechanics/cable-subparts.md), a single cable can hold multiple Cell Docks within the same

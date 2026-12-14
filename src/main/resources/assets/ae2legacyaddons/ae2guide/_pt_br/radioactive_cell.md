@@ -2,7 +2,7 @@
 navigation:
   title: Célula de Químico Radioativo (exclusivo AppMek)
   icon: radioactive_chemical_cell
-  parent: index.md
+  parent: mega_cells.md
   position: 050
 categories:
   - megacells

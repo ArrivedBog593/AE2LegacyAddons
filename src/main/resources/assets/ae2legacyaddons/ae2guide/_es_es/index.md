@@ -1,0 +1,25 @@
+---
+navigation:
+  title: "Complemento: AE2 Legacy Addons"
+  icon: item_storage_cell_1m
+  position: 80
+  # GuideME lists only two levels by default; show the add-on sections and their pages.
+  max_depth: 2
+---
+
+# AE2 Legacy Addons
+
+**AE2 Legacy Addons** trae de vuelta a las versiones actuales de Applied Energistics 2 las características de varios
+complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas como un solo complemento:
+
+* [MEGA Cells](mega_cells.md): niveles superiores de almacenamiento, de **1M** a **256M**, junto con CPUs de
+  fabricación más grandes, celdas de almacenamiento especializadas y otras herramientas adicionales.
+* [Discos duros](hard_drives.md): celdas de almacenamiento sin límite en la cantidad de tipos que pueden contener, el
+  equivalente de los complementos *AE2 Things* y *AE2 MEGA Things*.
+
+Algunos de sus objetos solo aparecen cuando están instalados otros mods con los que se integra, como
+*Applied Experienced*. Estos tienen sus propias pestañas en el inventario creativo.
+
+## Contenido
+
+<SubPages />

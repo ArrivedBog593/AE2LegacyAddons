@@ -2,7 +2,7 @@
 navigation:
   title: 放射性化学品元件（通用机械兼容限定）
   icon: radioactive_chemical_cell
-  parent: index.md
+  parent: mega_cells.md
   position: 050
 categories:
   - megacells
