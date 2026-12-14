@@ -45,9 +45,10 @@ public class RadioactiveCellItem extends AEBaseItem implements ICellWorkbenchIte
         return CellConfig.create(Set.of(MekanismKeyType.TYPE), is, 1);
     }
 
+    // No fuzzy support, but never null: the Cell Workbench menu syncs this value to the client (see BulkCellItem).
     @Override
     public FuzzyMode getFuzzyMode(ItemStack itemStack) {
-        return null;
+        return FuzzyMode.IGNORE_ALL;
     }
 
     @Override

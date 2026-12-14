@@ -145,9 +145,11 @@ public class BulkCellItem extends AEBaseItem implements ICellWorkbenchItem {
         return Optional.of(new StorageCellTooltipComponent(upgrades, content, false, true));
     }
 
+    // No fuzzy support, but never null: the Cell Workbench menu syncs this value to the client, and a null enum throws
+    // while encoding it, which desyncs the menu (and could duplicate the cell in creative).
     @Override
     public FuzzyMode getFuzzyMode(ItemStack itemStack) {
-        return null;
+        return FuzzyMode.IGNORE_ALL;
     }
 
     @Override
