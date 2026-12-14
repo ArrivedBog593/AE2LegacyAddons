@@ -16,6 +16,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -65,7 +66,7 @@ public final class HardDrives {
             ItemDefinition<HardDriveItem> item, String keyTypeName, StorageTier tier, ItemDefinition<?> housing)
             implements ItemLike {
         @Override
-        public Item asItem() {
+        public @NonNull Item asItem() {
             return item.asItem();
         }
     }

@@ -1,8 +1,8 @@
 {
-  "itemGroup.ae2legacyaddons.integration": "AE2 Legacy Addons: %s",
+  "itemGroup.ae2legacyaddons.integration": "AE2LA: %s",
 
   "_comment.megacells": "MEGA Cells",
-  "itemGroup.ae2legacyaddons.mega_cells": "AE2 Legacy Addons: MEGA Cells",
+  "itemGroup.ae2legacyaddons.mega_cells": "AE2LA: MEGA Cells",
 
   "block.ae2legacyaddons.sky_steel_block": "Égacél blokk",
   "block.ae2legacyaddons.sky_bronze_block": "Égbronz blokk",
@@ -180,7 +180,7 @@
   "item.ae2legacyaddons.cable_mega_emc_interface": "MEGA átváltoztató interfész",
 
   "_comment.harddrives": "Hard Drives (AE2 Things and AE2 MEGA Things)",
-  "itemGroup.ae2legacyaddons.ae2_things": "AE2 Legacy Addons: AE2 Things",
+  "itemGroup.ae2legacyaddons.ae2_things": "AE2LA: AE2 Things",
   "item.ae2legacyaddons.item_hard_drive_housing": "ME Item Hard Drive Housing",
   "item.ae2legacyaddons.fluid_hard_drive_housing": "ME Fluid Hard Drive Housing",
   "item.ae2legacyaddons.mega_item_hard_drive_housing": "MEGA Item Hard Drive Housing",

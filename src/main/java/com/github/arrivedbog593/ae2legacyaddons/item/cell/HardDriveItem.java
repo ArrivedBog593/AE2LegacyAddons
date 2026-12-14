@@ -28,6 +28,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Locale;
 import java.util.Set;
@@ -104,18 +105,18 @@ public class HardDriveItem extends AEBaseItem implements ICellWorkbenchItem, AET
     @SuppressWarnings("deprecation") // Item#appendHoverText: deprecated in 26.1 with no replacement; AE2 overrides it too
     @Override
     public void appendHoverText(
-            ItemStack stack,
-            TooltipContext context,
-            TooltipDisplay display,
-            Consumer<Component> lines,
-            TooltipFlag flag) {
+            @NonNull ItemStack stack,
+            @NonNull TooltipContext context,
+            @NonNull TooltipDisplay display,
+            @NonNull Consumer<Component> lines,
+            @NonNull TooltipFlag flag) {
         if (Platform.isClient()) {
             HardDriveCellHandler.INSTANCE.addTooltip(stack, lines, flag);
         }
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
         if (level instanceof ServerLevel serverLevel) {
             disassemble(player.getItemInHand(hand), serverLevel, player);
         }
@@ -123,7 +124,7 @@ public class HardDriveItem extends AEBaseItem implements ICellWorkbenchItem, AET
     }
 
     @Override
-    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+    public @NonNull InteractionResult onItemUseFirst(@NonNull ItemStack stack, UseOnContext context) {
         if (context.getLevel() instanceof ServerLevel serverLevel
                 && context.getPlayer() != null
                 && disassemble(stack, serverLevel, context.getPlayer())) {

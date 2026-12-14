@@ -41,7 +41,7 @@ public final class AE2LegacyAddonsCreativeTabs {
         var previous = register(
                 "mega_cells",
                 Component.translatable("itemGroup.ae2legacyaddons.mega_cells"),
-                () -> MEGAItems.ITEM_CELL_256M.stack(),
+                MEGAItems.ITEM_CELL_256M::stack,
                 null,
                 AE2LegacyAddonsCreativeTabs::megaCells);
 

@@ -158,7 +158,7 @@ public final class HardDriveInventory implements StorageCell {
             }
         }
 
-        var inserted = Math.min(amount, Math.max(0, getCapacity() - storedAmount));
+        var inserted = Math.clamp(getCapacity() - storedAmount, 0, amount);
 
         if (inserted > 0 && mode == Actionable.MODULATE) {
             getOrCreateContents().mergeLong(what, inserted, Long::sum);
