@@ -221,8 +221,9 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
                     Ingredient.of(AEItems.CERTUS_QUARTZ_CRYSTAL_CHARGED),
                     Ingredient.of(items.getOrThrow(ConventionTags.COPPER_INGOT)),
                     Ingredient.of(AEBlocks.SKY_STONE_BLOCK));
+            // Osmium only exists with Mekanism: like the other chemical recipes, only with its integration loaded.
             TransformRecipeBuilder.transform(
-                    output,
+                    conditional(output, Addons.APPMEK),
                     MEGACells.makeId("transform/sky_osmium_ingot"),
                     MEGAItems.SKY_OSMIUM_INGOT,
                     2,
