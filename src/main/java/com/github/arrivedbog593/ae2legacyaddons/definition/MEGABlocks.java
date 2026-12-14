@@ -80,7 +80,7 @@ public final class MEGABlocks {
                     .sound(SoundType.METAL),
             AEDecorativeBlock::new,
             (b, p) -> new AEBaseBlockItem(b, p.fireResistant()),
-            Addons.APPMEK);
+            Addons.MEKANISM);
 
     public static final BlockDefinition<EnergyCellBlock> MEGA_ENERGY_CELL = block(
             "Superdense Energy Cell",

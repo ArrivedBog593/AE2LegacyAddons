@@ -1,0 +1,124 @@
+package com.github.arrivedbog593.ae2legacyaddons.integration.mekanism;
+
+import appeng.api.config.FuzzyMode;
+import appeng.api.stacks.GenericStack;
+import appeng.api.storage.cells.ICellHandler;
+import appeng.api.storage.cells.ICellWorkbenchItem;
+import appeng.api.storage.cells.ISaveProvider;
+import appeng.core.AEConfig;
+import appeng.core.localization.Tooltips;
+import appeng.items.AEBaseItem;
+import appeng.items.contents.CellConfig;
+import appeng.items.storage.StorageCellTooltipComponent;
+import appeng.util.ConfigInventory;
+import com.github.arrivedbog593.ae2legacyaddons.definition.MEGATranslations;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import org.jetbrains.annotations.Nullable;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Consumer;
+
+// TODO: Writing up an in-game guide page for this cell has reminded me again just how fucking boring the cell is right
+//  now. Need to look into how to make it more "interesting" to work with and deal with in 1.22+.
+//  Also, maybe get rid of some of the constraints that were initially borrowed from the Bulk Cell; requiring this cell
+//  to be partitioned in advance, for example, is kind of pointless.
+public class RadioactiveCellItem extends AEBaseItem implements ICellWorkbenchItem {
+    public static final Handler HANDLER = new Handler();
+
+    public RadioactiveCellItem(Properties properties) {
+        super(properties.stacksTo(1));
+    }
+
+    @Override
+    public ConfigInventory getConfigInventory(ItemStack is) {
+        return CellConfig.create(Set.of(ChemicalKeyType.TYPE), is, 1);
+    }
+
+    // No fuzzy support, but never null: the Cell Workbench menu syncs this value to the client (see BulkCellItem).
+    @Override
+    public FuzzyMode getFuzzyMode(ItemStack itemStack) {
+        return FuzzyMode.IGNORE_ALL;
+    }
+
+    @Override
+    public void setFuzzyMode(ItemStack itemStack, FuzzyMode fuzzyMode) {}
+
+    @ParametersAreNonnullByDefault
+    @Override
+    @SuppressWarnings("deprecation") // Item#appendHoverText: deprecated in 26.1 with no replacement; AE2 overrides it too
+    public void appendHoverText(
+            ItemStack is, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
+        var inv = HANDLER.getCellInventory(is, null);
+
+        if (inv != null) {
+            var containedType = inv.getAvailableStacks().getFirstKey();
+            var filterItem = inv.getFilterChemical();
+
+            lines.accept(Tooltips.bytesUsed(inv.getUsedBytes(), RadioactiveCellInventory.MAX_BYTES));
+            lines.accept(Tooltips.of(
+                    containedType != null
+                            ? MEGATranslations.Contains.text(containedType.getDisplayName())
+                            : MEGATranslations.Empty.text()));
+
+            if (filterItem != null) {
+                if (containedType == null) {
+                    lines.accept(Tooltips.of(MEGATranslations.PartitionedFor.text(filterItem.getDisplayName())));
+                } else if (!containedType.equals(filterItem)) {
+                    lines.accept(MEGATranslations.MismatchedFilter.text().withStyle(ChatFormatting.DARK_RED));
+                }
+
+                if (inv.isBlackListed(filterItem)) {
+                    lines.accept(
+                            MEGATranslations.FilterChemicalUnsupported.text().withStyle(ChatFormatting.DARK_RED));
+                }
+            } else {
+                lines.accept(Tooltips.of(MEGATranslations.NotPartitioned.text()));
+            }
+        }
+    }
+
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack is) {
+        var inv = HANDLER.getCellInventory(is, null);
+
+        if (inv == null) {
+            return Optional.empty();
+        }
+
+        var content = new ArrayList<GenericStack>();
+
+        if (AEConfig.instance().isTooltipShowCellContent()) {
+            if (inv.getStoredChemical() != null) {
+                content.add(new GenericStack(inv.getStoredChemical(), inv.getChemAmount()));
+            } else if (inv.getFilterChemical() != null) {
+                content.add(new GenericStack(inv.getFilterChemical(), 0));
+            }
+        }
+
+        return Optional.of(new StorageCellTooltipComponent(List.of(), content, false, true));
+    }
+
+    public static class Handler implements ICellHandler {
+        private Handler() {}
+
+        @Override
+        public boolean isCell(ItemStack is) {
+            return is.getItem() instanceof RadioactiveCellItem;
+        }
+
+        @Nullable
+        @Override
+        public RadioactiveCellInventory getCellInventory(ItemStack is, @Nullable ISaveProvider host) {
+            return isCell(is) ? new RadioactiveCellInventory(is, host) : null;
+        }
+    }
+}

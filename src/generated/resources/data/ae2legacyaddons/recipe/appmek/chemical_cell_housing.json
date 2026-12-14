@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "o": "#c:ingots/osmium",
+    "q": "ae2:quartz_glass",
+    "r": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "qrq",
+    "r r",
+    "ooo"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:chemical_cell_housing"
+  }
+}

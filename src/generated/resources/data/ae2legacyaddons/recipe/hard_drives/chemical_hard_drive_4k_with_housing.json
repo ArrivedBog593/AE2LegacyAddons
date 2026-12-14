@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:chemical_hard_drive_housing",
+    "ae2:cell_component_4k"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:chemical_hard_drive_4k"
+  }
+}

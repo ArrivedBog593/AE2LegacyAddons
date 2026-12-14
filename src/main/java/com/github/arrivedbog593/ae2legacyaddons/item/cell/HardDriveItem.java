@@ -2,6 +2,7 @@ package com.github.arrivedbog593.ae2legacyaddons.item.cell;
 
 import appeng.api.config.FuzzyMode;
 import appeng.api.ids.AEComponents;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.StorageCells;
 import appeng.api.storage.cells.ICellWorkbenchItem;
@@ -51,6 +52,11 @@ public class HardDriveItem extends AEBaseItem implements ICellWorkbenchItem, AET
 
     public AEKeyType getKeyType() {
         return keyType;
+    }
+
+    /** Whether the drive refuses a key of its type: none by default, radioactive chemicals in chemical drives. */
+    public boolean isBlackListed(AEKey what) {
+        return false;
     }
 
     public StorageTier getTier() {

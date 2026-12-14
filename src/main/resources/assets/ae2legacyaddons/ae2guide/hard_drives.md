@@ -9,8 +9,10 @@ categories:
 item_ids:
   - item_hard_drive_housing
   - fluid_hard_drive_housing
+  - chemical_hard_drive_housing
   - mega_item_hard_drive_housing
   - mega_fluid_hard_drive_housing
+  - mega_chemical_hard_drive_housing
   - item_hard_drive_1k
   - item_hard_drive_4k
   - item_hard_drive_16k
@@ -31,6 +33,16 @@ item_ids:
   - fluid_hard_drive_16m
   - fluid_hard_drive_64m
   - fluid_hard_drive_256m
+  - chemical_hard_drive_1k
+  - chemical_hard_drive_4k
+  - chemical_hard_drive_16k
+  - chemical_hard_drive_64k
+  - chemical_hard_drive_256k
+  - chemical_hard_drive_1m
+  - chemical_hard_drive_4m
+  - chemical_hard_drive_16m
+  - chemical_hard_drive_64m
+  - chemical_hard_drive_256m
 ---
 
 # Hard Drives
@@ -62,7 +74,7 @@ add-ons.
 ## Capacity
 
 Each Hard Drive holds a fixed total amount, given by its tier: 1,000 units per "k" and 1,000,000 per "M". For item
-drives a unit is one item; for fluid drives, one bucket.
+drives a unit is one item; for fluid and chemical drives, one bucket.
 
 | Hard Drive                                     | Capacity    |
 |------------------------------------------------|------------:|
@@ -77,7 +89,8 @@ drives a unit is one item; for fluid drives, one bucket.
 | <ItemLink id="item_hard_drive_64m" />          | 64,000,000  |
 | <ItemLink id="item_hard_drive_256m" />         | 256,000,000 |
 
-The fluid Hard Drives hold the same amounts, in buckets.
+The fluid and chemical Hard Drives hold the same amounts, in buckets. Chemical drives need *Mekanism* and, like the
+[chemical storage cells](appmek.md), do not take radioactive chemicals.
 
 ## Crafting
 
@@ -92,6 +105,13 @@ from AE2's, and the MEGA housings from [MEGA's](mega_cells.md).
 <Row>
   <RecipeFor id="mega_item_hard_drive_housing" />
   <RecipeFor id="mega_fluid_hard_drive_housing" />
+</Row>
+
+With *Mekanism*, the chemical housings come from the [chemical cell housings](appmek.md):
+
+<Row>
+  <RecipeFor id="chemical_hard_drive_housing" />
+  <RecipeFor id="mega_chemical_hard_drive_housing" />
 </Row>
 
 As with storage cells, the drive itself can be crafted either from scratch or by adding a storage component to its

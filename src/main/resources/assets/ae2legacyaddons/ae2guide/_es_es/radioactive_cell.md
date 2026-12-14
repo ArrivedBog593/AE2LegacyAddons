@@ -14,8 +14,8 @@ item_ids:
 # MEGA Cells: Celda de químicos radiactivos
 
 Como parte de su integración más amplia con otros complementos, MEGA incluye una segunda celda especializada, exclusiva
-para quienes también usen *Mekanism* y el complemento ***Applied Mekanistics***. Si no usas ninguno de los dos y las
-recetas de abajo aparecen con error, puedes ignorar esta página y hacer como si esta celda no existiera.
+para quienes también usen *Mekanism*. Si no lo usas y las recetas de abajo aparecen con error, puedes ignorar esta
+página y hacer como si esta celda no existiera.
 
 ## Celda de químicos radiactivos
 
@@ -24,11 +24,11 @@ recetas de abajo aparecen con error, puedes ignorar esta página y hacer como si
   <ItemImage id="radioactive_chemical_cell" scale="3" />
 </Row>
 
-La **celda de almacenamiento de químicos radiactivos MEGA**, como su nombre indica, complementa a las celdas de
-almacenamiento normales que ofrece *Applied Mekanistics* (y la propia integración de MEGA con él) para almacenar los
-"químicos" de *Mekanism*. Normalmente, al usar las celdas de químicos normales, quizá hayas notado que tienen una
-limitación: no almacenan ningún químico *radiactivo*, que en Mekanism incluye principalmente los *residuos nucleares*, el
-*polonio* y el *plutonio*. La celda radiactiva, por supuesto, no almacena *nada más* que esos químicos.
+La **celda de almacenamiento de químicos radiactivos MEGA**, como su nombre indica, complementa a las
+[celdas de almacenamiento de químicos](appmek.md) normales (y a las de MEGA), que almacenan los "químicos" de
+*Mekanism*. Normalmente, al usar las celdas de químicos normales, quizá hayas notado que tienen una limitación: no
+almacenan ningún químico *radiactivo*, que en Mekanism incluye principalmente los *residuos nucleares*, el *polonio* y
+el *plutonio*. La celda radiactiva, por supuesto, no almacena *nada más* que esos químicos.
 
 <Row>
   <RecipeFor id="radioactive_cell_component" />

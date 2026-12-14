@@ -36,7 +36,6 @@ repositories {
         url = 'https://modmaven.dev/'
         content {
             includeGroup('de.mari_023')
-            includeGroup('mekanism')
         }
     }
     maven {
@@ -75,9 +74,13 @@ sourceSets {
         }
     }
     // The data generators: run by runData, kept out of the mod jar.
+    // Mekanism and Mekanism Generators stay out of its runs: MEGA's recipes name their items
+    // through placeholders (DummyObjects) that would clash with the real ones,
+    // and the generated files must not depend on which mods the run loads.
     data {
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
-        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath.filter { !it.name.startsWith('modern-mekanism-') } +
+                sourceSets.main.output
     }
 }
 
@@ -157,8 +160,11 @@ configurations {
 dependencies {
     implementation "org.appliedenergistics:appliedenergistics2:${ae2_version}"
 
-    // Recipe viewer for the dev runs only: AE2 brings its own JEI plugin, and
-    // MEGA's recipes are plain crafting or AE2 recipe types.
+    // Recipe viewer for the dev runs: AE2 brings its own JEI plugin, and MEGA's
+    // recipes are plain crafting or AE2 recipe types. Its API is compiled
+    // against only to let AE2's JEI plugin handle chemicals (optional at
+    // runtime, see MekanismClientIntegration).
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Optional integrations (MEGA): compiled against, loaded in the dev runs
@@ -172,9 +178,12 @@ dependencies {
     localRuntime "maven.modrinth:applied-experienced:${appex_version}"
     localRuntime "maven.modrinth:experiencelib:${experiencelib_version}"
 
-    // 1.21.1 stubs, see gradle.properties.
-    compileOnly "curse.maven:applied-mekanistics-574300:${appmek_file}"
-    compileOnly "mekanism:Mekanism:${mekanism_stub_version}"
+    // Chemicals (our Applied Mekanistics): Modern Mekanism, see gradle.properties.
+    compileOnly "curse.maven:modern-mekanism-1850483:${mekanism_file}"
+    localRuntime "curse.maven:modern-mekanism-1850483:${mekanism_file}"
+    localRuntime "curse.maven:modern-mekanism-generators-1850538:${mekanism_generators_file}"
+
+    // 1.21.1 stub, see gradle.properties.
     compileOnly "curse.maven:applied-botanics-addon-610632:${appbot_file}"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.7.1"
@@ -192,7 +201,7 @@ dependencies {
 // Nothing else, so a typo in a template fails the build instead of silently
 // expanding to nothing.
 def versionKeys = ['minecraft_version', 'minecraft_version_range', 'java_version',
-                   'neo_version', 'neo_version_range', 'ae2_version_range']
+                   'neo_version', 'neo_version_range', 'ae2_version_range', 'mekanism_version_range']
 def metadataProps = new TreeMap<String, String>(providers.gradlePropertiesPrefixedBy('mod_').get())
 versionKeys.each { key ->
     metadataProps[key] = providers.gradleProperty(key).get()

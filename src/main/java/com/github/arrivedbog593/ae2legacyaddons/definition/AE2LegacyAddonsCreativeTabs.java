@@ -27,8 +27,8 @@ import java.util.function.Supplier;
  * <ul>
  * <li>"MEGA Cells": MEGA's own content (item and fluid cells, crafting, interface...).</li>
  * <li>"AE2 Things": the Hard Drives (the counterpart of AE2 Things and AE2 MEGA Things).</li>
- * <li>One tab per add-on MEGA integrates with (Applied Mekanistics, Applied Experienced...), only while that add-on
- * is installed: without it, its items are inert placeholders.</li>
+ * <li>One tab per integration with items (Applied Mekanistics for Mekanism, Applied Experienced...), only while the
+ * mod it needs is installed: without it, its items are inert placeholders.</li>
  * </ul>
  */
 public final class AE2LegacyAddonsCreativeTabs {
@@ -48,7 +48,13 @@ public final class AE2LegacyAddonsCreativeTabs {
         previous = register(
                 "ae2_things",
                 Component.translatable("itemGroup.ae2legacyaddons.ae2_things"),
-                () -> HardDrives.getDrives().getLast().item().stack(),
+                // The largest item drive: always there, whichever mods are installed.
+                () -> HardDrives.getDrives().stream()
+                        .filter(drive -> drive.keyTypeName().equals("item"))
+                        .toList()
+                        .getLast()
+                        .item()
+                        .stack(),
                 previous,
                 AE2LegacyAddonsCreativeTabs::hardDrives);
 
@@ -59,7 +65,7 @@ public final class AE2LegacyAddonsCreativeTabs {
             var items = integrationItems(addon);
             previous = register(
                     addon.getModId(),
-                    Component.translatable("itemGroup.ae2legacyaddons.integration", addon.getModName()),
+                    Component.translatable("itemGroup.ae2legacyaddons.integration", addon.getFeatureName()),
                     () -> items.getFirst().asItem().getDefaultInstance(),
                     previous,
                     (params, output) -> accept(output, params, items));
@@ -126,6 +132,10 @@ public final class AE2LegacyAddonsCreativeTabs {
 
     private static List<ItemLike> integrationItems(Addons addon) {
         var items = new ArrayList<ItemLike>();
+        // Applied Mekanistics' own items first, then MEGA's for the same add-on.
+        if (addon == Addons.MEKANISM) {
+            items.addAll(AppMekItems.getItems());
+        }
         for (var block : MEGABlocks.getBlocks()) {
             if (MEGABlocks.getAddon(block) == addon) {
                 items.add(block.item());

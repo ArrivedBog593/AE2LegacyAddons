@@ -5,8 +5,10 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.ItemDefinition;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.HardDrives;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
+import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -20,7 +22,9 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -29,7 +33,8 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Hard Drive recipes, in the scheme AE2 MEGA Things used for its DISKs: a housing is the matching AE2/MEGA cell housing
  * wrapped in vibrant quartz glass, redstone and netherite; a drive is the same around a storage component, or a
- * housing plus a component. Each drive also gets the disassembly recipe that shift-use takes it apart with.
+ * housing plus a component. Each drive also gets the disassembly recipe that shift-use takes it apart with. Chemical
+ * drives and their housings only load with Mekanism.
  */
 public class HardDriveRecipeProvider extends RecipeProvider.Runner {
     public HardDriveRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -58,8 +63,15 @@ public class HardDriveRecipeProvider extends RecipeProvider.Runner {
         private static final Map<ItemDefinition<?>, ItemLike> CELL_HOUSINGS = Map.of(
                 HardDrives.ITEM_HOUSING, AEItems.ITEM_CELL_HOUSING,
                 HardDrives.FLUID_HOUSING, AEItems.FLUID_CELL_HOUSING,
+                HardDrives.CHEMICAL_HOUSING, AppMekItems.CHEMICAL_CELL_HOUSING,
                 HardDrives.MEGA_ITEM_HOUSING, MEGAItems.MEGA_ITEM_CELL_HOUSING,
-                HardDrives.MEGA_FLUID_HOUSING, MEGAItems.MEGA_FLUID_CELL_HOUSING);
+                HardDrives.MEGA_FLUID_HOUSING, MEGAItems.MEGA_FLUID_CELL_HOUSING,
+                HardDrives.MEGA_CHEMICAL_HOUSING, MEGAItems.MEGA_CHEMICAL_CELL_HOUSING);
+
+        // The integration each housing needs: its recipe only loads with that mod.
+        private static final Map<ItemDefinition<?>, Addons> HOUSING_ADDONS = Map.of(
+                HardDrives.CHEMICAL_HOUSING, Addons.MEKANISM,
+                HardDrives.MEGA_CHEMICAL_HOUSING, Addons.MEKANISM);
 
         @Override
         protected void buildRecipes() {
@@ -72,6 +84,7 @@ public class HardDriveRecipeProvider extends RecipeProvider.Runner {
         }
 
         private void housing(ItemDefinition<?> housing) {
+            var output = outputFor(HOUSING_ADDONS.get(housing));
             ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, housing)
                     .pattern("qrq")
                     .pattern("r r")
@@ -85,6 +98,7 @@ public class HardDriveRecipeProvider extends RecipeProvider.Runner {
         }
 
         private void drive(HardDrives.Definition drive) {
+            var output = outputFor(drive.addon());
             var id = drive.item().id().getPath();
             var component = drive.tier().componentSupplier().get();
             var housing = drive.housing();
@@ -112,6 +126,10 @@ public class HardDriveRecipeProvider extends RecipeProvider.Runner {
                     new StorageCellDisassemblyRecipe(
                             drive.asItem(), List.of(housing.template(), new ItemStackTemplate(component))),
                     null);
+        }
+
+        private RecipeOutput outputFor(@Nullable Addons addon) {
+            return addon == null ? output : output.withConditions(new ModLoadedCondition(addon.getModId()));
         }
 
         @SuppressWarnings("NullableProblems") // Same as in MEGARecipeProvider#recipeKey

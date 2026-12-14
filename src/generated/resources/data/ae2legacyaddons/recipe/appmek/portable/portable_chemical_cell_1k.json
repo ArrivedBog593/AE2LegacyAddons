@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2:me_chest",
+    "ae2:cell_component_1k",
+    "ae2:energy_cell",
+    "ae2legacyaddons:chemical_cell_housing"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:portable_chemical_cell_1k"
+  }
+}

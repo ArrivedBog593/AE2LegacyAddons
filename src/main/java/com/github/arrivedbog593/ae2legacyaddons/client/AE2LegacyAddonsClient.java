@@ -11,5 +11,6 @@ public final class AE2LegacyAddonsClient {
     public AE2LegacyAddonsClient(IEventBus modEventBus) {
         MEGACellsClient.init(modEventBus);
         HardDrivesClient.init(modEventBus);
+        AppMekClient.init(modEventBus);
     }
 }

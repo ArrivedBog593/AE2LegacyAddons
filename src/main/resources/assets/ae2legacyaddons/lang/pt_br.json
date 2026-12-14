@@ -99,7 +99,7 @@
   "pack.ae2legacyaddons.ClassicCellColours": "MEGA: Cores Clássicas de Células",
   "pack.ae2legacyaddons.ClassicCellColoursDesc": "Cores antigas de vermelho-púrpura para os tiers de células da AE2 e MEGA.",
 
-  "_comment.megacells.appmek": "MEGA Cells: Applied Mekanistics integration (Mekanism chemicals)",
+  "_comment.megacells.mekanism": "MEGA Cells: Mekanism integration (chemicals)",
   "block.ae2legacyaddons.sky_osmium_block": "Bloco de Ósmio do Céu",
   "item.ae2legacyaddons.sky_osmium_ingot": "Lingote de Ósmio do Céu",
 
@@ -183,8 +183,10 @@
   "itemGroup.ae2legacyaddons.ae2_things": "AE2LA: AE2 Things",
   "item.ae2legacyaddons.item_hard_drive_housing": "ME Item Hard Drive Housing",
   "item.ae2legacyaddons.fluid_hard_drive_housing": "ME Fluid Hard Drive Housing",
+  "item.ae2legacyaddons.chemical_hard_drive_housing": "ME Chemical Hard Drive Housing",
   "item.ae2legacyaddons.mega_item_hard_drive_housing": "MEGA Item Hard Drive Housing",
   "item.ae2legacyaddons.mega_fluid_hard_drive_housing": "MEGA Fluid Hard Drive Housing",
+  "item.ae2legacyaddons.mega_chemical_hard_drive_housing": "MEGA Chemical Hard Drive Housing",
 
   "item.ae2legacyaddons.item_hard_drive_1k": "1K ME Item Hard Drive",
   "item.ae2legacyaddons.item_hard_drive_4k": "4K ME Item Hard Drive",
@@ -198,6 +200,12 @@
   "item.ae2legacyaddons.fluid_hard_drive_64k": "64K ME Fluid Hard Drive",
   "item.ae2legacyaddons.fluid_hard_drive_256k": "256K ME Fluid Hard Drive",
 
+  "item.ae2legacyaddons.chemical_hard_drive_1k": "1K ME Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_4k": "4K ME Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_16k": "16K ME Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_64k": "64K ME Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_256k": "256K ME Chemical Hard Drive",
+
   "item.ae2legacyaddons.item_hard_drive_1m": "1M MEGA Item Hard Drive",
   "item.ae2legacyaddons.item_hard_drive_4m": "4M MEGA Item Hard Drive",
   "item.ae2legacyaddons.item_hard_drive_16m": "16M MEGA Item Hard Drive",
@@ -209,6 +217,12 @@
   "item.ae2legacyaddons.fluid_hard_drive_16m": "16M MEGA Fluid Hard Drive",
   "item.ae2legacyaddons.fluid_hard_drive_64m": "64M MEGA Fluid Hard Drive",
   "item.ae2legacyaddons.fluid_hard_drive_256m": "256M MEGA Fluid Hard Drive",
+
+  "item.ae2legacyaddons.chemical_hard_drive_1m": "1M MEGA Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_4m": "4M MEGA Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_16m": "16M MEGA Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_64m": "64M MEGA Chemical Hard Drive",
+  "item.ae2legacyaddons.chemical_hard_drive_256m": "256M MEGA Chemical Hard Drive",
   "gui.tooltips.ae2legacyaddons.HardDriveNoTypeLimit": "Holds any number of types",
   "gui.tooltips.ae2legacyaddons.HardDriveStored": "Stored: %s of %s",
   "gui.tooltips.ae2legacyaddons.HardDriveId": "Drive ID: %s",
@@ -218,5 +232,24 @@
   "commands.ae2legacyaddons.harddrive.id.empty": "This Hard Drive is empty, so it has no ID yet",
   "commands.ae2legacyaddons.harddrive.id.not_drive": "Hold a Hard Drive in your main hand",
   "commands.ae2legacyaddons.harddrive.recover.success": "Gave %s the Hard Drive %s",
-  "commands.ae2legacyaddons.harddrive.recover.unknown": "There is no Hard Drive with the ID %s"
+  "commands.ae2legacyaddons.harddrive.recover.unknown": "There is no Hard Drive with the ID %s",
+
+  "_comment.appmek": "Applied Mekanistics (Mekanism chemicals)",
+  "gui.ae2legacyaddons.Chemicals": "Chemicals",
+  "gui.ae2legacyaddons.QioFrequency": "QIO Frequency (%s)",
+  "item.ae2legacyaddons.chemical_cell_housing": "ME Chemical Cell Housing",
+
+  "item.ae2legacyaddons.chemical_storage_cell_1k": "1k ME Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_4k": "4k ME Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_16k": "16k ME Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_64k": "64k ME Chemical Storage Cell",
+  "item.ae2legacyaddons.chemical_storage_cell_256k": "256k ME Chemical Storage Cell",
+
+  "item.ae2legacyaddons.portable_chemical_cell_1k": "1k Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_4k": "4k Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_16k": "16k Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_64k": "64k Portable Chemical Cell",
+  "item.ae2legacyaddons.portable_chemical_cell_256k": "256k Portable Chemical Cell",
+
+  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel"
 }

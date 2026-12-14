@@ -15,6 +15,7 @@ import appeng.menu.me.common.MEStorageMenu;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationItem;
+import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.BulkCellItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.MEGAPortableCell;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.PortableCellWorkbenchItem;
@@ -116,23 +117,24 @@ public final class MEGAItems {
     public static final ItemDefinition<PartItem<CellDockPart>> CELL_DOCK = part("ME Cell Dock", "cell_dock", CellDockPart.class, CellDockPart::new);
     public static final ItemDefinition<PortableCellWorkbenchItem> PORTABLE_CELL_WORKBENCH = item("Portable Cell Workbench", "portable_cell_workbench", PortableCellWorkbenchItem::new);
 
-    public static final ItemDefinition<?> SKY_OSMIUM_INGOT = integrationItem("Sky Osmium Ingot", "sky_osmium_ingot", () -> MaterialItem::new, Item.Properties::fireResistant, Addons.APPMEK);
-    public static final ItemDefinition<?> MEGA_CHEMICAL_CELL_HOUSING = integrationItem("MEGA Chemical Cell Housing", "mega_chemical_cell_housing", () -> MaterialItem::new, Addons.APPMEK);
+    public static final ItemDefinition<?> SKY_OSMIUM_INGOT = integrationItem("Sky Osmium Ingot", "sky_osmium_ingot", () -> MaterialItem::new, Item.Properties::fireResistant, Addons.MEKANISM);
+    public static final ItemDefinition<?> MEGA_CHEMICAL_CELL_HOUSING = integrationItem("MEGA Chemical Cell Housing", "mega_chemical_cell_housing", () -> MaterialItem::new, Addons.MEKANISM);
 
-    public static final ItemDefinition<?> CHEMICAL_CELL_1M = integrationCell(TIER_1M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> CHEMICAL_CELL_4M = integrationCell(TIER_4M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> CHEMICAL_CELL_16M = integrationCell(TIER_16M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> CHEMICAL_CELL_64M = integrationCell(TIER_64M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> CHEMICAL_CELL_256M = integrationCell(TIER_256M, "Chemical", Addons.APPMEK);
+    public static final ItemDefinition<?> CHEMICAL_CELL_1M = integrationCell(TIER_1M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> CHEMICAL_CELL_4M = integrationCell(TIER_4M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> CHEMICAL_CELL_16M = integrationCell(TIER_16M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> CHEMICAL_CELL_64M = integrationCell(TIER_64M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> CHEMICAL_CELL_256M = integrationCell(TIER_256M, "Chemical", Addons.MEKANISM);
 
-    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_1M = integrationPortable(TIER_1M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_4M = integrationPortable(TIER_4M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_16M = integrationPortable(TIER_16M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_64M = integrationPortable(TIER_64M, "Chemical", Addons.APPMEK);
-    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_256M = integrationPortable(TIER_256M, "Chemical", Addons.APPMEK);
+    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_1M = integrationPortable(TIER_1M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_4M = integrationPortable(TIER_4M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_16M = integrationPortable(TIER_16M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_64M = integrationPortable(TIER_64M, "Chemical", Addons.MEKANISM);
+    public static final ItemDefinition<?> PORTABLE_CHEMICAL_CELL_256M = integrationPortable(TIER_256M, "Chemical", Addons.MEKANISM);
 
-    public static final ItemDefinition<?> RADIOACTIVE_CELL_COMPONENT = integrationItem("MEGA Radioactive Storage Component", "radioactive_cell_component", () -> MaterialItem::new, Addons.APPMEK);
-    public static final ItemDefinition<?> RADIOACTIVE_CHEMICAL_CELL = integrationItem("MEGA Radioactive Chemical Storage Cell", "radioactive_chemical_cell", () -> MaterialItem::new, Addons.APPMEK);
+    public static final ItemDefinition<?> RADIOACTIVE_CELL_COMPONENT = integrationItem("MEGA Radioactive Storage Component", "radioactive_cell_component", () -> MaterialItem::new, Addons.MEKANISM);
+    @SuppressWarnings("Convert2MethodRef") // A method reference would load MekanismIntegration without Mekanism
+    public static final ItemDefinition<?> RADIOACTIVE_CHEMICAL_CELL = integrationItem("MEGA Radioactive Chemical Storage Cell", "radioactive_chemical_cell", () -> MekanismIntegration.radioactiveCell(), Addons.MEKANISM);
 
     public static final ItemDefinition<?> MEGA_MANA_CELL_HOUSING = integrationItem("MEGA Mana Cell Housing", "mega_mana_cell_housing", () -> MaterialItem::new, Addons.APPBOT);
 

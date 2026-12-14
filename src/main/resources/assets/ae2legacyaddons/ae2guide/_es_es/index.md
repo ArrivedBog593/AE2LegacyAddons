@@ -16,9 +16,11 @@ complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas
   fabricación más grandes, celdas de almacenamiento especializadas y otras herramientas adicionales.
 * [Discos duros](hard_drives.md): celdas de almacenamiento sin límite en la cantidad de tipos que pueden contener, el
   equivalente de los complementos *AE2 Things* y *AE2 MEGA Things*.
+* [Applied Mekanistics](appmek.md): los químicos de *Mekanism* en la red ME, con sus propias celdas de almacenamiento y
+  su túnel punto a punto. Requiere Mekanism.
 
 Algunos de sus objetos solo aparecen cuando están instalados otros mods con los que se integra, como
-*Applied Experienced*. Estos tienen sus propias pestañas en el inventario creativo.
+*Mekanism* o *Applied Experienced*. Estos tienen sus propias pestañas en el inventario creativo.
 
 ## Contenido
 

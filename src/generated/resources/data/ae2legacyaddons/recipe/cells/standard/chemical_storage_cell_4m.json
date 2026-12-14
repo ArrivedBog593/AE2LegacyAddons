@@ -2,7 +2,7 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "appmek"
+      "modid": "mekanism"
     }
   ],
   "type": "minecraft:crafting_shaped",

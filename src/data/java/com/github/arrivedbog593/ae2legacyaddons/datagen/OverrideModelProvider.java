@@ -41,10 +41,11 @@ public class OverrideModelProvider extends ModelProvider {
     @Override
     protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {
         this.itemModels = itemModels;
-        cells("item", null);
-        cells("fluid", null);
+        cells("item", AppEng.MOD_ID);
+        cells("fluid", AppEng.MOD_ID);
 
-        cells("chemical", Addons.APPMEK);
+        // Applied Mekanistics' chemical cells are ours now.
+        cells("chemical", MEGACells.MODID);
         cells("mana", Addons.APPBOT);
         cells("source", Addons.ARSENG);
         cells("experience", Addons.APPEX);
@@ -52,7 +53,10 @@ public class OverrideModelProvider extends ModelProvider {
     }
 
     private void cells(String keyType, Addons addon) {
-        var namespace = addon == null ? AppEng.MOD_ID : addon.getModId();
+        cells(keyType, addon.getModId());
+    }
+
+    private void cells(String keyType, String namespace) {
 
         for (var tier : List.of("1k", "4k", "16k", "64k", "256k")) {
             var cell = Identifier.fromNamespaceAndPath(namespace, keyType + "_storage_cell_" + tier);

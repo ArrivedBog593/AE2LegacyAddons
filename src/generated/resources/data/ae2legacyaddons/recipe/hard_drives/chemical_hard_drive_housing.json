@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "h": "ae2legacyaddons:chemical_cell_housing",
+    "n": "#c:ingots/netherite",
+    "q": "ae2:quartz_vibrant_glass",
+    "r": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "qrq",
+    "r r",
+    "nhn"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:chemical_hard_drive_housing"
+  }
+}

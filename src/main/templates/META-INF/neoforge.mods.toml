@@ -35,3 +35,21 @@ type="required"
 versionRange="${ae2_version_range}"
 ordering="AFTER"
 side="BOTH"
+
+# Chemicals in the ME network, written against Modern Mekanism (the 26.1.2 port
+# that keeps the 1.21.1 chemical API). Other ports with the new chemical API are
+# detected at startup, and the integration stays off with them.
+[[dependencies.${mod_id}]]
+modId="mekanism"
+type="optional"
+versionRange="${mekanism_version_range}"
+ordering="AFTER"
+side="BOTH"
+
+# This mod brings Applied Mekanistics' content back itself: with both, the ME
+# network would get two kinds of chemicals and two sets of chemical cells.
+[[dependencies.${mod_id}]]
+modId="appmek"
+type="incompatible"
+reason="AE2 Legacy Addons already includes Applied Mekanistics' chemical storage."
+side="BOTH"

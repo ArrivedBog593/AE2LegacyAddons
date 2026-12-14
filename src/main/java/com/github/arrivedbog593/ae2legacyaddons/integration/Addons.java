@@ -5,18 +5,27 @@ import com.github.arrivedbog593.ae2legacyaddons.integration.ae2wt.AE2WTIntegrati
 import com.github.arrivedbog593.ae2legacyaddons.integration.appbot.AppBotIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appex.AppExIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appflux.AppFluxIntegration;
-import com.github.arrivedbog593.ae2legacyaddons.integration.appmek.AppMekIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismApiCheck;
+import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.Lazy;
 
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 @SuppressWarnings("Convert2MethodRef")
 public enum Addons {
     AE2WTLIB("AE2WTLib", () -> new AE2WTIntegration(), true),
-    APPMEK("Applied Mekanistics", () -> new AppMekIntegration(), true),
+    // Our own Applied Mekanistics: chemicals in the ME network. Needs a Mekanism with the 1.21.1 chemical API
+    // (Modern Mekanism on 26.1.2), see MekanismApiCheck.
+    MEKANISM(
+            "Mekanism",
+            "Applied Mekanistics",
+            () -> new MekanismIntegration(),
+            true,
+            () -> MekanismApiCheck.isSupported()),
     APPBOT("Applied Botanics", () -> new AppBotIntegration(), true),
     APPEX("Applied Experienced", () -> new AppExIntegration(), true),
     APPFLUX("Applied Flux", () -> new AppFluxIntegration(), true),
@@ -29,21 +38,35 @@ public enum Addons {
 ;
 
     private final String modName;
+    private final String featureName;
     private final Supplier<IntegrationHelper> helper;
     private final boolean enabled; // TODO: Needs a more dynamic approach than this...
+    private final BooleanSupplier compatible;
 
     Addons(String modName) {
         this(modName, () -> new IntegrationHelper() {}, false);
     }
 
     Addons(String modName, Supplier<IntegrationHelper> helper, boolean enabled) {
-        this.modName = modName;
-        this.helper = Lazy.of(helper);
-        this.enabled = enabled;
+        this(modName, modName, helper, enabled, () -> true);
     }
 
-    public String getModName() {
-        return modName;
+    Addons(
+            String modName,
+            String featureName,
+            Supplier<IntegrationHelper> helper,
+            boolean enabled,
+            BooleanSupplier compatible) {
+        this.modName = modName;
+        this.featureName = featureName;
+        this.helper = Lazy.of(helper);
+        this.enabled = enabled;
+        this.compatible = compatible;
+    }
+
+    /** What this integration brings, as its creative tab is titled: the add-on it stands for, or the mod itself. */
+    public String getFeatureName() {
+        return featureName;
     }
 
     public String getModId() {
@@ -55,7 +78,7 @@ public enum Addons {
     }
 
     public boolean isLoaded() {
-        return enabled && ModList.get().isLoaded(getModId());
+        return enabled && ModList.get().isLoaded(getModId()) && compatible.getAsBoolean();
     }
 
     public Component getUnavailableTooltip() {

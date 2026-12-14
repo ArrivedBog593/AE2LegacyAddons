@@ -14,8 +14,8 @@ item_ids:
 # MEGA Cells: Radioactive Chemical Cell
 
 As part of its wider cross-add-on integration, MEGA features a second specialised cell exclusive to players also using
-*Mekanism* and the ***Applied Mekanistics*** add-on. If you're not using either of these and the recipes below are
-errored out instead, you can safely ignore this page and pretend this cell doesn't exist.
+*Mekanism*. If you're not using it and the recipes below are errored out instead, you can safely ignore this page and
+pretend this cell doesn't exist.
 
 ## Radioactive Chemical Cell
 
@@ -24,11 +24,11 @@ errored out instead, you can safely ignore this page and pretend this cell doesn
   <ItemImage id="radioactive_chemical_cell" scale="3" />
 </Row>
 
-The **MEGA Radioactive Chemical Cell**, as the name would imply, serves as a complement to the regular storage cells
-offered by *Applied Mekanistics* (and MEGA's own integration with this) to store *Mekanism*'s "chemicals". Normally,
-when using the regular chemical cells, one might have noticed that these come with a caveat: they will not store any
-chemical that is *radioactive*, which in Mekanism itself chiefly includes *Nuclear Waste*, *Polonium* and *Plutonium*.
-The Radioactive Cell, of course, stores nothing *but* the aforementioned chemicals.
+The **MEGA Radioactive Chemical Cell**, as the name would imply, serves as a complement to the regular
+[chemical storage cells](appmek.md) (and MEGA's own) that store *Mekanism*'s "chemicals". Normally, when using the
+regular chemical cells, one might have noticed that these come with a caveat: they will not store any chemical that is
+*radioactive*, which in Mekanism itself chiefly includes *Nuclear Waste*, *Polonium* and *Plutonium*. The Radioactive
+Cell, of course, stores nothing *but* the aforementioned chemicals.
 
 <Row>
   <RecipeFor id="radioactive_cell_component" />

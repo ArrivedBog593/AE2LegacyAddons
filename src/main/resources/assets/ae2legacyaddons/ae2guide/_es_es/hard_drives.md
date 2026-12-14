@@ -9,8 +9,10 @@ categories:
 item_ids:
   - item_hard_drive_housing
   - fluid_hard_drive_housing
+  - chemical_hard_drive_housing
   - mega_item_hard_drive_housing
   - mega_fluid_hard_drive_housing
+  - mega_chemical_hard_drive_housing
   - item_hard_drive_1k
   - item_hard_drive_4k
   - item_hard_drive_16k
@@ -31,6 +33,16 @@ item_ids:
   - fluid_hard_drive_16m
   - fluid_hard_drive_64m
   - fluid_hard_drive_256m
+  - chemical_hard_drive_1k
+  - chemical_hard_drive_4k
+  - chemical_hard_drive_16k
+  - chemical_hard_drive_64k
+  - chemical_hard_drive_256k
+  - chemical_hard_drive_1m
+  - chemical_hard_drive_4m
+  - chemical_hard_drive_16m
+  - chemical_hard_drive_64m
+  - chemical_hard_drive_256m
 ---
 
 # Discos duros
@@ -61,7 +73,7 @@ cuántos objetos o fluidos distintos lo formen. Son el equivalente de los comple
 ## Capacidad
 
 Cada disco duro contiene una cantidad total fija, que depende de su nivel: 1,000 unidades por cada "k" y 1,000,000 por
-cada "M". En los discos de objetos una unidad es un objeto; en los de fluidos, un cubo.
+cada "M". En los discos de objetos una unidad es un objeto; en los de fluidos y químicos, un cubo.
 
 | Disco duro                                     | Capacidad   |
 |------------------------------------------------|------------:|
@@ -76,7 +88,8 @@ cada "M". En los discos de objetos una unidad es un objeto; en los de fluidos, u
 | <ItemLink id="item_hard_drive_64m" />          | 64,000,000  |
 | <ItemLink id="item_hard_drive_256m" />         | 256,000,000 |
 
-Los discos duros de fluidos contienen las mismas cantidades, en cubos.
+Los discos duros de fluidos y de químicos contienen las mismas cantidades, en cubos. Los de químicos requieren
+*Mekanism* y, como las [celdas de almacenamiento de químicos](appmek.md), no admiten químicos radiactivos.
 
 ## Fabricación
 
@@ -92,6 +105,13 @@ almacenamiento correspondiente: las carcasas ME parten de las de AE2, y las carc
 <Row>
   <RecipeFor id="mega_item_hard_drive_housing" />
   <RecipeFor id="mega_fluid_hard_drive_housing" />
+</Row>
+
+Con *Mekanism*, las carcasas de químicos parten de las [carcasas de celda de químicos](appmek.md):
+
+<Row>
+  <RecipeFor id="chemical_hard_drive_housing" />
+  <RecipeFor id="mega_chemical_hard_drive_housing" />
 </Row>
 
 Al igual que las celdas de almacenamiento, el disco se puede fabricar desde cero o añadiendo un componente de

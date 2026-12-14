@@ -142,7 +142,7 @@ public final class HardDriveInventory implements StorageCell {
 
     @Override
     public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
-        if (storage == null || amount <= 0 || !drive.getKeyType().contains(what)) {
+        if (storage == null || amount <= 0 || !drive.getKeyType().contains(what) || drive.isBlackListed(what)) {
             return 0;
         }
 

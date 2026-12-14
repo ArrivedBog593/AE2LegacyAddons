@@ -20,7 +20,7 @@ import com.github.arrivedbog593.ae2legacyaddons.definition.MEGADataMaps;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAMenus;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
-import com.github.arrivedbog593.ae2legacyaddons.integration.appmek.RadioactiveCellItem;
+import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.RadioactiveCellItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.BulkCellItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.CellDockPart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAInterfacePart;
@@ -146,7 +146,7 @@ public final class MEGACells {
                 }
             }
 
-            if (Addons.APPMEK.isLoaded()) {
+            if (Addons.MEKANISM.isLoaded()) {
                 StorageCells.addCellHandler(RadioactiveCellItem.HANDLER);
             }
         });

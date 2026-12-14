@@ -16,9 +16,11 @@ stayed behind on older versions of Minecraft, rebuilt as a single add-on:
   specialised storage cells and other extra tooling.
 * [Hard Drives](hard_drives.md): storage cells without a limit on the number of types they can hold, the counterpart of
   the *AE2 Things* and *AE2 MEGA Things* add-ons.
+* [Applied Mekanistics](appmek.md): *Mekanism*'s chemicals in the ME network, with their own storage cells and P2P
+  tunnel. Needs Mekanism.
 
-Some of its items only appear when other mods it integrates with are installed, such as *Applied Experienced*. These
-have their own tabs in the creative inventory.
+Some of its items only appear when other mods it integrates with are installed, such as *Mekanism* or
+*Applied Experienced*. These have their own tabs in the creative inventory.
 
 ## Contents
 

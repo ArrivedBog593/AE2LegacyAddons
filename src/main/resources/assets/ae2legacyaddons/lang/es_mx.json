@@ -69,8 +69,8 @@
   "gui.tooltips.ae2legacyaddons.Contains": "Contiene: %s",
   "gui.tooltips.ae2legacyaddons.Quantity": "Cantidad: %s",
   "gui.tooltips.ae2legacyaddons.Empty": "Vacío",
-  "gui.tooltips.ae2legacyaddons.PartitionedFor": "Repartido para: %s",
-  "gui.tooltips.ae2legacyaddons.NotPartitioned": "Sin repartir",
+  "gui.tooltips.ae2legacyaddons.PartitionedFor": "Particionada para: %s",
+  "gui.tooltips.ae2legacyaddons.NotPartitioned": "Sin particionar",
   "gui.tooltips.ae2legacyaddons.MismatchedFilter": "¡El filtro no coincide! (%s)",
   "gui.tooltips.ae2legacyaddons.Compression": "Compresión: %s",
   "gui.tooltips.ae2legacyaddons.Enabled": "Activada",
@@ -99,7 +99,7 @@
   "pack.ae2legacyaddons.ClassicCellColours": "MEGA: colores clásicos de celdas",
   "pack.ae2legacyaddons.ClassicCellColoursDesc": "Los antiguos colores rojo-morado para los niveles de celdas de AE2 y MEGA.",
 
-  "_comment.megacells.appmek": "MEGA Cells: Applied Mekanistics integration (Mekanism chemicals)",
+  "_comment.megacells.mekanism": "MEGA Cells: Mekanism integration (chemicals)",
   "block.ae2legacyaddons.sky_osmium_block": "Bloque de osmio del cielo",
   "item.ae2legacyaddons.sky_osmium_ingot": "Lingote de osmio del cielo",
 
@@ -183,8 +183,10 @@
   "itemGroup.ae2legacyaddons.ae2_things": "AE2LA: AE2 Things",
   "item.ae2legacyaddons.item_hard_drive_housing": "Carcasa de disco duro de objetos ME",
   "item.ae2legacyaddons.fluid_hard_drive_housing": "Carcasa de disco duro de fluidos ME",
+  "item.ae2legacyaddons.chemical_hard_drive_housing": "Carcasa de disco duro de químicos ME",
   "item.ae2legacyaddons.mega_item_hard_drive_housing": "Carcasa de disco duro de objetos MEGA",
   "item.ae2legacyaddons.mega_fluid_hard_drive_housing": "Carcasa de disco duro de fluidos MEGA",
+  "item.ae2legacyaddons.mega_chemical_hard_drive_housing": "Carcasa de disco duro de químicos MEGA",
 
   "item.ae2legacyaddons.item_hard_drive_1k": "Disco duro de objetos ME de 1k",
   "item.ae2legacyaddons.item_hard_drive_4k": "Disco duro de objetos ME de 4k",
@@ -198,6 +200,12 @@
   "item.ae2legacyaddons.fluid_hard_drive_64k": "Disco duro de fluidos ME de 64k",
   "item.ae2legacyaddons.fluid_hard_drive_256k": "Disco duro de fluidos ME de 256k",
 
+  "item.ae2legacyaddons.chemical_hard_drive_1k": "Disco duro de químicos ME de 1k",
+  "item.ae2legacyaddons.chemical_hard_drive_4k": "Disco duro de químicos ME de 4k",
+  "item.ae2legacyaddons.chemical_hard_drive_16k": "Disco duro de químicos ME de 16k",
+  "item.ae2legacyaddons.chemical_hard_drive_64k": "Disco duro de químicos ME de 64k",
+  "item.ae2legacyaddons.chemical_hard_drive_256k": "Disco duro de químicos ME de 256k",
+
   "item.ae2legacyaddons.item_hard_drive_1m": "Disco duro de objetos MEGA de 1M",
   "item.ae2legacyaddons.item_hard_drive_4m": "Disco duro de objetos MEGA de 4M",
   "item.ae2legacyaddons.item_hard_drive_16m": "Disco duro de objetos MEGA de 16M",
@@ -209,6 +217,12 @@
   "item.ae2legacyaddons.fluid_hard_drive_16m": "Disco duro de fluidos MEGA de 16M",
   "item.ae2legacyaddons.fluid_hard_drive_64m": "Disco duro de fluidos MEGA de 64M",
   "item.ae2legacyaddons.fluid_hard_drive_256m": "Disco duro de fluidos MEGA de 256M",
+
+  "item.ae2legacyaddons.chemical_hard_drive_1m": "Disco duro de químicos MEGA de 1M",
+  "item.ae2legacyaddons.chemical_hard_drive_4m": "Disco duro de químicos MEGA de 4M",
+  "item.ae2legacyaddons.chemical_hard_drive_16m": "Disco duro de químicos MEGA de 16M",
+  "item.ae2legacyaddons.chemical_hard_drive_64m": "Disco duro de químicos MEGA de 64M",
+  "item.ae2legacyaddons.chemical_hard_drive_256m": "Disco duro de químicos MEGA de 256M",
   "gui.tooltips.ae2legacyaddons.HardDriveNoTypeLimit": "Admite cualquier cantidad de tipos",
   "gui.tooltips.ae2legacyaddons.HardDriveStored": "Almacenado: %s de %s",
   "gui.tooltips.ae2legacyaddons.HardDriveId": "ID del disco: %s",
@@ -218,5 +232,24 @@
   "commands.ae2legacyaddons.harddrive.id.empty": "Este disco duro está vacío, así que todavía no tiene ID",
   "commands.ae2legacyaddons.harddrive.id.not_drive": "Sostén un disco duro en la mano principal",
   "commands.ae2legacyaddons.harddrive.recover.success": "Se le ha dado a %s el disco duro %s",
-  "commands.ae2legacyaddons.harddrive.recover.unknown": "No existe ningún disco duro con el ID %s"
+  "commands.ae2legacyaddons.harddrive.recover.unknown": "No existe ningún disco duro con el ID %s",
+
+  "_comment.appmek": "Applied Mekanistics (Mekanism chemicals)",
+  "gui.ae2legacyaddons.Chemicals": "Químicos",
+  "gui.ae2legacyaddons.QioFrequency": "Frecuencia OEC (%s)",
+  "item.ae2legacyaddons.chemical_cell_housing": "Carcasa de celda de químicos ME",
+
+  "item.ae2legacyaddons.chemical_storage_cell_1k": "Celda de almacenamiento de químicos ME de 1k",
+  "item.ae2legacyaddons.chemical_storage_cell_4k": "Celda de almacenamiento de químicos ME de 4k",
+  "item.ae2legacyaddons.chemical_storage_cell_16k": "Celda de almacenamiento de químicos ME de 16k",
+  "item.ae2legacyaddons.chemical_storage_cell_64k": "Celda de almacenamiento de químicos ME de 64k",
+  "item.ae2legacyaddons.chemical_storage_cell_256k": "Celda de almacenamiento de químicos ME de 256k",
+
+  "item.ae2legacyaddons.portable_chemical_cell_1k": "Celda de químicos portátil de 1k",
+  "item.ae2legacyaddons.portable_chemical_cell_4k": "Celda de químicos portátil de 4k",
+  "item.ae2legacyaddons.portable_chemical_cell_16k": "Celda de químicos portátil de 16k",
+  "item.ae2legacyaddons.portable_chemical_cell_64k": "Celda de químicos portátil de 64k",
+  "item.ae2legacyaddons.portable_chemical_cell_256k": "Celda de químicos portátil de 256k",
+
+  "item.ae2legacyaddons.chemical_p2p_tunnel": "Túnel punto a punto de químicos"
 }

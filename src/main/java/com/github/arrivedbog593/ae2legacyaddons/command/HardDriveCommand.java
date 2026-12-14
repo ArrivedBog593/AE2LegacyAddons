@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons.command;
 
-import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEKey;
+import appeng.api.stacks.AEKeyType;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.github.arrivedbog593.ae2legacyaddons.definition.HardDriveComponents;
 import com.github.arrivedbog593.ae2legacyaddons.definition.HardDriveTexts;
@@ -70,12 +71,20 @@ public final class HardDriveCommand {
         }
 
         // The contents don't record which drive held them: give the largest one of their kind, so they fit.
-        var holdsFluids = contents.keySet().stream().anyMatch(key -> key instanceof AEFluidKey);
-        var keyTypeName = holdsFluids ? "fluid" : "item";
+        var keyType = contents.keySet().stream()
+                .findFirst()
+                .map(AEKey::getType)
+                .orElse(AEKeyType.items());
         var drive = HardDrives.getDrives().stream()
-                .filter(definition -> definition.keyTypeName().equals(keyTypeName))
+                .filter(definition -> definition.asItem() instanceof HardDriveItem item
+                        && item.getKeyType() == keyType)
                 .reduce((first, second) -> second.tier().bytes() > first.tier().bytes() ? second : first)
-                .orElseThrow();
+                .orElse(null);
+        if (drive == null) {
+            // Contents of a kind no drive stores in this game: chemicals without Mekanism.
+            context.getSource().sendFailure(HardDriveTexts.RecoverUnknown.text(id.toString()));
+            return 0;
+        }
 
         var stack = new ItemStack(drive);
         stack.set(HardDriveComponents.DRIVE_ID, id);
