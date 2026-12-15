@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "soulplied_energistics"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "ae2:cell_component_16k",
+    "e": "minecraft:echo_shard",
+    "p": "#c:plastics",
+    "q": "ae2:quartz_glass",
+    "s": "#c:ingots/pink_slime"
+  },
+  "pattern": [
+    "qeq",
+    "ece",
+    "psp"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:soul_storage_cell_16k"
+  }
+}

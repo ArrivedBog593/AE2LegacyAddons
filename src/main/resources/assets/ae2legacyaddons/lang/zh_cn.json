@@ -20,6 +20,10 @@
 
   "block.ae2legacyaddons.mega_interface": "MEGA接口",
   "block.ae2legacyaddons.mega_pattern_provider": "MEGA样板供应器",
+  "block.ae2legacyaddons.mega_molecular_assembler": "MEGA Molecular Assembler",
+  "gui.tooltips.ae2legacyaddons.CraftingJob": "Crafting Job %s of %s",
+  "gui.tooltips.ae2legacyaddons.NextCraftingJob": "Next Crafting Job",
+  "gui.tooltips.ae2legacyaddons.PreviousCraftingJob": "Previous Crafting Job",
 
   "block.ae2legacyaddons.mega_energy_cell": "超密能源元件",
 
@@ -250,5 +254,46 @@
   "item.ae2legacyaddons.portable_chemical_cell_64k": "64k Portable Chemical Cell",
   "item.ae2legacyaddons.portable_chemical_cell_256k": "256k Portable Chemical Cell",
 
-  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel"
+  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel",
+
+  "_comment.appsoul": "Applied Soul (Industrial Foregoing souls)",
+  "item.ae2legacyaddons.soul_cell_housing": "ME灵魂元件外壳",
+
+  "item.ae2legacyaddons.soul_storage_cell_1k": "1k ME灵魂存储元件",
+  "item.ae2legacyaddons.soul_storage_cell_4k": "4k ME灵魂存储元件",
+  "item.ae2legacyaddons.soul_storage_cell_16k": "16k ME灵魂存储元件",
+  "item.ae2legacyaddons.soul_storage_cell_64k": "64k ME灵魂存储元件",
+  "item.ae2legacyaddons.soul_storage_cell_256k": "256k ME灵魂存储元件",
+
+  "block.ae2legacyaddons.soul_collector": "灵魂收集器",
+  "item.ae2legacyaddons.range_card": "范围卡",
+  "item.ae2legacyaddons.ender_star": "末影之星",
+  "block.ae2legacyaddons.soul_broadcast": "灵魂广播器",
+  "item.ae2legacyaddons.broadcast_connect_tool": "灵魂广播器连接工具",
+  "gui.ae2legacyaddons.BroadcastTarget": "已经连接到: X: %s Y: %s Z: %s",
+  "gui.ae2legacyaddons.BroadcastDimension": "目标维度: %s",
+  "gui.ae2legacyaddons.BroadcastSelected": "成功连接至: X: %s Y: %s Z: %s",
+  "gui.ae2legacyaddons.BroadcastCleared": "成功清除了现有的连接",
+  "gui.ae2legacyaddons.BroadcastNeeded": "需要先连接至灵魂广播器",
+  "gui.ae2legacyaddons.BroadcastMissing": "The selected Soul Broadcast is gone",
+  "gui.ae2legacyaddons.BroadcastOtherDimension": "维度不匹配",
+  "gui.ae2legacyaddons.MachineConnected": "成功连接",
+  "gui.ae2legacyaddons.MachineDisconnected": "成功移除",
+  "gui.ae2legacyaddons.MachineTaken": "Already accelerated by another Soul Broadcast or Soul Card",
+  "gui.ae2legacyaddons.MachineOutOfRange": "超出距离限制(最大可连接距离: %s)",
+  "gui.ae2legacyaddons.MachineCannotAccelerate": "This block cannot be accelerated",
+  "gui.ae2legacyaddons.BroadcastLinkedMachines": "Machines: %s working of %s",
+  "gui.ae2legacyaddons.BroadcastRange": "Range: %s blocks",
+  "gui.ae2legacyaddons.BroadcastSoulCost": "Souls/min: %s (max %s)",
+  "gui.ae2legacyaddons.BroadcastMachineList": "Machines",
+  "gui.ae2legacyaddons.BroadcastMachineUnloaded": "Not loaded",
+  "gui.ae2legacyaddons.BroadcastMachineDistance": "%s blocks away",
+  "gui.ae2legacyaddons.BroadcastMachineHighlightHint": "Click to highlight it in the world",
+  "gui.ae2legacyaddons.BroadcastMachineUnlinkHint": "Click to unlink it",
+  "gui.ae2legacyaddons.CollectorLasers": "Laser Bases: %s",
+  "gui.ae2legacyaddons.CollectorRange": "Range: %s×%s chunks",
+  "gui.ae2legacyaddons.CollectorCollected": "Last minute: %s souls",
+  "item.ae2legacyaddons.soul_card": "Soul Card",
+  "gui.ae2legacyaddons.SoulCardMultiplier": "Speed: %s Soul Surges",
+  "gui.ae2legacyaddons.SoulCardHint": "Right-click to raise it, sneak + right-click to lower it"
 }

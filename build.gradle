@@ -88,6 +88,15 @@ sourceSets {
         runtimeClasspath += sourceSets.main.runtimeClasspath.filter { !it.name.startsWith('modern-mekanism-') } +
                 sourceSets.main.output
     }
+    // No sources: only the classpath of runClientWithoutSouls, the mod's
+    // without the soul mods (Soulplied Energistics, Industrial Foregoing Souls)
+    // and what only they need (Industrial Foregoing, Titanium).
+    withoutSouls {
+        def soulJars = ['soulplied-energistics-', 'industrial-foregoing-', 'titanium-']
+        runtimeClasspath += sourceSets.main.runtimeClasspath.filter { jar ->
+            !soulJars.any { jar.name.startsWith(it) }
+        } + sourceSets.main.output
+    }
 }
 
 // For the client runs.
@@ -132,6 +141,16 @@ neoForge {
             client()
             sourceSet = sourceSets.withoutMekanism
             gameDirectory = file("run/${minecraft_version}/client-without-mekanism")
+            guideFromSources(it)
+        }
+
+        // The client without the soul mods, to test the mod without them
+        // (their items as placeholders, pattern providers as AE2 makes them).
+        // Its own game directory for the same reason as above.
+        clientWithoutSouls {
+            client()
+            sourceSet = sourceSets.withoutSouls
+            gameDirectory = file("run/${minecraft_version}/client-without-souls")
             guideFromSources(it)
         }
 
@@ -206,6 +225,17 @@ dependencies {
     compileOnly "curse.maven:modern-mekanism-1850483:${mekanism_file}"
     localRuntime "curse.maven:modern-mekanism-1850483:${mekanism_file}"
     localRuntime "curse.maven:modern-mekanism-generators-1850538:${mekanism_generators_file}"
+
+    // Souls (our Applied Soul): Soulplied Energistics gives the soul key type,
+    // IF Souls the soul machines and the Soul Surge.
+    compileOnly "curse.maven:soulplied-energistics-1143614:${soulplied_file}"
+    localRuntime "curse.maven:soulplied-energistics-1143614:${soulplied_file}"
+    compileOnly "maven.modrinth:industrial-foregoing-souls:${if_souls_version}"
+    localRuntime "maven.modrinth:industrial-foregoing-souls:${if_souls_version}"
+    compileOnly "maven.modrinth:industrial-foregoing:${industrial_foregoing_version}"
+    localRuntime "maven.modrinth:industrial-foregoing:${industrial_foregoing_version}"
+    compileOnly "maven.modrinth:titanium:${titanium_version}"
+    localRuntime "maven.modrinth:titanium:${titanium_version}"
 
     // 1.21.1 stub, see gradle.properties.
     compileOnly "curse.maven:applied-botanics-addon-610632:${appbot_file}"

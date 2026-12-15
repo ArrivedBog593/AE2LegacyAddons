@@ -18,6 +18,9 @@ complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas
   equivalente de los complementos *AE2 Things* y *AE2 MEGA Things*.
 * [Applied Mekanistics](appmek.md): los químicos de *Mekanism* en la red ME, con sus propias celdas de almacenamiento y
   su túnel punto a punto. Requiere Mekanism.
+* [Applied Soul](appsoul.md): las almas de *Industrial Foregoing Souls* en la red ME, con sus propias celdas de
+  almacenamiento, un recolector y formas de acelerar máquinas con ellas. Requiere Industrial Foregoing Souls y
+  Soulplied Energistics.
 
 Algunos de sus objetos solo aparecen cuando están instalados otros mods con los que se integra, como
 *Mekanism* o *Applied Experienced*. Estos tienen sus propias pestañas en el inventario creativo.

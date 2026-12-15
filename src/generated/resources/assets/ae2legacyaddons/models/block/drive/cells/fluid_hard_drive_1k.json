@@ -1,0 +1,53 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "north",
+          "texture": "#cell",
+          "uv": [
+            6,
+            2,
+            0,
+            4
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#cell",
+          "uv": [
+            0,
+            2,
+            6,
+            4
+          ]
+        },
+        "up": {
+          "cullface": "north",
+          "texture": "#cell",
+          "uv": [
+            6,
+            2,
+            0,
+            4
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        6,
+        2,
+        2
+      ]
+    }
+  ],
+  "textures": {
+    "cell": "ae2legacyaddons:block/drive/cells/hard_drive_fluid",
+    "particle": "ae2legacyaddons:block/drive/cells/hard_drive_fluid"
+  }
+}

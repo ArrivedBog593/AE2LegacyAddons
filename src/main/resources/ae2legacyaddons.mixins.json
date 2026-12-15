@@ -11,9 +11,13 @@
     "CraftingBlockItemMixin",
     "ItemEntityMixin",
     "ItemMenuHostMixin",
-    "MEInventoryHandlerMixin"
+    "MEInventoryHandlerMixin",
+    "PatternProviderBlockEntityMixin",
+    "PatternProviderMenuMixin",
+    "PatternProviderPartMixin",
+    "SoulSurgeBlockEntityMixin"
   ],
-  "client": ["client.CellWorkbenchScreenMixin"],
+  "client": ["client.CellWorkbenchScreenMixin", "client.PatternProviderScreenMixin"],
   "injectors": {
     "defaultRequire": 1
   }

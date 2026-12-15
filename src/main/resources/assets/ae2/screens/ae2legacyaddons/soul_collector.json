@@ -1,0 +1,36 @@
+{
+  "includes": ["../common/common.json", "../common/player_inventory.json", "../common/toolbox.json"],
+  "background": {
+    "texture": "guis/ae2legacyaddons/soul_collector.png",
+    "srcRect": [0, 0, 176, 159]
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.soul_collector"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "lasers": {
+      "position": {
+        "left": 8,
+        "top": 20
+      }
+    },
+    "range": {
+      "position": {
+        "left": 8,
+        "top": 31
+      }
+    },
+    "collected": {
+      "position": {
+        "left": 8,
+        "top": 42
+      }
+    }
+  }
+}

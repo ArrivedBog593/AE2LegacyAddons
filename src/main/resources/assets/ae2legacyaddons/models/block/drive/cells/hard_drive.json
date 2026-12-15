@@ -1,7 +1,0 @@
-{
-  "parent": "ae2:block/drive_1k_item_cell",
-  "textures": {
-    "particle": "ae2legacyaddons:block/drive/cells/hard_drive",
-    "cell": "ae2legacyaddons:block/drive/cells/hard_drive"
-  }
-}

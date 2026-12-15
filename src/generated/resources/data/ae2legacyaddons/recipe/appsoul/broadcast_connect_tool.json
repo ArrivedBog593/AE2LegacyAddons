@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "soulplied_energistics"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "e": "minecraft:echo_shard",
+    "s": "ae2legacyaddons:ender_star",
+    "w": "ae2:wireless_receiver"
+  },
+  "pattern": [
+    "w",
+    "s",
+    "e"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:broadcast_connect_tool"
+  }
+}

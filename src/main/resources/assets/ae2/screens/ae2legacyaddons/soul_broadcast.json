@@ -1,0 +1,85 @@
+{
+  "includes": ["../common/common.json", "../common/player_inventory.json", "../common/toolbox.json"],
+  "background": {
+    "texture": "guis/ae2legacyaddons/soul_broadcast.png",
+    "srcRect": [0, 0, 176, 164]
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.soul_broadcast"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "linked_machines": {
+      "position": {
+        "left": 8,
+        "top": 20
+      }
+    },
+    "range": {
+      "position": {
+        "left": 8,
+        "top": 31
+      }
+    },
+    "soul_cost": {
+      "position": {
+        "left": 8,
+        "top": 42
+      }
+    },
+    "machineListTitle": {
+      "$comment": "Over the list of linked machines, on AE2's crafting CPU list images",
+      "text": {
+        "translate": "gui.ae2legacyaddons.BroadcastMachineList"
+      },
+      "position": {
+        "left": -81,
+        "top": 7
+      }
+    }
+  },
+  "widgets": {
+    "verticalToolbar": {
+      "$comment": "Left of the machine list, joined to it as on AE2's crafting status screen (the toolbar has no right edge of its own)",
+      "left": -85,
+      "top": 1
+    },
+    "machineList": {
+      "left": -88,
+      "top": 0,
+      "width": 94,
+      "height": 164
+    },
+    "machineScrollbar": {
+      "left": -11,
+      "top": 19,
+      "width": 12,
+      "height": 137
+    }
+  },
+  "images": {
+    "machineList": {
+      "texture": "guis/cpu_selector.png",
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "srcRect": [0, 0, 94, 164]
+    },
+    "machineListRow": {
+      "texture": "guis/cpu_selector.png",
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "srcRect": [100, 0, 67, 22]
+    },
+    "machineListRowFocused": {
+      "texture": "guis/cpu_selector.png",
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "srcRect": [100, 22, 67, 22]
+    }
+  }
+}

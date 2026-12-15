@@ -3,9 +3,12 @@ package com.github.arrivedbog593.ae2legacyaddons;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AE2LegacyAddonsCreativeTabs;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekMenus;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.HardDrives;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.soul.SoulIntegration;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -24,6 +27,14 @@ public final class AE2LegacyAddons {
         AppMekMenus.DR.register(modEventBus);
         if (Addons.MEKANISM.isLoaded()) {
             MekanismIntegration.init(modEventBus);
+        }
+
+        // Applied Soul's items, the same way: placeholders without the soul mods.
+        // The blocks first: their items go into AppSoulItems.DR.
+        AppSoulBlocks.DR.register(modEventBus);
+        AppSoulItems.DR.register(modEventBus);
+        if (Addons.APPLIEDSOUL.isLoaded()) {
+            SoulIntegration.init(modEventBus);
         }
 
         HardDrives.init(modEventBus);

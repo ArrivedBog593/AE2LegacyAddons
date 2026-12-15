@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "soulplied_energistics"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "e": "minecraft:echo_shard",
+    "i": "ae2:interface",
+    "s": "ae2legacyaddons:ender_star"
+  },
+  "pattern": [
+    "ese",
+    "sis",
+    "ese"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:soul_broadcast"
+  }
+}

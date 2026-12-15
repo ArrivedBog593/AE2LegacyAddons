@@ -5,7 +5,6 @@ import appeng.client.item.StorageCellStateTintSource;
 import appeng.core.AppEng;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekItems;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -87,55 +86,15 @@ public class AppMekModelProvider extends ModelProvider {
                         item,
                         ItemModelUtils.tintedModel(
                                 model, ItemModelUtils.constantTint(-1), new StorageCellStateTintSource()));
-                driveCell(cell.item().id().getPath(), TIERS.indexOf(size));
+                DriveCellModels.accept(
+                        blockModels,
+                        AE2LegacyAddons.id("block/drive/cells/" + cell.item().id().getPath()),
+                        AE2LegacyAddons.id("block/drive/cells/chemical_cells"),
+                        TIERS.indexOf(size));
             }
         }
 
         p2pTunnel();
-    }
-
-    // A cell inside an ME Drive: one row of the drive texture per tier, as Applied Mekanistics drew them.
-    private void driveCell(String id, int row) {
-        var texture = AE2LegacyAddons.id("block/drive/cells/chemical_cells").toString();
-
-        var textures = new JsonObject();
-        textures.addProperty("cell", texture);
-        textures.addProperty("particle", texture);
-
-        var faces = new JsonObject();
-        faces.add("north", face(0, row * 2, 6, row * 2 + 2));
-        faces.add("up", face(6, row * 2, 0, row * 2 + 2));
-        faces.add("down", face(6, row * 2, 0, row * 2 + 2));
-
-        var element = new JsonObject();
-        element.add("from", array(0, 0, 0));
-        element.add("to", array(6, 2, 2));
-        element.add("faces", faces);
-
-        var elements = new JsonArray();
-        elements.add(element);
-
-        var json = new JsonObject();
-        json.addProperty("ambientocclusion", false);
-        json.add("textures", textures);
-        json.add("elements", elements);
-        blockModels.modelOutput.accept(AE2LegacyAddons.id("block/drive/cells/" + id), () -> json);
-    }
-
-    private static JsonObject face(int u1, int v1, int u2, int v2) {
-        var face = new JsonObject();
-        face.add("uv", array(u1, v1, u2, v2));
-        face.addProperty("texture", "#cell");
-        face.addProperty("cullface", "north");
-        return face;
-    }
-
-    private static JsonArray array(int... values) {
-        var array = new JsonArray();
-        for (var value : values) {
-            array.add(value);
-        }
-        return array;
     }
 
     // Like AE2's own tunnels: their base model with our type texture. The part's full model, with the frequency and

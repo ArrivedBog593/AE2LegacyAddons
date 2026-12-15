@@ -17,13 +17,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 /**
  * Item models of the Hard Drives: the drive's own texture (textures/item/[id].png) with AE2's status LED on top,
- * tinted by the drive's state as AE2's cells are.
+ * tinted by the drive's state as AE2's cells are. Also how each drive looks inside an ME Drive: a row
+ * of AE2 Things' drive texture (ME item drives) or of AE2 MEGA Things' one for its type (the rest), as those mods drew
+ * them.
  */
 public class HardDriveModelProvider extends ModelProvider {
+    private static final List<String> ME_TIERS = List.of("1k", "4k", "16k", "64k", "256k");
+    private static final List<String> MEGA_TIERS = List.of("1m", "4m", "16m", "64m", "256m");
+
     public HardDriveModelProvider(PackOutput output) {
         super(output, AE2LegacyAddons.MOD_ID);
     }
@@ -58,7 +64,29 @@ public class HardDriveModelProvider extends ModelProvider {
                     item,
                     ItemModelUtils.tintedModel(
                             model, ItemModelUtils.constantTint(-1), new StorageCellStateTintSource()));
+            driveCell(blockModels, drive);
         }
+    }
+
+    private static void driveCell(BlockModelGenerators blockModels, HardDrives.Definition drive) {
+        var mega = drive.housing().id().getPath().startsWith("mega_");
+        var tier = (mega ? MEGA_TIERS : ME_TIERS).indexOf(drive.tier().namePrefix());
+        String texture;
+        int row;
+        if (!mega && drive.keyTypeName().equals("item")) {
+            // AE2 Things' texture: one row for every tier.
+            texture = "hard_drive_item";
+            row = 0;
+        } else {
+            // AE2 MEGA Things': 1M-256M from the top row, 1k-256k from the second.
+            texture = "hard_drive_" + (mega ? "mega_" : "") + drive.keyTypeName();
+            row = mega ? tier : tier + 1;
+        }
+        DriveCellModels.accept(
+                blockModels,
+                AE2LegacyAddons.id("block/drive/cells/" + drive.item().id().getPath()),
+                AE2LegacyAddons.id("block/drive/cells/" + texture),
+                row);
     }
 
     @NotNull

@@ -14,11 +14,11 @@ public final class HardDrivesClient {
         modEventBus.addListener(HardDrivesClient::registerDriveModels);
     }
 
-    // How a Hard Drive looks inside an ME Drive. One model for every tier while the textures are placeholders.
+    // How a Hard Drive looks inside an ME Drive: its own model (see HardDriveModelProvider).
     private static void registerDriveModels(InitializeClientRegistriesEvent event) {
-        var model = AE2LegacyAddons.id("block/drive/cells/hard_drive");
         for (var drive : HardDrives.getDrives()) {
-            StorageCellModels.registerModel(drive, model);
+            StorageCellModels.registerModel(
+                    drive, AE2LegacyAddons.id("block/drive/cells/" + drive.item().id().getPath()));
         }
     }
 }

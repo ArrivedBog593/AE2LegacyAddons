@@ -7,10 +7,12 @@ import com.github.arrivedbog593.ae2legacyaddons.integration.appex.AppExIntegrati
 import com.github.arrivedbog593.ae2legacyaddons.integration.appflux.AppFluxIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismApiCheck;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.soul.SoulIntegration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.util.Lazy;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
@@ -29,14 +31,23 @@ public enum Addons {
     APPBOT("Applied Botanics", () -> new AppBotIntegration(), true),
     APPEX("Applied Experienced", () -> new AppExIntegration(), true),
     APPFLUX("Applied Flux", () -> new AppFluxIntegration(), true),
+    // Our own Applied Soul: souls in the ME network. Soulplied Energistics gives the soul key type, and requires
+    // Industrial Foregoing Souls.
+    APPLIEDSOUL(
+            "soulplied_energistics",
+            "Soulplied Energistics",
+            "Applied Soul",
+            () -> new SoulIntegration(),
+            true,
+            () -> true),
     // No 26.1 release of these mods: their items stay registered as unavailable placeholders
     // (DummyIntegrationItem/Block), and their integration code was removed until they are ported.
     ARSENG("Ars Énergistique"),
     APPLIEDE("AppliedE"),
-    APPLIEDSOUL("Applied Soul"),
 // APPELEM("Applied Elemental"),
 ;
 
+    private final @Nullable String modId;
     private final String modName;
     private final String featureName;
     private final Supplier<IntegrationHelper> helper;
@@ -48,7 +59,7 @@ public enum Addons {
     }
 
     Addons(String modName, Supplier<IntegrationHelper> helper, boolean enabled) {
-        this(modName, modName, helper, enabled, () -> true);
+        this(null, modName, modName, helper, enabled, () -> true);
     }
 
     Addons(
@@ -57,6 +68,18 @@ public enum Addons {
             Supplier<IntegrationHelper> helper,
             boolean enabled,
             BooleanSupplier compatible) {
+        this(null, modName, featureName, helper, enabled, compatible);
+    }
+
+    // modId: the mod that switches the integration on, when it is not the constant's name in lower case.
+    Addons(
+            @Nullable String modId,
+            String modName,
+            String featureName,
+            Supplier<IntegrationHelper> helper,
+            boolean enabled,
+            BooleanSupplier compatible) {
+        this.modId = modId;
         this.modName = modName;
         this.featureName = featureName;
         this.helper = Lazy.of(helper);
@@ -70,7 +93,7 @@ public enum Addons {
     }
 
     public String getModId() {
-        return name().toLowerCase();
+        return modId != null ? modId : name().toLowerCase();
     }
 
     public IntegrationHelper getHelper() {

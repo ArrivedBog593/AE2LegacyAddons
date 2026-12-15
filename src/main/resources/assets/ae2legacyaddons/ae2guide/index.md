@@ -18,6 +18,8 @@ stayed behind on older versions of Minecraft, rebuilt as a single add-on:
   the *AE2 Things* and *AE2 MEGA Things* add-ons.
 * [Applied Mekanistics](appmek.md): *Mekanism*'s chemicals in the ME network, with their own storage cells and P2P
   tunnel. Needs Mekanism.
+* [Applied Soul](appsoul.md): *Industrial Foregoing Souls*' souls in the ME network, with their own storage cells, a
+  collector, and ways to speed machines up with them. Needs Industrial Foregoing Souls and Soulplied Energistics.
 
 Some of its items only appear when other mods it integrates with are installed, such as *Mekanism* or
 *Applied Experienced*. These have their own tabs in the creative inventory.

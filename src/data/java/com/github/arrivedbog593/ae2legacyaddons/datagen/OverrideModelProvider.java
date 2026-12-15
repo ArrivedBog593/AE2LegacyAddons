@@ -44,12 +44,12 @@ public class OverrideModelProvider extends ModelProvider {
         cells("item", AppEng.MOD_ID);
         cells("fluid", AppEng.MOD_ID);
 
-        // Applied Mekanistics' chemical cells are ours now.
+        // Applied Mekanistics' chemical cells and Applied Soul's soul cells are ours now.
         cells("chemical", MEGACells.MODID);
+        cells("soul", MEGACells.MODID);
         cells("mana", Addons.APPBOT);
         cells("source", Addons.ARSENG);
         cells("experience", Addons.APPEX);
-        cells("soul", Addons.APPLIEDSOUL);
     }
 
     private void cells(String keyType, Addons addon) {

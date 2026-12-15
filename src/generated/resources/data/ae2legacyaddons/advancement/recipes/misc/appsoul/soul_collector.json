@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "soulplied_energistics"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ender_star": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2legacyaddons:ender_star"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2legacyaddons:appsoul/soul_collector"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ender_star"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2legacyaddons:appsoul/soul_collector"
+    ]
+  }
+}

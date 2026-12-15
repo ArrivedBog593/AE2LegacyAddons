@@ -20,6 +20,10 @@
 
   "block.ae2legacyaddons.mega_interface": "MEGA Arayüz",
   "block.ae2legacyaddons.mega_pattern_provider": "MEGA Şablon Sağlayıcı",
+  "block.ae2legacyaddons.mega_molecular_assembler": "MEGA Molecular Assembler",
+  "gui.tooltips.ae2legacyaddons.CraftingJob": "Crafting Job %s of %s",
+  "gui.tooltips.ae2legacyaddons.NextCraftingJob": "Next Crafting Job",
+  "gui.tooltips.ae2legacyaddons.PreviousCraftingJob": "Previous Crafting Job",
 
   "block.ae2legacyaddons.mega_energy_cell": "Süper Yoğun Enerji Hücresi",
 
@@ -250,5 +254,46 @@
   "item.ae2legacyaddons.portable_chemical_cell_64k": "64k Portable Chemical Cell",
   "item.ae2legacyaddons.portable_chemical_cell_256k": "256k Portable Chemical Cell",
 
-  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel"
+  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel",
+
+  "_comment.appsoul": "Applied Soul (Industrial Foregoing souls)",
+  "item.ae2legacyaddons.soul_cell_housing": "ME Soul Cell Housing",
+
+  "item.ae2legacyaddons.soul_storage_cell_1k": "1k ME Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_4k": "4k ME Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_16k": "16k ME Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_64k": "64k ME Soul Storage Cell",
+  "item.ae2legacyaddons.soul_storage_cell_256k": "256k ME Soul Storage Cell",
+
+  "block.ae2legacyaddons.soul_collector": "Soul Collector",
+  "item.ae2legacyaddons.range_card": "Range Card",
+  "item.ae2legacyaddons.ender_star": "Ender Star",
+  "block.ae2legacyaddons.soul_broadcast": "Soul Broadcast",
+  "item.ae2legacyaddons.broadcast_connect_tool": "Broadcast Connect Tool",
+  "gui.ae2legacyaddons.BroadcastTarget": "Soul Broadcast: %s, %s, %s",
+  "gui.ae2legacyaddons.BroadcastDimension": "Dimension: %s",
+  "gui.ae2legacyaddons.BroadcastSelected": "Selected the Soul Broadcast at %s, %s, %s",
+  "gui.ae2legacyaddons.BroadcastCleared": "Soul Broadcast selection cleared",
+  "gui.ae2legacyaddons.BroadcastNeeded": "Select a Soul Broadcast first: right-click it with this tool",
+  "gui.ae2legacyaddons.BroadcastMissing": "The selected Soul Broadcast is gone",
+  "gui.ae2legacyaddons.BroadcastOtherDimension": "The selected Soul Broadcast is in another dimension",
+  "gui.ae2legacyaddons.MachineConnected": "Linked to the Soul Broadcast",
+  "gui.ae2legacyaddons.MachineDisconnected": "Unlinked from the Soul Broadcast",
+  "gui.ae2legacyaddons.MachineTaken": "Already accelerated by another Soul Broadcast or Soul Card",
+  "gui.ae2legacyaddons.MachineOutOfRange": "Out of range: at most %s blocks away",
+  "gui.ae2legacyaddons.MachineCannotAccelerate": "This block cannot be accelerated",
+  "gui.ae2legacyaddons.BroadcastLinkedMachines": "Machines: %s working of %s",
+  "gui.ae2legacyaddons.BroadcastRange": "Range: %s blocks",
+  "gui.ae2legacyaddons.BroadcastSoulCost": "Souls/min: %s (max %s)",
+  "gui.ae2legacyaddons.BroadcastMachineList": "Machines",
+  "gui.ae2legacyaddons.BroadcastMachineUnloaded": "Not loaded",
+  "gui.ae2legacyaddons.BroadcastMachineDistance": "%s blocks away",
+  "gui.ae2legacyaddons.BroadcastMachineHighlightHint": "Click to highlight it in the world",
+  "gui.ae2legacyaddons.BroadcastMachineUnlinkHint": "Click to unlink it",
+  "gui.ae2legacyaddons.CollectorLasers": "Laser Bases: %s",
+  "gui.ae2legacyaddons.CollectorRange": "Range: %s×%s chunks",
+  "gui.ae2legacyaddons.CollectorCollected": "Last minute: %s souls",
+  "item.ae2legacyaddons.soul_card": "Soul Card",
+  "gui.ae2legacyaddons.SoulCardMultiplier": "Speed: %s Soul Surges",
+  "gui.ae2legacyaddons.SoulCardHint": "Right-click to raise it, sneak + right-click to lower it"
 }

@@ -132,9 +132,15 @@ public final class AE2LegacyAddonsCreativeTabs {
 
     private static List<ItemLike> integrationItems(Addons addon) {
         var items = new ArrayList<ItemLike>();
-        // Applied Mekanistics' own items first, then MEGA's for the same add-on.
+        // The add-on's own items first (Applied Mekanistics', Applied Soul's), then MEGA's for the same add-on.
         if (addon == Addons.MEKANISM) {
             items.addAll(AppMekItems.getItems());
+        }
+        if (addon == Addons.APPLIEDSOUL) {
+            items.addAll(AppSoulItems.getItems());
+            for (var block : AppSoulBlocks.getBlocks()) {
+                items.add(block.item());
+            }
         }
         for (var block : MEGABlocks.getBlocks()) {
             if (MEGABlocks.getAddon(block) == addon) {

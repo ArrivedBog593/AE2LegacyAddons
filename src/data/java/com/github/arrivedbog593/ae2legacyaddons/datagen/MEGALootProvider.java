@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons.datagen;
 
 import appeng.core.definitions.BlockDefinition;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -26,6 +28,13 @@ public class MEGALootProvider extends LootTableProvider {
     }
 
     private static class BlockLoot extends BlockLootSubProvider {
+        // MEGA's blocks and Applied Soul's, which share the namespace.
+        private static List<BlockDefinition<?>> blocks() {
+            var blocks = new ArrayList<>(MEGABlocks.getBlocks());
+            blocks.addAll(AppSoulBlocks.getBlocks());
+            return blocks;
+        }
+
         protected BlockLoot(HolderLookup.Provider registries) {
             super(Set.of(), FeatureFlags.DEFAULT_FLAGS, registries);
         }
@@ -33,14 +42,14 @@ public class MEGALootProvider extends LootTableProvider {
         @NotNull
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            return MEGABlocks.getBlocks().stream()
+            return blocks().stream()
                     .<Block>map(BlockDefinition::block)
                     .toList();
         }
 
         @Override
         public void generate() {
-            for (var block : MEGABlocks.getBlocks()) {
+            for (var block : blocks()) {
                 add(
                         block.block(),
                         LootTable.lootTable()

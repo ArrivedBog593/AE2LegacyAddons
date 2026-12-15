@@ -20,6 +20,10 @@
 
   "block.ae2legacyaddons.mega_interface": "МЭ МЕГА интерфейс",
   "block.ae2legacyaddons.mega_pattern_provider": "МЭ МЕГА поставщик шаблонов",
+  "block.ae2legacyaddons.mega_molecular_assembler": "MEGA Molecular Assembler",
+  "gui.tooltips.ae2legacyaddons.CraftingJob": "Crafting Job %s of %s",
+  "gui.tooltips.ae2legacyaddons.NextCraftingJob": "Next Crafting Job",
+  "gui.tooltips.ae2legacyaddons.PreviousCraftingJob": "Previous Crafting Job",
 
   "block.ae2legacyaddons.mega_energy_cell": "Сверхплотное энергохранилище",
 
@@ -250,5 +254,46 @@
   "item.ae2legacyaddons.portable_chemical_cell_64k": "64k Portable Chemical Cell",
   "item.ae2legacyaddons.portable_chemical_cell_256k": "256k Portable Chemical Cell",
 
-  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel"
+  "item.ae2legacyaddons.chemical_p2p_tunnel": "Chemical P2P Tunnel",
+
+  "_comment.appsoul": "Applied Soul (Industrial Foregoing souls)",
+  "item.ae2legacyaddons.soul_cell_housing": "МЭ корпус для ячейки душ",
+
+  "item.ae2legacyaddons.soul_storage_cell_1k": "1К МЭ ячейка хранения душ",
+  "item.ae2legacyaddons.soul_storage_cell_4k": "4К МЭ ячейка хранения душ",
+  "item.ae2legacyaddons.soul_storage_cell_16k": "16К МЭ ячейка хранения душ",
+  "item.ae2legacyaddons.soul_storage_cell_64k": "64К МЭ ячейка хранения душ",
+  "item.ae2legacyaddons.soul_storage_cell_256k": "256К МЭ ячейка хранения душ",
+
+  "block.ae2legacyaddons.soul_collector": "МЭ сборщик душ",
+  "item.ae2legacyaddons.range_card": "Карта дальности",
+  "item.ae2legacyaddons.ender_star": "Эндер-звезда",
+  "block.ae2legacyaddons.soul_broadcast": "МЭ транслятор душ",
+  "item.ae2legacyaddons.broadcast_connect_tool": "Инструмент привязки транслятора",
+  "gui.ae2legacyaddons.BroadcastTarget": "Подключено к: X: %s Y: %s Z: %s",
+  "gui.ae2legacyaddons.BroadcastDimension": "Целевое измерение: %s",
+  "gui.ae2legacyaddons.BroadcastSelected": "Успешно подключено к: X: %s Y: %s Z: %s",
+  "gui.ae2legacyaddons.BroadcastCleared": "Настройки успешно сброшены",
+  "gui.ae2legacyaddons.BroadcastNeeded": "Необходимо подключить к МЭ транслятору душ",
+  "gui.ae2legacyaddons.BroadcastMissing": "The selected Soul Broadcast is gone",
+  "gui.ae2legacyaddons.BroadcastOtherDimension": "Измерения не совпадают",
+  "gui.ae2legacyaddons.MachineConnected": "Подключено",
+  "gui.ae2legacyaddons.MachineDisconnected": "Удалено",
+  "gui.ae2legacyaddons.MachineTaken": "Already accelerated by another Soul Broadcast or Soul Card",
+  "gui.ae2legacyaddons.MachineOutOfRange": "Вне зоны действия (Макс. дальность: %s)",
+  "gui.ae2legacyaddons.MachineCannotAccelerate": "This block cannot be accelerated",
+  "gui.ae2legacyaddons.BroadcastLinkedMachines": "Machines: %s working of %s",
+  "gui.ae2legacyaddons.BroadcastRange": "Range: %s blocks",
+  "gui.ae2legacyaddons.BroadcastSoulCost": "Souls/min: %s (max %s)",
+  "gui.ae2legacyaddons.BroadcastMachineList": "Machines",
+  "gui.ae2legacyaddons.BroadcastMachineUnloaded": "Not loaded",
+  "gui.ae2legacyaddons.BroadcastMachineDistance": "%s blocks away",
+  "gui.ae2legacyaddons.BroadcastMachineHighlightHint": "Click to highlight it in the world",
+  "gui.ae2legacyaddons.BroadcastMachineUnlinkHint": "Click to unlink it",
+  "gui.ae2legacyaddons.CollectorLasers": "Laser Bases: %s",
+  "gui.ae2legacyaddons.CollectorRange": "Range: %s×%s chunks",
+  "gui.ae2legacyaddons.CollectorCollected": "Last minute: %s souls",
+  "item.ae2legacyaddons.soul_card": "Soul Card",
+  "gui.ae2legacyaddons.SoulCardMultiplier": "Speed: %s Soul Surges",
+  "gui.ae2legacyaddons.SoulCardHint": "Right-click to raise it, sneak + right-click to lower it"
 }
