@@ -17,6 +17,7 @@ item_ids:
   - mega_crafting_monitor
   - mega_pattern_provider
   - cable_mega_pattern_provider
+  - mega_molecular_assembler
 ---
 
 # MEGA元件：自动合成
@@ -76,3 +77,13 @@ item_ids:
   <RecipeFor id="mega_pattern_provider" />
   <RecipeFor id="cable_mega_pattern_provider" />
 </Row>
+
+## MEGA分子装配室
+
+<BlockImage id="mega_molecular_assembler" scale="4" />
+
+**MEGA分子装配室**的工作方式与<ItemLink id="ae2:molecular_assembler" />相同，但能*同时*进行四项合成任务，每项任务的速度与普通装配室相同。
+它只接受相邻[样板供应器](ae2:items-blocks-machines/pattern_provider.md)发来的任务，因此没有放置样板的槽位；它的界面一次显示一项任务，可用按钮切换。
+最多5张<ItemLink id="ae2:speed_card" />可加速所有任务，每项任务消耗的能量与普通装配室相同。
+
+<RecipeFor id="mega_molecular_assembler" />

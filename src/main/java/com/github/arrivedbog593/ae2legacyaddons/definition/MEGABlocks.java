@@ -13,6 +13,7 @@ import appeng.decorative.AEDecorativeBlock;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGACraftingUnitType;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAInterfaceBlock;
+import com.github.arrivedbog593.ae2legacyaddons.block.MEGAMolecularAssemblerBlock;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAPatternProviderBlock;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationBlock;
@@ -140,6 +141,11 @@ public final class MEGABlocks {
             "MEGA Pattern Provider",
             "mega_pattern_provider",
             MEGAPatternProviderBlock::new,
+            AEBaseBlockItem::new);
+    public static final BlockDefinition<MEGAMolecularAssemblerBlock> MEGA_MOLECULAR_ASSEMBLER = block(
+            "MEGA Molecular Assembler",
+            "mega_molecular_assembler",
+            MEGAMolecularAssemblerBlock::new,
             AEBaseBlockItem::new);
 
     public static final BlockDefinition<?> MEGA_EMC_INTERFACE = integration(

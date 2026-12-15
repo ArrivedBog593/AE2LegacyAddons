@@ -8,6 +8,7 @@ import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.core.definitions.BlockDefinition;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAInterfaceBlockEntity;
+import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAMolecularAssemblerBlockEntity;
 import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAPatternProviderBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -55,6 +56,11 @@ public final class MEGABlockEntities {
             MEGAPatternProviderBlockEntity.class,
             MEGAPatternProviderBlockEntity::new,
             MEGABlocks.MEGA_PATTERN_PROVIDER);
+    public static final Supplier<BlockEntityType<MEGAMolecularAssemblerBlockEntity>> MEGA_MOLECULAR_ASSEMBLER = create(
+            "mega_molecular_assembler",
+            MEGAMolecularAssemblerBlockEntity.class,
+            MEGAMolecularAssemblerBlockEntity::new,
+            MEGABlocks.MEGA_MOLECULAR_ASSEMBLER);
 
     @SafeVarargs
     private static <T extends AEBaseBlockEntity> Supplier<BlockEntityType<T>> create(

@@ -17,6 +17,7 @@ item_ids:
   - mega_crafting_monitor
   - mega_pattern_provider
   - cable_mega_pattern_provider
+  - mega_molecular_assembler
 ---
 
 # MEGA Cells: Fabricación automática
@@ -81,3 +82,16 @@ manejar un total de 18 patrones. Como el normal, admite cualquier tipo de
   <RecipeFor id="mega_pattern_provider" />
   <RecipeFor id="cable_mega_pattern_provider" />
 </Row>
+
+## Ensamblador molecular MEGA
+
+<BlockImage id="mega_molecular_assembler" scale="4" />
+
+El **ensamblador molecular MEGA** funciona como el <ItemLink id="ae2:molecular_assembler" />, pero realiza *cuatro*
+trabajos de fabricación a la vez, cada uno a la velocidad de un ensamblador normal. Solo recibe trabajos de un
+[proveedor de patrones](ae2:items-blocks-machines/pattern_provider.md) adyacente, así que no tiene ranura para un patrón
+propio; su pantalla muestra un trabajo cada vez, con botones para pasar de uno a otro. Hasta 5
+<ItemLink id="ae2:speed_card" /> aceleran todos los trabajos, y cada trabajo gasta tanta energía como un ensamblador
+normal.
+
+<RecipeFor id="mega_molecular_assembler" />

@@ -20,6 +20,10 @@
 
   "block.ae2legacyaddons.mega_interface": "MEGA Interface",
   "block.ae2legacyaddons.mega_pattern_provider": "MEGA Pattern Provider",
+  "block.ae2legacyaddons.mega_molecular_assembler": "MEGA Molecular Assembler",
+  "gui.tooltips.ae2legacyaddons.CraftingJob": "Crafting Job %s of %s",
+  "gui.tooltips.ae2legacyaddons.NextCraftingJob": "Next Crafting Job",
+  "gui.tooltips.ae2legacyaddons.PreviousCraftingJob": "Previous Crafting Job",
 
   "block.ae2legacyaddons.mega_energy_cell": "Superdense Energy Cell",
 

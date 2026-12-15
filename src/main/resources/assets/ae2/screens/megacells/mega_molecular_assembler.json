@@ -1,0 +1,25 @@
+{
+  "includes": ["../molecular_assembler.json"],
+  "helpTopic": "ae2legacyaddons:crafting.md",
+  "background": {
+    "texture": "guis/megacells/mega_molecular_assembler.png",
+    "srcRect": [0, 0, 176, 199]
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_molecular_assembler"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "guis/megacells/mega_molecular_assembler.png",
+      "srcRect": [176, 0, 6, 18]
+    }
+  }
+}

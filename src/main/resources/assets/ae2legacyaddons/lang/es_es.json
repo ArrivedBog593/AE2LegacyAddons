@@ -20,6 +20,10 @@
 
   "block.ae2legacyaddons.mega_interface": "Interfaz MEGA",
   "block.ae2legacyaddons.mega_pattern_provider": "Proveedor de patrones MEGA",
+  "block.ae2legacyaddons.mega_molecular_assembler": "Ensamblador molecular MEGA",
+  "gui.tooltips.ae2legacyaddons.CraftingJob": "Trabajo de fabricación %s de %s",
+  "gui.tooltips.ae2legacyaddons.NextCraftingJob": "Siguiente trabajo de fabricación",
+  "gui.tooltips.ae2legacyaddons.PreviousCraftingJob": "Trabajo de fabricación anterior",
 
   "block.ae2legacyaddons.mega_energy_cell": "Celda de energía superdensa",
 

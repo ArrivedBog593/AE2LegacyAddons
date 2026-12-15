@@ -17,6 +17,7 @@ item_ids:
   - mega_crafting_monitor
   - mega_pattern_provider
   - cable_mega_pattern_provider
+  - mega_molecular_assembler
 ---
 
 # MEGA Cells: Auto-Crafting
@@ -82,3 +83,15 @@ trend of providing larger variants of appropriate AE2 devices by doubling the pa
   <RecipeFor id="mega_pattern_provider" />
   <RecipeFor id="cable_mega_pattern_provider" />
 </Row>
+
+## MEGA Molecular Assembler
+
+<BlockImage id="mega_molecular_assembler" scale="4" />
+
+The **MEGA Molecular Assembler** works like the <ItemLink id="ae2:molecular_assembler" />, but carries out *four*
+crafting jobs at once, each at the speed of a regular assembler. It only takes jobs from an adjacent
+[pattern provider](ae2:items-blocks-machines/pattern_provider.md), so it has no slot for a pattern of its own; its
+screen shows one job at a time, with buttons to go through them. Up to 5 <ItemLink id="ae2:speed_card" /> speed up
+every job, and each job uses as much power as a regular assembler.
+
+<RecipeFor id="mega_molecular_assembler" />

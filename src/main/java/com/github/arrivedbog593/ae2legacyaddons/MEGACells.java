@@ -7,6 +7,7 @@ import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.parts.RegisterPartCapabilitiesEvent;
 import appeng.api.storage.StorageCells;
 import appeng.api.upgrades.Upgrades;
+import appeng.blockentity.AEBaseInvBlockEntity;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.hotkeys.HotkeyActions;
@@ -25,6 +26,7 @@ import com.github.arrivedbog593.ae2legacyaddons.item.cell.BulkCellItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.CellDockPart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAInterfacePart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAPatternProviderPart;
+import com.github.arrivedbog593.ae2legacyaddons.misc.AssemblerAnimationPacket;
 import com.github.arrivedbog593.ae2legacyaddons.misc.CompressionService;
 import com.github.arrivedbog593.ae2legacyaddons.misc.SyncCompressionChainsPacket;
 import net.minecraft.resources.Identifier;
@@ -101,6 +103,8 @@ public final class MEGACells {
             Upgrades.add(AEItems.FUZZY_CARD, MEGABlocks.MEGA_INTERFACE, 1, interfaceGroup);
             Upgrades.add(AEItems.FUZZY_CARD, MEGAItems.MEGA_INTERFACE, 1, interfaceGroup);
 
+            Upgrades.add(AEItems.SPEED_CARD, MEGABlocks.MEGA_MOLECULAR_ASSEMBLER, 5);
+
             Upgrades.add(MEGAItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_TERMINAL, 2, wirelessTerminalGroup);
             Upgrades.add(MEGAItems.GREATER_ENERGY_CARD, AEItems.WIRELESS_CRAFTING_TERMINAL, 2, wirelessTerminalGroup);
 
@@ -173,6 +177,15 @@ public final class MEGACells {
                 MEGABlockEntities.MEGA_PATTERN_PROVIDER.get(),
                 (be, _) -> be.getLogic().getReturnInv());
 
+        // Pattern providers find crafting machines through this capability, and pipes take the outputs through the
+        // item one (AE2 registers both only for its own assembler).
+        event.registerBlockEntity(
+                AECapabilities.CRAFTING_MACHINE, MEGABlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(), (be, _) -> be);
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                MEGABlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(),
+                AEBaseInvBlockEntity::getExposedItemHandler);
+
         for (var cell : MEGAItems.getTieredCells()) {
             if (cell.portable() && cell.item().asItem() instanceof IAEItemPowerStorage powered) {
                 event.registerItem(
@@ -210,5 +223,7 @@ public final class MEGACells {
                 SyncCompressionChainsPacket.TYPE,
                 SyncCompressionChainsPacket.STREAM_CODEC,
                 CompressionService::syncToClient);
+        registrar.playToClient(
+                AssemblerAnimationPacket.TYPE, AssemblerAnimationPacket.STREAM_CODEC, AssemblerAnimationPacket::handle);
     }
 }

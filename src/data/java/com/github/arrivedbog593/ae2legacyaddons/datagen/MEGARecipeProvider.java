@@ -379,6 +379,13 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
                     .save(
                             output,
                             recipeKey("network/mega_interface_block"));
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, MEGABlocks.MEGA_MOLECULAR_ASSEMBLER)
+                    .requires(AEBlocks.MOLECULAR_ASSEMBLER)
+                    .requires(MEGAItems.ACCUMULATION_PROCESSOR)
+                    .unlockedBy("has_accumulation_processor", has(MEGAItems.ACCUMULATION_PROCESSOR))
+                    .unlockedBy("has_molecular_assembler", has(AEBlocks.MOLECULAR_ASSEMBLER))
+                    .save(output, recipeKey("network/mega_molecular_assembler"));
+
             ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, MEGAItems.MEGA_PATTERN_PROVIDER)
                     .requires(MEGABlocks.MEGA_PATTERN_PROVIDER)
                     .unlockedBy("has_mega_pattern_provider", has(MEGABlocks.MEGA_PATTERN_PROVIDER))

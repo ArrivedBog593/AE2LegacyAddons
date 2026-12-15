@@ -7,9 +7,11 @@ import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.implementations.PatternProviderMenu;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
+import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAMolecularAssemblerBlockEntity;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.PortableCellWorkbenchMenuHost;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.CellDockPart;
 import com.github.arrivedbog593.ae2legacyaddons.menu.CellDockMenu;
+import com.github.arrivedbog593.ae2legacyaddons.menu.MEGAMolecularAssemblerMenu;
 import com.github.arrivedbog593.ae2legacyaddons.menu.PortableCellWorkbenchMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -24,6 +26,8 @@ public final class MEGAMenus {
             createTyped("mega_interface", InterfaceMenu::new, InterfaceLogicHost.class);
     public static final Supplier<MenuType<PatternProviderMenu>> MEGA_PATTERN_PROVIDER =
             createTyped("mega_pattern_provider", PatternProviderMenu::new, PatternProviderLogicHost.class);
+    public static final Supplier<MenuType<MEGAMolecularAssemblerMenu>> MEGA_MOLECULAR_ASSEMBLER = create(
+            "mega_molecular_assembler", MEGAMolecularAssemblerMenu::new, MEGAMolecularAssemblerBlockEntity.class);
     public static final Supplier<MenuType<CellDockMenu>> CELL_DOCK =
             create("cell_dock", CellDockMenu::new, CellDockPart.class);
     public static final Supplier<MenuType<PortableCellWorkbenchMenu>> PORTABLE_CELL_WORKBENCH =

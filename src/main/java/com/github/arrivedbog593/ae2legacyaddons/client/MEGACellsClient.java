@@ -9,9 +9,11 @@ import appeng.menu.implementations.PatternProviderMenu;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.CellDockPartRenderer;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.MEGACraftingUnitModelProvider;
+import com.github.arrivedbog593.ae2legacyaddons.client.render.MEGAMolecularAssemblerRenderer;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.PortableCellWorkbenchClientTooltipComponent;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.CellDockScreen;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.MEGAInterfaceScreen;
+import com.github.arrivedbog593.ae2legacyaddons.client.screen.MEGAMolecularAssemblerScreen;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.PortableCellWorkbenchScreen;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlockEntities;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
@@ -67,6 +69,11 @@ public final class MEGACellsClient {
                 PatternProviderScreen<PatternProviderMenu>::new,
                 "/screens/megacells/mega_pattern_provider.json");
         InitScreens.register(
+                event,
+                MEGAMenus.MEGA_MOLECULAR_ASSEMBLER.get(),
+                MEGAMolecularAssemblerScreen::new,
+                "/screens/megacells/mega_molecular_assembler.json");
+        InitScreens.register(
                 event, MEGAMenus.CELL_DOCK.get(), CellDockScreen::new, "/screens/megacells/cell_dock.json");
         InitScreens.register(
                 event,
@@ -77,6 +84,8 @@ public final class MEGACellsClient {
 
     private static void initBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(MEGABlockEntities.MEGA_CRAFTING_MONITOR.get(), CraftingMonitorRenderer::new);
+        event.registerBlockEntityRenderer(
+                MEGABlockEntities.MEGA_MOLECULAR_ASSEMBLER.get(), MEGAMolecularAssemblerRenderer::new);
     }
 
     private static void initStorageCellModels(InitializeClientRegistriesEvent event) {

@@ -17,6 +17,7 @@ item_ids:
   - mega_crafting_monitor
   - mega_pattern_provider
   - cable_mega_pattern_provider
+  - mega_molecular_assembler
 ---
 
 # MEGA Cells: Fabricação Automática
@@ -82,3 +83,15 @@ tendência de fornecer variantes maiores de dispositivos AE2 apropriados, dobran
   <RecipeFor id="mega_pattern_provider" />
   <RecipeFor id="cable_mega_pattern_provider" />
 </Row>
+## Montador Molecular MEGA
+
+<BlockImage id="mega_molecular_assembler" scale="4" />
+
+O **Montador Molecular MEGA** funciona como o <ItemLink id="ae2:molecular_assembler" />, mas realiza *quatro* trabalhos
+de fabricação ao mesmo tempo, cada um na velocidade de um montador normal. Ele só recebe trabalhos de um
+[fornecedor de padrões](ae2:items-blocks-machines/pattern_provider.md) adjacente, por isso não tem espaço para um padrão
+próprio; sua tela mostra um trabalho por vez, com botões para passar de um para outro. Até 5
+<ItemLink id="ae2:speed_card" /> aceleram todos os trabalhos, e cada trabalho gasta tanta energia quanto um montador
+normal.
+
+<RecipeFor id="mega_molecular_assembler" />

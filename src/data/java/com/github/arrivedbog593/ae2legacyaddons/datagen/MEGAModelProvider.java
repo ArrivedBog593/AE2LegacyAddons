@@ -14,6 +14,7 @@ import appeng.datagen.providers.models.AE2ModelProvider;
 import appeng.datagen.providers.models.PartModelOutput;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGACraftingUnitType;
+import com.github.arrivedbog593.ae2legacyaddons.block.MEGAMolecularAssemblerBlock;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.MEGACraftingUnitModelProvider;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
@@ -24,6 +25,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -142,6 +144,7 @@ public class MEGAModelProvider extends ModelProvider {
         craftingMonitor();
         energyCell();
         patternProvider();
+        molecularAssembler();
 
         itemModels.itemModelOutput.accept(
                 MEGAItems.CELL_DOCK.asItem(),
@@ -476,6 +479,20 @@ public class MEGAModelProvider extends ModelProvider {
                                             .with(yRot(Quadrant.R270));
                             };
                         })));
+    }
+
+    // AE2's assembler model with our texture; AE2's light strip on top while powered.
+    private void molecularAssembler() {
+        var block = MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.block();
+        var model = MEGACells.makeId("block/mega_molecular_assembler");
+        rawModel(model, "ae2:block/molecular_assembler", Map.of("base", model, "particle", model));
+        blockModels.registerSimpleItemModel(block, model);
+
+        blockModels.blockStateOutput.accept(MultiPartGenerator.multiPart(block)
+                .with(plainVariant(model))
+                .with(
+                        BlockModelGenerators.condition().term(MEGAMolecularAssemblerBlock.POWERED, true),
+                        plainVariant(AppEng.makeId("block/molecular_assembler_lights"))));
     }
 
     private static VariantMutator xRot(Quadrant quadrant) {
