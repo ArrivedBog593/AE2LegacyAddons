@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:mana_cell_housing",
+    "ae2:cell_component_16k"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mana_storage_cell_16k"
+  }
+}

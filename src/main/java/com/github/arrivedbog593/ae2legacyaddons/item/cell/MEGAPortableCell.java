@@ -14,13 +14,24 @@ import java.util.Objects;
 public class MEGAPortableCell extends PortableCellItem {
     public MEGAPortableCell(
             Properties props, StorageTier tier, AEKeyType keyType, MenuType<MEStorageMenu> menu, int defaultColour) {
-        super(
+        this(
+                props,
+                tier,
                 keyType,
                 18 + (keyType.equals(AEKeyType.items()) ? (tier.index() - 5) * 9 : 0),
                 menu,
-                tier,
-                props.stacksTo(1),
                 defaultColour);
+    }
+
+    /** With a number of types of its own: one for a key type with a single key, such as mana. */
+    public MEGAPortableCell(
+            Properties props,
+            StorageTier tier,
+            AEKeyType keyType,
+            int totalTypes,
+            MenuType<MEStorageMenu> menu,
+            int defaultColour) {
+        super(keyType, totalTypes, menu, tier, props.stacksTo(1), defaultColour);
     }
 
     @Override

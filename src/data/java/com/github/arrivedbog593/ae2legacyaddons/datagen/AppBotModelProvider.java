@@ -1,0 +1,115 @@
+package com.github.arrivedbog593.ae2legacyaddons.datagen;
+
+import appeng.client.item.PortableCellColorTintSource;
+import appeng.client.item.StorageCellStateTintSource;
+import appeng.core.AppEng;
+import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
+import com.google.gson.JsonObject;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+/**
+ * Models of Applied Botanics' items: the cells (their own texture with AE2's status LED, tinted by state as AE2's
+ * cells are), the portable cells (layered like AE2's) and the cells inside an ME Drive.
+ */
+public class AppBotModelProvider extends ModelProvider {
+    private static final List<String> TIERS = List.of("1k", "4k", "16k", "64k", "256k");
+
+    private BlockModelGenerators blockModels;
+
+    public AppBotModelProvider(PackOutput output) {
+        super(output, AE2LegacyAddons.MOD_ID);
+    }
+
+    // Other providers share the namespace: each one generates only its own models, so none checks the others'.
+    @NotNull
+    @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return Stream.empty();
+    }
+
+    @NotNull
+    @Override
+    protected Stream<? extends Holder<Item>> getKnownItems() {
+        return Stream.empty();
+    }
+
+    @Override
+    protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {
+        this.blockModels = blockModels;
+
+        itemModels.generateFlatItem(AppBotItems.MANA_CELL_HOUSING.asItem(), ModelTemplates.FLAT_ITEM);
+
+        for (var cell : AppBotItems.getCells()) {
+            var item = cell.item().asItem();
+            var model = ModelLocationUtils.getModelLocation(item);
+            var size = cell.tier().namePrefix();
+
+            if (cell.portable()) {
+                // MEGA's mana housing, on AE2's portable cell parts.
+                var layers = new LinkedHashMap<String, Identifier>();
+                layers.put("layer0", AE2LegacyAddons.id("item/portable_cell_mana_housing"));
+                layers.put("layer1", AppEng.makeId("item/portable_cell_led"));
+                layers.put("layer2", AppEng.makeId("item/portable_cell_screen"));
+                layers.put("layer3", AppEng.makeId("item/portable_cell_side_" + size));
+                rawModel(model, layers);
+                itemModels.itemModelOutput.accept(
+                        item,
+                        ItemModelUtils.tintedModel(
+                                model,
+                                ItemModelUtils.constantTint(-1),
+                                new StorageCellStateTintSource(),
+                                new PortableCellColorTintSource()));
+            } else {
+                itemModels.generateLayeredItem(
+                        model,
+                        new Material(AE2LegacyAddons.id("item/" + cell.item().id().getPath())),
+                        new Material(AppEng.makeId("item/storage_cell_led")));
+                itemModels.itemModelOutput.accept(
+                        item,
+                        ItemModelUtils.tintedModel(
+                                model, ItemModelUtils.constantTint(-1), new StorageCellStateTintSource()));
+                DriveCellModels.accept(
+                        blockModels,
+                        AE2LegacyAddons.id("block/drive/cells/" + cell.item().id().getPath()),
+                        AE2LegacyAddons.id("block/drive/cells/mana_cells"),
+                        TIERS.indexOf(size));
+            }
+        }
+
+    }
+
+    // A generated item model with these layers.
+    private void rawModel(Identifier id, Map<String, Identifier> textures) {
+        var texturesJson = new JsonObject();
+        textures.forEach((slot, texture) -> texturesJson.addProperty(slot, texture.toString()));
+
+        var json = new JsonObject();
+        json.addProperty("parent", "minecraft:item/generated");
+        json.add("textures", texturesJson);
+        blockModels.modelOutput.accept(id, () -> json);
+    }
+
+    @NotNull
+    @Override
+    public String getName() {
+        return "Applied Botanics Models";
+    }
+}

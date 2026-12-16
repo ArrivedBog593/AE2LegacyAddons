@@ -53,3 +53,20 @@ modId="appmek"
 type="incompatible"
 reason="AE2 Legacy Addons already includes Applied Mekanistics' chemical storage."
 side="BOTH"
+
+# Mana in the ME network, our Applied Botanics, built on Botania Revived (the
+# unofficial NeoForge port of Botania, mod id botania).
+[[dependencies.${mod_id}]]
+modId="botania"
+type="optional"
+versionRange="[3.0.7,)"
+ordering="AFTER"
+side="BOTH"
+
+# This mod brings Applied Botanics' content back itself: with both, the ME
+# network would get two kinds of mana and two sets of mana cells.
+[[dependencies.${mod_id}]]
+modId="appbot"
+type="incompatible"
+reason="AE2 Legacy Addons already includes Applied Botanics' mana storage."
+side="BOTH"

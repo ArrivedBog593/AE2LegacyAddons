@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botania"
+    }
+  ],
+  "type": "ae2:storage_cell_disassembly",
+  "cell": "ae2legacyaddons:portable_mana_cell_64k",
+  "cell_disassembly_items": [
+    {
+      "id": "ae2:me_chest"
+    },
+    {
+      "id": "ae2:energy_cell"
+    },
+    {
+      "id": "ae2legacyaddons:mana_cell_housing"
+    },
+    {
+      "id": "ae2:cell_component_64k"
+    }
+  ]
+}

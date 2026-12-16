@@ -182,19 +182,19 @@ public final class MEGAItems {
     @SuppressWarnings("Convert2MethodRef") // A method reference would load MekanismIntegration without Mekanism
     public static final ItemDefinition<?> RADIOACTIVE_CHEMICAL_CELL = integrationItem("MEGA Radioactive Chemical Storage Cell", "radioactive_chemical_cell", () -> MekanismIntegration.radioactiveCell(), Addons.MEKANISM);
 
-    public static final ItemDefinition<?> MEGA_MANA_CELL_HOUSING = integrationItem("MEGA Mana Cell Housing", "mega_mana_cell_housing", () -> MaterialItem::new, Addons.APPBOT);
+    public static final ItemDefinition<?> MEGA_MANA_CELL_HOUSING = integrationItem("MEGA Mana Cell Housing", "mega_mana_cell_housing", () -> MaterialItem::new, Addons.BOTANIA);
 
-    public static final ItemDefinition<?> MANA_CELL_1M = integrationCell(TIER_1M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> MANA_CELL_4M = integrationCell(TIER_4M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> MANA_CELL_16M = integrationCell(TIER_16M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> MANA_CELL_64M = integrationCell(TIER_64M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> MANA_CELL_256M = integrationCell(TIER_256M, "Mana", Addons.APPBOT);
+    public static final ItemDefinition<?> MANA_CELL_1M = integrationCell(TIER_1M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> MANA_CELL_4M = integrationCell(TIER_4M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> MANA_CELL_16M = integrationCell(TIER_16M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> MANA_CELL_64M = integrationCell(TIER_64M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> MANA_CELL_256M = integrationCell(TIER_256M, "Mana", Addons.BOTANIA);
 
-    public static final ItemDefinition<?> PORTABLE_MANA_CELL_1M = integrationPortable(TIER_1M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> PORTABLE_MANA_CELL_4M = integrationPortable(TIER_4M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> PORTABLE_MANA_CELL_16M = integrationPortable(TIER_16M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> PORTABLE_MANA_CELL_64M = integrationPortable(TIER_64M, "Mana", Addons.APPBOT);
-    public static final ItemDefinition<?> PORTABLE_MANA_CELL_256M = integrationPortable(TIER_256M, "Mana", Addons.APPBOT);
+    public static final ItemDefinition<?> PORTABLE_MANA_CELL_1M = integrationPortable(TIER_1M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> PORTABLE_MANA_CELL_4M = integrationPortable(TIER_4M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> PORTABLE_MANA_CELL_16M = integrationPortable(TIER_16M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> PORTABLE_MANA_CELL_64M = integrationPortable(TIER_64M, "Mana", Addons.BOTANIA);
+    public static final ItemDefinition<?> PORTABLE_MANA_CELL_256M = integrationPortable(TIER_256M, "Mana", Addons.BOTANIA);
 
     public static final ItemDefinition<?> MEGA_SOURCE_CELL_HOUSING = integrationItem("MEGA Source Cell Housing", "mega_source_cell_housing", () -> MaterialItem::new, Addons.ARSENG);
 

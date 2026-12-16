@@ -3,7 +3,7 @@ package com.github.arrivedbog593.ae2legacyaddons.integration;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGATranslations;
 import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.ae2wt.AE2WTIntegration;
-import com.github.arrivedbog593.ae2legacyaddons.integration.appbot.AppBotIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.botania.BotaniaIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appex.AppExIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appflux.AppFluxIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEIntegration;
@@ -30,7 +30,8 @@ public enum Addons {
             () -> new MekanismIntegration(),
             true,
             () -> MekanismApiCheck.isSupported()),
-    APPBOT("Applied Botanics", () -> new AppBotIntegration(), true),
+    // Our own Applied Botanics: mana in the ME network, on Botania Revived (mod id botania).
+    BOTANIA("Botania", "Applied Botanics", () -> new BotaniaIntegration(), true, () -> true),
     APPEX("Applied Experienced", () -> new AppExIntegration(), true),
     APPFLUX("Applied Flux", () -> new AppFluxIntegration(), true),
     // Our own Applied Soul: souls in the ME network. Soulplied Energistics gives the soul key type, and requires

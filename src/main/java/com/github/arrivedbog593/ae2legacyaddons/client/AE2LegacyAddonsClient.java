@@ -16,6 +16,7 @@ public final class AE2LegacyAddonsClient {
         HardDrivesClient.init(modEventBus);
         AppMekClient.init(modEventBus);
         AppSoulClient.init(modEventBus);
+        AppBotClient.init(modEventBus);
         if (Addons.EXTENDEDAE.isLoaded()) {
             ExtendedAEClient.init(modEventBus);
         }

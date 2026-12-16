@@ -1,6 +1,8 @@
 package com.github.arrivedbog593.ae2legacyaddons;
 
 import com.github.arrivedbog593.ae2legacyaddons.definition.AE2LegacyAddonsCreativeTabs;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotMenus;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekMenus;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
@@ -9,6 +11,7 @@ import com.github.arrivedbog593.ae2legacyaddons.definition.HardDrives;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.botania.BotaniaIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.soul.SoulIntegration;
 import net.minecraft.resources.Identifier;
@@ -37,6 +40,13 @@ public final class AE2LegacyAddons {
         AppSoulItems.DR.register(modEventBus);
         if (Addons.APPLIEDSOUL.isLoaded()) {
             SoulIntegration.init(modEventBus);
+        }
+
+        // Applied Botanics' items and menu, the same way: placeholders without Botania.
+        AppBotItems.DR.register(modEventBus);
+        AppBotMenus.DR.register(modEventBus);
+        if (Addons.BOTANIA.isLoaded()) {
+            BotaniaIntegration.init(modEventBus);
         }
 
         // MEGA Extended: its blocks and parts are in MEGABlocks and MEGAItems (placeholders without ExtendedAE).

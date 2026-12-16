@@ -7,7 +7,7 @@
   ],
   "type": "botania:terra_plate",
   "ingredients": [
-    "appbot:mana_cell_housing",
+    "ae2legacyaddons:mana_cell_housing",
     "botania:mana_pearl",
     "botania:mana_diamond",
     "ae2:sky_dust",
@@ -15,6 +15,6 @@
   ],
   "mana": 2000000,
   "result": {
-    "item": "ae2legacyaddons:mega_mana_cell_housing"
+    "id": "ae2legacyaddons:mega_mana_cell_housing"
   }
 }

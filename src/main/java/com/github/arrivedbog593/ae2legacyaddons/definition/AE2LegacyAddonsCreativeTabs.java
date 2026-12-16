@@ -156,6 +156,9 @@ public final class AE2LegacyAddonsCreativeTabs {
         if (addon == Addons.MEKANISM) {
             items.addAll(AppMekItems.getItems());
         }
+        if (addon == Addons.BOTANIA) {
+            items.addAll(AppBotItems.getItems());
+        }
         if (addon == Addons.APPLIEDSOUL) {
             items.addAll(AppSoulItems.getItems());
             for (var block : AppSoulBlocks.getBlocks()) {

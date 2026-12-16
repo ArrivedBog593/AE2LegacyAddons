@@ -246,8 +246,11 @@ dependencies {
     localRuntime "maven.modrinth:advancedae:${advancedae_version}"
     localRuntime "maven.modrinth:geckolib:${geckolib_version}"
 
-    // 1.21.1 stub, see gradle.properties.
-    compileOnly "curse.maven:applied-botanics-addon-610632:${appbot_file}"
+    // Botania Revived: mana in the ME network (our Applied Botanics). Patchouli is
+    // the only mod it needs.
+    compileOnly "curse.maven:botania-revived-1725641:${botania_file}"
+    localRuntime "curse.maven:botania-revived-1725641:${botania_file}"
+    localRuntime "maven.modrinth:patchouli:${patchouli_version}"
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.7.1"
     testImplementation "org.assertj:assertj-core:3.27.7"

@@ -103,11 +103,11 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
             cell(conditional(output, Addons.MEKANISM), MEGAItems.CHEMICAL_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_CHEMICAL_CELL_HOUSING, Ingredient.of(items.getOrThrow(MEGATags.SKY_OSMIUM_INGOT)));
             cell(conditional(output, Addons.MEKANISM), MEGAItems.CHEMICAL_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_CHEMICAL_CELL_HOUSING, Ingredient.of(items.getOrThrow(MEGATags.SKY_OSMIUM_INGOT)));
 
-            cell(conditional(output, Addons.APPBOT), MEGAItems.MANA_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            cell(conditional(output, Addons.APPBOT), MEGAItems.MANA_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            cell(conditional(output, Addons.APPBOT), MEGAItems.MANA_CELL_16M, MEGAItems.CELL_COMPONENT_16M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            cell(conditional(output, Addons.APPBOT), MEGAItems.MANA_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            cell(conditional(output, Addons.APPBOT), MEGAItems.MANA_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            cell(conditional(output, Addons.BOTANIA), MEGAItems.MANA_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            cell(conditional(output, Addons.BOTANIA), MEGAItems.MANA_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            cell(conditional(output, Addons.BOTANIA), MEGAItems.MANA_CELL_16M, MEGAItems.CELL_COMPONENT_16M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            cell(conditional(output, Addons.BOTANIA), MEGAItems.MANA_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            cell(conditional(output, Addons.BOTANIA), MEGAItems.MANA_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_MANA_CELL_HOUSING);
 
             cell(conditional(output, Addons.ARSENG), MEGAItems.SOURCE_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_SOURCE_CELL_HOUSING);
             cell(conditional(output, Addons.ARSENG), MEGAItems.SOURCE_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_SOURCE_CELL_HOUSING);
@@ -139,11 +139,11 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
             portable(conditional(output, Addons.MEKANISM), MEGAItems.PORTABLE_CHEMICAL_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_CHEMICAL_CELL_HOUSING);
             portable(conditional(output, Addons.MEKANISM), MEGAItems.PORTABLE_CHEMICAL_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_CHEMICAL_CELL_HOUSING);
 
-            portable(conditional(output, Addons.APPBOT), MEGAItems.PORTABLE_MANA_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            portable(conditional(output, Addons.APPBOT), MEGAItems.PORTABLE_MANA_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            portable(conditional(output, Addons.APPBOT), MEGAItems.PORTABLE_MANA_CELL_16M, MEGAItems.CELL_COMPONENT_16M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            portable(conditional(output, Addons.APPBOT), MEGAItems.PORTABLE_MANA_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_MANA_CELL_HOUSING);
-            portable(conditional(output, Addons.APPBOT), MEGAItems.PORTABLE_MANA_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            portable(conditional(output, Addons.BOTANIA), MEGAItems.PORTABLE_MANA_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            portable(conditional(output, Addons.BOTANIA), MEGAItems.PORTABLE_MANA_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            portable(conditional(output, Addons.BOTANIA), MEGAItems.PORTABLE_MANA_CELL_16M, MEGAItems.CELL_COMPONENT_16M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            portable(conditional(output, Addons.BOTANIA), MEGAItems.PORTABLE_MANA_CELL_64M, MEGAItems.CELL_COMPONENT_64M, MEGAItems.MEGA_MANA_CELL_HOUSING);
+            portable(conditional(output, Addons.BOTANIA), MEGAItems.PORTABLE_MANA_CELL_256M, MEGAItems.CELL_COMPONENT_256M, MEGAItems.MEGA_MANA_CELL_HOUSING);
 
             portable(conditional(output, Addons.ARSENG), MEGAItems.PORTABLE_SOURCE_CELL_1M, MEGAItems.CELL_COMPONENT_1M, MEGAItems.MEGA_SOURCE_CELL_HOUSING);
             portable(conditional(output, Addons.ARSENG), MEGAItems.PORTABLE_SOURCE_CELL_4M, MEGAItems.CELL_COMPONENT_4M, MEGAItems.MEGA_SOURCE_CELL_HOUSING);

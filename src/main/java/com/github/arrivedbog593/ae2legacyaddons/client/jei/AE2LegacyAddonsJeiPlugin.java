@@ -2,6 +2,7 @@ package com.github.arrivedbog593.ae2legacyaddons.client.jei;
 
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
+import com.github.arrivedbog593.ae2legacyaddons.integration.botania.client.ManaJei;
 import com.github.arrivedbog593.ae2legacyaddons.integration.soul.client.SoulJei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -24,6 +25,9 @@ public final class AE2LegacyAddonsJeiPlugin implements IModPlugin {
     public void registerIngredients(IModIngredientRegistration registration) {
         if (Addons.APPLIEDSOUL.isLoaded()) {
             SoulJei.registerIngredients(registration);
+        }
+        if (Addons.BOTANIA.isLoaded()) {
+            ManaJei.registerIngredients(registration);
         }
     }
 }
