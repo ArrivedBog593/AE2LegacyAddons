@@ -28,6 +28,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import velrondevs.botania.api.BotaniaCapabilities;
+import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -47,8 +48,12 @@ import java.util.function.Function;
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's storage behaviours API is marked experimental
 public final class BotaniaIntegration implements IntegrationHelper {
-    /** How much mana an interface's or pattern provider's slot holds: a diluted Mana Pool, as in Applied Botanics. */
-    private static final long SLOT_CAPACITY = 10_000;
+    /**
+     * How much mana an interface's or pattern provider's slot holds: a Mana Pool. Applied Botanics had a diluted pool
+     * (10,000), but Botania Revived's sparks move mana in batches of 20,000 a second, each capped by what the source
+     * holds, so one such slot gave half a pool's rate. Ours: one configured slot is enough.
+     */
+    private static final long SLOT_CAPACITY = ManaPoolBlockEntity.MAX_MANA;
 
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(BotaniaIntegration::registerKeyType);
