@@ -15,6 +15,12 @@
     "ae2legacyaddons:mega_interface",
     "ae2legacyaddons:mega_pattern_provider",
     "ae2legacyaddons:mega_molecular_assembler",
+    "ae2legacyaddons:mega_extended_interface",
+    "ae2legacyaddons:mega_oversize_interface",
+    "ae2legacyaddons:mega_extended_pattern_provider",
+    "ae2legacyaddons:mega_extended_molecular_assembler",
+    "ae2legacyaddons:mega_advanced_pattern_provider",
+    "ae2legacyaddons:mega_extended_advanced_pattern_provider",
     "ae2legacyaddons:mega_emc_interface",
     "ae2legacyaddons:soul_collector",
     "ae2legacyaddons:soul_broadcast"

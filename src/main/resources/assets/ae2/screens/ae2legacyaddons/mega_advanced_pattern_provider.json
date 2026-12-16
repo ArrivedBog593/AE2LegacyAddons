@@ -1,0 +1,14 @@
+{
+  "includes": ["../megacells/mega_pattern_provider.json"],
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_advanced_pattern_provider"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

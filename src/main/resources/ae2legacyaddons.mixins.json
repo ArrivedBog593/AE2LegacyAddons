@@ -5,10 +5,13 @@
   "package": "com.github.arrivedbog593.ae2legacyaddons.mixin",
   "mixins": [
     "AbstractCraftingUnitBlockMixin",
+    "AdvPatternProviderCapacityUpgradeItemMixin",
+    "AdvPatternProviderUpgradeItemMixin",
     "CellWorkbenchBlockEntityMixin",
     "CellWorkbenchMenuMixin",
     "CondenserMEStorageMixin",
     "CraftingBlockItemMixin",
+    "GenericStackInvMixin",
     "ItemEntityMixin",
     "ItemMenuHostMixin",
     "MEInventoryHandlerMixin",

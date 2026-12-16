@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ],
+  "type": "extendedae:crystal_assembler",
+  "energy": 10000,
+  "input_items": [
+    {
+      "ingredient": [
+        "ae2legacyaddons:mega_pattern_provider",
+        "ae2legacyaddons:cable_mega_pattern_provider"
+      ]
+    },
+    {
+      "amount": 3,
+      "ingredient": "ae2:capacity_card"
+    },
+    {
+      "amount": 3,
+      "ingredient": "minecraft:crafting_table"
+    },
+    {
+      "ingredient": "extendedae:concurrent_processor"
+    },
+    {
+      "amount": 6,
+      "ingredient": "#ae2:glass_cable"
+    }
+  ],
+  "output": {
+    "id": "ae2legacyaddons:mega_extended_pattern_provider"
+  }
+}

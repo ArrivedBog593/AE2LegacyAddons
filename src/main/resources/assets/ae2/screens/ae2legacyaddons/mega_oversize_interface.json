@@ -1,0 +1,14 @@
+{
+  "includes": ["mega_extended_interface.json"],
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_oversize_interface"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

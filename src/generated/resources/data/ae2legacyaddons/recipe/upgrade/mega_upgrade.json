@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:accumulation_processor",
+    "#c:ingots"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mega_upgrade"
+  }
+}

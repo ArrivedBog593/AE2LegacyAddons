@@ -7,7 +7,7 @@ import appeng.api.networking.IGridServiceProvider;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.upgrades.IUpgradeableObject;
-import appeng.blockentity.crafting.PatternProviderBlockEntity;
+import appeng.blockentity.grid.AENetworkedBlockEntity;
 import appeng.parts.AEBasePart;
 import com.buuz135.soulplied_energistics.applied.SoulKey;
 import com.github.arrivedbog593.ae2legacyaddons.misc.PatternProviderUpgradesHost;
@@ -65,7 +65,7 @@ public final class SoulCardService implements IGridServiceProvider {
 
         for (var machineClass : grid.getMachineClasses()) {
             if (!AEBasePart.class.isAssignableFrom(machineClass)
-                    && !PatternProviderBlockEntity.class.isAssignableFrom(machineClass)) {
+                    && !PatternProviderUpgradesHost.class.isAssignableFrom(machineClass)) {
                 continue;
             }
             for (var machine : grid.getMachines(machineClass)) {
@@ -100,18 +100,18 @@ public final class SoulCardService implements IGridServiceProvider {
             var pos = part.getBlockEntity().getBlockPos();
             return new Holder(part, level, pos, List.of(pos.relative(side)), card);
         }
-        if (machine instanceof PatternProviderBlockEntity provider) {
+        if (machine instanceof PatternProviderUpgradesHost provider && machine instanceof AENetworkedBlockEntity blockEntity) {
             var card = findCard(provider);
-            if (card.isEmpty() || !provider.getMainNode().isActive()
-                    || !(provider.getLevel() instanceof ServerLevel level)) {
+            if (card.isEmpty() || !blockEntity.getMainNode().isActive()
+                    || !(blockEntity.getLevel() instanceof ServerLevel level)) {
                 return null;
             }
-            var pos = provider.getBlockPos();
+            var pos = blockEntity.getBlockPos();
             var targets = new ArrayList<BlockPos>();
             for (var side : provider.getTargets()) {
                 targets.add(pos.relative(side));
             }
-            return new Holder(provider, level, pos, targets, card);
+            return new Holder(blockEntity, level, pos, targets, card);
         }
         return null;
     }

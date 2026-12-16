@@ -16,6 +16,7 @@ import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
+import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.IntegrationHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -109,6 +110,20 @@ public final class SoulIntegration implements IntegrationHelper {
                 MEGAItems.MEGA_INTERFACE, AEParts.PATTERN_PROVIDER, MEGAItems.MEGA_PATTERN_PROVIDER,
                 AEBlocks.PATTERN_PROVIDER, MEGABlocks.MEGA_PATTERN_PROVIDER)) {
             Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
+        }
+        if (Addons.EXTENDEDAE.isLoaded()) {
+            for (var machine : List.of(MEGAItems.MEGA_EXTENDED_INTERFACE, MEGAItems.MEGA_OVERSIZE_INTERFACE,
+                    MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER,
+                    MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER)) {
+                Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
+            }
+        }
+        if (Addons.ADVANCEDAE.isLoaded()) {
+            for (var machine : List.of(MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER,
+                    MEGAItems.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER, MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER,
+                    MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER)) {
+                Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
+            }
         }
     }
 

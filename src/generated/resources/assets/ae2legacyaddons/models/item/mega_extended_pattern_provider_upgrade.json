@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ae2legacyaddons:item/mega_extended_pattern_provider_upgrade"
+  }
+}

@@ -89,6 +89,13 @@
   "item.ae2legacyaddons.cable_mega_interface": "MEGA interfész",
   "item.ae2legacyaddons.cable_mega_pattern_provider": "MEGA mintaszolgáltató",
 
+  "item.ae2legacyaddons.mega_upgrade": "MEGA Upgrade",
+  "gui.tooltips.ae2legacyaddons.UpgradeTitle": "Upgrades:",
+  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Use it on the placed machine: it keeps what it holds.",
+  "gui.tooltips.ae2legacyaddons.UpgradeCount": "Upgrades %s machines.",
+  "gui.tooltips.ae2legacyaddons.UpgradeAlsoMega": "Also upgrades MEGA pattern providers, keeping what they hold:",
+  "gui.tooltips.ae2legacyaddons.UpgradeEmptyFirst": "Empty the machine first: its jobs would be lost.",
+
   "item.ae2legacyaddons.greater_energy_card": "Nagyobb energiakártya",
 
   "item.ae2legacyaddons.cell_dock": "ME celladokkoló",
@@ -181,6 +188,30 @@
   "_comment.megacells.appliede": "MEGA Cells: AppliedE integration (ProjectE EMC)",
   "block.ae2legacyaddons.mega_emc_interface": "MEGA átváltoztató interfész",
   "item.ae2legacyaddons.cable_mega_emc_interface": "MEGA átváltoztató interfész",
+
+  "_comment.megaadvancedextended": "MEGA Advanced Extended (ExtendedAE and AdvancedAE)",
+  "itemGroup.ae2legacyaddons.mega_advanced_extended": "AE2LA: MEGA Advanced Extended",
+
+  "block.ae2legacyaddons.mega_extended_interface": "MEGA Extended Interface",
+  "block.ae2legacyaddons.mega_oversize_interface": "MEGA Oversize Interface",
+  "block.ae2legacyaddons.mega_extended_pattern_provider": "MEGA Extended Pattern Provider",
+  "block.ae2legacyaddons.mega_extended_molecular_assembler": "MEGA Extended Molecular Assembler",
+  "gui.tooltips.ae2legacyaddons.ConfigPage": "Config (%s/%s)",
+  "gui.tooltips.ae2legacyaddons.PatternsPage": "Patterns (%s/%s)",
+  "gui.tooltips.ae2legacyaddons.NextPage": "Next Page",
+  "gui.tooltips.ae2legacyaddons.PreviousPage": "Previous Page",
+
+  "item.ae2legacyaddons.cable_mega_extended_interface": "MEGA Extended Interface",
+  "item.ae2legacyaddons.cable_mega_oversize_interface": "MEGA Oversize Interface",
+  "item.ae2legacyaddons.cable_mega_extended_pattern_provider": "MEGA Extended Pattern Provider",
+
+  "block.ae2legacyaddons.mega_advanced_pattern_provider": "MEGA Advanced Pattern Provider",
+  "block.ae2legacyaddons.mega_extended_advanced_pattern_provider": "MEGA Extended Advanced Pattern Provider",
+  "item.ae2legacyaddons.cable_mega_advanced_pattern_provider": "MEGA Advanced Pattern Provider",
+  "item.ae2legacyaddons.cable_mega_extended_advanced_pattern_provider": "MEGA Extended Advanced Pattern Provider",
+
+  "item.ae2legacyaddons.mega_extended_pattern_provider_upgrade": "MEGA Extended Pattern Provider Upgrade",
+  "item.ae2legacyaddons.mega_extended_interface_upgrade": "MEGA Extended Interface Upgrade",
 
   "_comment.harddrives": "Hard Drives (AE2 Things and AE2 MEGA Things)",
   "itemGroup.ae2legacyaddons.ae2_things": "AE2LA: AE2 Things",

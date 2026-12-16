@@ -25,9 +25,11 @@ import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
+import appeng.menu.MenuOpener;
+import appeng.menu.locator.MenuLocators;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.CombinedInternalInventory;
-import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
+import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAMenus;
 import com.github.arrivedbog593.ae2legacyaddons.misc.AssemblerAnimationPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,6 +37,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -91,6 +95,15 @@ public class MEGAMolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
         return threads.length;
     }
 
+    /** Opens this assembler's menu (each assembler has its own, for its title). */
+    public void openMenu(Player player) {
+        MenuOpener.open(getMenuType(), player, MenuLocators.forBlockEntity(this));
+    }
+
+    protected MenuType<?> getMenuType() {
+        return MEGAMenus.MEGA_MOLECULAR_ASSEMBLER.get();
+    }
+
     public InternalInventory getThreadInventory(int thread) {
         return threads[thread].getGridInventory();
     }
@@ -107,7 +120,8 @@ public class MEGAMolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
 
     @Override
     public PatternContainerGroup getCraftingMachineInfo() {
-        var name = hasCustomName() ? getCustomName() : MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.stack().getItemName();
+        var item = getItemFromBlockEntity();
+        var name = hasCustomName() ? getCustomName() : new ItemStack(item).getItemName();
 
         // Like AE2's: list the acceleration cards, to tell assemblers apart
         List<Component> tooltip = List.of();
@@ -116,7 +130,7 @@ public class MEGAMolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
             tooltip = List.of(GuiText.CompatibleUpgrade.text(
                     Tooltips.of(AEItems.SPEED_CARD.stack().getItemName()), Tooltips.ofUnformattedNumber(cards)));
         }
-        return new PatternContainerGroup(AEItemKey.of(MEGABlocks.MEGA_MOLECULAR_ASSEMBLER), name, tooltip);
+        return new PatternContainerGroup(AEItemKey.of(item), name, tooltip);
     }
 
     @Override

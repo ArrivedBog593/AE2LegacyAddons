@@ -95,6 +95,10 @@ public class MEGAModelProvider extends ModelProvider {
         basicItem(MEGAItems.ACCUMULATION_PROCESSOR_PRINT);
         basicItem(MEGAItems.ACCUMULATION_PROCESSOR_PRESS);
 
+        basicItem(MEGAItems.MEGA_UPGRADE);
+        basicItem(MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER_UPGRADE);
+        basicItem(MEGAItems.MEGA_EXTENDED_INTERFACE_UPGRADE);
+
         basicItem(MEGAItems.MEGA_ITEM_CELL_HOUSING);
         basicItem(MEGAItems.MEGA_FLUID_CELL_HOUSING);
         basicItem(MEGAItems.MEGA_CHEMICAL_CELL_HOUSING);
@@ -134,17 +138,28 @@ public class MEGAModelProvider extends ModelProvider {
         simpleCube(MEGABlocks.SKY_BRONZE_BLOCK.block());
         simpleCube(MEGABlocks.SKY_OSMIUM_BLOCK.block());
         simpleCube(MEGABlocks.MEGA_INTERFACE.block());
+        simpleCube(MEGABlocks.MEGA_EXTENDED_INTERFACE.block());
+        simpleCube(MEGABlocks.MEGA_OVERSIZE_INTERFACE.block());
         simpleCube(MEGABlocks.MEGA_EMC_INTERFACE.block());
 
         interfaceOrProviderPart(MEGAItems.MEGA_INTERFACE);
         interfaceOrProviderPart(MEGAItems.MEGA_PATTERN_PROVIDER);
+        interfaceOrProviderPart(MEGAItems.MEGA_EXTENDED_INTERFACE);
+        interfaceOrProviderPart(MEGAItems.MEGA_OVERSIZE_INTERFACE);
+        interfaceOrProviderPart(MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER);
+        interfaceOrProviderPart(MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER);
+        interfaceOrProviderPart(MEGAItems.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER);
         // interfaceOrProviderPart(MEGAItems.MEGA_EMC_INTERFACE);
 
         craftingUnits();
         craftingMonitor();
         energyCell();
-        patternProvider();
-        molecularAssembler();
+        patternProvider(MEGABlocks.MEGA_PATTERN_PROVIDER.block());
+        patternProvider(MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER.block());
+        patternProvider(MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER.block());
+        patternProvider(MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER.block());
+        molecularAssembler(MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.block());
+        molecularAssembler(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER.block());
 
         itemModels.itemModelOutput.accept(
                 MEGAItems.CELL_DOCK.asItem(),
@@ -438,21 +453,22 @@ public class MEGAModelProvider extends ModelProvider {
                         entries));
     }
 
-    private void patternProvider() {
-        var normal = MEGACells.makeId("block/mega_pattern_provider");
+    // The block's textures under its id: <id>, <id>_alternate, <id>_alternate_arrow and <id>_alternate_front.
+    private void patternProvider(Block block) {
+        var normal = ModelLocationUtils.getModelLocation(block);
         rawModel(normal, "minecraft:block/cube_all", Map.of("all", normal));
-        blockModels.registerSimpleItemModel(MEGABlocks.MEGA_PATTERN_PROVIDER.block(), normal);
+        blockModels.registerSimpleItemModel(block, normal);
 
-        var oriented = MEGACells.makeId("block/mega_pattern_provider_oriented");
+        var oriented = normal.withSuffix("_oriented");
         rawModel(oriented, "minecraft:block/cube_bottom_top", new LinkedHashMap<>() {
             {
-                put("top", MEGACells.makeId("block/mega_pattern_provider_alternate_front"));
-                put("bottom", MEGACells.makeId("block/mega_pattern_provider_alternate"));
-                put("side", MEGACells.makeId("block/mega_pattern_provider_alternate_arrow"));
+                put("top", normal.withSuffix("_alternate_front"));
+                put("bottom", normal.withSuffix("_alternate"));
+                put("side", normal.withSuffix("_alternate_arrow"));
             }
         });
 
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(MEGABlocks.MEGA_PATTERN_PROVIDER.block())
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
                 .with(PropertyDispatch.initial(PatternProviderBlock.PUSH_DIRECTION)
                         .generate(pushDirection -> {
                             var forward = pushDirection.getDirection();
@@ -481,10 +497,9 @@ public class MEGAModelProvider extends ModelProvider {
                         })));
     }
 
-    // AE2's assembler model with our texture; AE2's light strip on top while powered.
-    private void molecularAssembler() {
-        var block = MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.block();
-        var model = MEGACells.makeId("block/mega_molecular_assembler");
+    // AE2's assembler model with the block's texture (under its id); AE2's light strip on top while powered.
+    private void molecularAssembler(Block block) {
+        var model = ModelLocationUtils.getModelLocation(block);
         rawModel(model, "ae2:block/molecular_assembler", Map.of("base", model, "particle", model));
         blockModels.registerSimpleItemModel(block, model);
 

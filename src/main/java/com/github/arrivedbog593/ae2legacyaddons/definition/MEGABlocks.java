@@ -17,6 +17,7 @@ import com.github.arrivedbog593.ae2legacyaddons.block.MEGAMolecularAssemblerBloc
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAPatternProviderBlock;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationBlock;
+import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -148,6 +149,55 @@ public final class MEGABlocks {
             MEGAMolecularAssemblerBlock::new,
             AEBaseBlockItem::new);
 
+    // MEGA Extended (with ExtendedAE): MEGA's blocks, with ExtendedAE's multiplier on top.
+    public static final BlockDefinition<?> MEGA_EXTENDED_INTERFACE = integrationBlock(
+            "MEGA Extended Interface",
+            "mega_extended_interface",
+            AEBaseBlock::metalProps,
+            MEGAInterfaceBlock::new,
+            AEBaseBlockItem::new,
+            Addons.EXTENDEDAE);
+    public static final BlockDefinition<?> MEGA_OVERSIZE_INTERFACE = integrationBlock(
+            "MEGA Oversize Interface",
+            "mega_oversize_interface",
+            AEBaseBlock::metalProps,
+            MEGAInterfaceBlock::new,
+            AEBaseBlockItem::new,
+            Addons.EXTENDEDAE);
+    public static final BlockDefinition<?> MEGA_EXTENDED_PATTERN_PROVIDER = integrationBlock(
+            "MEGA Extended Pattern Provider",
+            "mega_extended_pattern_provider",
+            AEBaseBlock::metalProps,
+            MEGAPatternProviderBlock::new,
+            AEBaseBlockItem::new,
+            Addons.EXTENDEDAE);
+    public static final BlockDefinition<?> MEGA_EXTENDED_MOLECULAR_ASSEMBLER = integrationBlock(
+            "MEGA Extended Molecular Assembler",
+            "mega_extended_molecular_assembler",
+            AEBaseBlock::metalProps,
+            MEGAMolecularAssemblerBlock::new,
+            AEBaseBlockItem::new,
+            Addons.EXTENDEDAE);
+
+    // MEGA Advanced (with AdvancedAE): AdvancedAE's pattern provider block. Lambdas: a method reference would load
+    // AdvancedAEIntegration, and with it AdvancedAE's classes, without AdvancedAE.
+    @SuppressWarnings("Convert2MethodRef")
+    public static final BlockDefinition<?> MEGA_ADVANCED_PATTERN_PROVIDER = integrationBlock(
+            "MEGA Advanced Pattern Provider",
+            "mega_advanced_pattern_provider",
+            AEBaseBlock::metalProps,
+            p -> AdvancedAEIntegration.providerBlock(p),
+            AEBaseBlockItem::new,
+            Addons.ADVANCEDAE);
+    @SuppressWarnings("Convert2MethodRef")
+    public static final BlockDefinition<?> MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER = integrationBlock(
+            "MEGA Extended Advanced Pattern Provider",
+            "mega_extended_advanced_pattern_provider",
+            AEBaseBlock::metalProps,
+            p -> AdvancedAEIntegration.providerBlock(p),
+            AEBaseBlockItem::new,
+            Addons.ADVANCEDAE);
+
     public static final BlockDefinition<?> MEGA_EMC_INTERFACE = integration(
             block(
                     "MEGA Transmutation Interface",
@@ -169,7 +219,7 @@ public final class MEGABlocks {
         return definition;
     }
 
-    @SuppressWarnings("SameParameterValue") // Generic helper for integration blocks; only Sky Osmium uses it so far
+    // props: the block's properties, kept by its placeholder too (the real block may add its own).
     private static BlockDefinition<?> integrationBlock(
             String englishName,
             String id,

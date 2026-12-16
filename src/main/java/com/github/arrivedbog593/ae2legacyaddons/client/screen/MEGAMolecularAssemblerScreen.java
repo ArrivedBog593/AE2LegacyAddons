@@ -3,7 +3,6 @@ package com.github.arrivedbog593.ae2legacyaddons.client.screen;
 import appeng.client.gui.implementations.UpgradeableScreen;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.widgets.IconButton;
 import appeng.client.gui.widgets.ProgressBar;
 import appeng.menu.SlotSemantics;
 import appeng.util.Icon;
@@ -30,8 +29,10 @@ public class MEGAMolecularAssemblerScreen extends UpgradeableScreen<MEGAMolecula
         progressBar = new ProgressBar(menu, style.getImage("progressBar"), ProgressBar.Direction.VERTICAL);
         widgets.add("progressBar", progressBar);
 
-        previous = new PageButton(-1, Icon.ARROW_LEFT, MEGATranslations.PreviousCraftingJob.text());
-        next = new PageButton(1, Icon.ARROW_RIGHT, MEGATranslations.NextCraftingJob.text());
+        previous = new PageButton(
+                Icon.ARROW_LEFT, MEGATranslations.PreviousCraftingJob.text(), () -> menu.setPage(menu.page - 1));
+        next = new PageButton(
+                Icon.ARROW_RIGHT, MEGATranslations.NextCraftingJob.text(), () -> menu.setPage(menu.page + 1));
         // Next above previous, as in ExtendedAE's screen.
         addToLeftToolbar(next);
         addToLeftToolbar(previous);
@@ -69,20 +70,5 @@ public class MEGAMolecularAssemblerScreen extends UpgradeableScreen<MEGAMolecula
                 18,
                 style.getColor(PaletteColor.DEFAULT_TEXT_COLOR).toARGB(),
                 false);
-    }
-
-    private class PageButton extends IconButton {
-        private final Icon icon;
-
-        PageButton(int step, Icon icon, Component message) {
-            super(_ -> menu.setPage(menu.page + step));
-            this.icon = icon;
-            setMessage(message);
-        }
-
-        @Override
-        protected Icon getIcon() {
-            return icon;
-        }
     }
 }

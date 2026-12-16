@@ -7,6 +7,8 @@ import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.HardDrives;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
+import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.soul.SoulIntegration;
 import net.minecraft.resources.Identifier;
@@ -35,6 +37,15 @@ public final class AE2LegacyAddons {
         AppSoulItems.DR.register(modEventBus);
         if (Addons.APPLIEDSOUL.isLoaded()) {
             SoulIntegration.init(modEventBus);
+        }
+
+        // MEGA Extended: its blocks and parts are in MEGABlocks and MEGAItems (placeholders without ExtendedAE).
+        if (Addons.EXTENDEDAE.isLoaded()) {
+            ExtendedAEIntegration.init(modEventBus);
+        }
+        // MEGA Advanced, the same way with AdvancedAE.
+        if (Addons.ADVANCEDAE.isLoaded()) {
+            AdvancedAEIntegration.init(modEventBus);
         }
 
         HardDrives.init(modEventBus);

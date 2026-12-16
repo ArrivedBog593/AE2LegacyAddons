@@ -237,6 +237,15 @@ dependencies {
     compileOnly "maven.modrinth:titanium:${titanium_version}"
     localRuntime "maven.modrinth:titanium:${titanium_version}"
 
+    // ExtendedAE and AdvancedAE: our MEGA Extended and MEGA Advanced blocks, and the
+    // Soul Card in their parts. Glodium (above) is ExtendedAE's library; GeckoLib
+    // is AdvancedAE's (it bundles AE2 Addon Lib and the AE2WTLib API itself).
+    compileOnly "curse.maven:ex-pattern-provider-892005:${extendedae_file}"
+    localRuntime "curse.maven:ex-pattern-provider-892005:${extendedae_file}"
+    compileOnly "maven.modrinth:advancedae:${advancedae_version}"
+    localRuntime "maven.modrinth:advancedae:${advancedae_version}"
+    localRuntime "maven.modrinth:geckolib:${geckolib_version}"
+
     // 1.21.1 stub, see gradle.properties.
     compileOnly "curse.maven:applied-botanics-addon-610632:${appbot_file}"
 

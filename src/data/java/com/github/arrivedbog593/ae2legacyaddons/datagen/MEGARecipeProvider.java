@@ -14,6 +14,7 @@ import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipeBuilder;
 import appeng.recipes.transform.TransformCircumstance;
 import appeng.recipes.transform.TransformRecipeBuilder;
+import com.glodblock.github.extendedae.recipe.CrystalAssemblerRecipeBuilder;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.datagen.integration.DummyObjects;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
@@ -33,15 +34,19 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.UnaryOperator;
 
 public class MEGARecipeProvider extends RecipeProvider.Runner {
     public MEGARecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -470,6 +475,198 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
                     .save(
                             conditional(output, Addons.APPLIEDE),
                             recipeKey("network/mega_emc_interface"));
+
+            megaExtended(output);
+            megaAdvanced(output);
+            upgrades(output);
+        }
+
+        // MEGA Extended: ExtendedAE's extended block plus an accumulation processor, as MEGA's blocks are AE2's plus
+        // one; and the parts to blocks and back. ExtendedAE is loaded in data runs, so its items are the real ones.
+        private void megaExtended(RecipeOutput output) {
+            var conditional = conditional(output, Addons.EXTENDEDAE);
+            var exInterface = modItem("extendedae", "ex_interface");
+            var oversizeInterface = modItem("extendedae", "oversize_interface");
+            var exPatternProvider = modItem("extendedae", "ex_pattern_provider");
+            var exAssembler = modItem("extendedae", "ex_molecular_assembler");
+
+            for (var recipe : List.of(
+                    Map.entry(MEGABlocks.MEGA_EXTENDED_INTERFACE, exInterface),
+                    Map.entry(MEGABlocks.MEGA_OVERSIZE_INTERFACE, oversizeInterface),
+                    Map.entry(MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER, exPatternProvider),
+                    Map.entry(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER, exAssembler))) {
+                var block = recipe.getKey();
+                var extended = recipe.getValue();
+                ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, block)
+                        .requires(extended)
+                        .requires(MEGAItems.ACCUMULATION_PROCESSOR)
+                        .unlockedBy("has_accumulation_processor", has(MEGAItems.ACCUMULATION_PROCESSOR))
+                        .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(extended).getPath(), has(extended))
+                        .save(conditional, recipeKey("network/" + block.id().getPath()));
+            }
+
+            // Or in ExtendedAE's crystal assembler: MEGA's machine plus what ExtendedAE's recipe adds to AE2's.
+            var concurrentProcessor = modItem("extendedae", "concurrent_processor");
+            extendedKit(
+                            assemble(MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER)
+                                    .input(Ingredient.of(MEGABlocks.MEGA_PATTERN_PROVIDER, MEGAItems.MEGA_PATTERN_PROVIDER)),
+                            PROVIDER_KIT)
+                    .save(conditional, assemblerId(MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER));
+            extendedKit(
+                            assemble(MEGABlocks.MEGA_EXTENDED_INTERFACE)
+                                    .input(Ingredient.of(MEGABlocks.MEGA_INTERFACE, MEGAItems.MEGA_INTERFACE)),
+                            INTERFACE_KIT)
+                    .save(conditional, assemblerId(MEGABlocks.MEGA_EXTENDED_INTERFACE));
+            // ExtendedAE's oversize interface is made from its extended one; ours from the MEGA Extended one.
+            assemble(MEGABlocks.MEGA_OVERSIZE_INTERFACE)
+                    .input(Ingredient.of(MEGABlocks.MEGA_EXTENDED_INTERFACE, MEGAItems.MEGA_EXTENDED_INTERFACE))
+                    .input(modItem("extendedae", "ingredient_buffer"))
+                    .input(concurrentProcessor, 2)
+                    .input(AEItems.ANNIHILATION_CORE, 2)
+                    .input(AEItems.FORMATION_CORE, 2)
+                    .power(50000)
+                    .save(conditional, assemblerId(MEGABlocks.MEGA_OVERSIZE_INTERFACE));
+            // ExtendedAE's assembler takes four of AE2's: one of them MEGA's, so that it costs one processor more.
+            assemble(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER)
+                    .input(MEGABlocks.MEGA_MOLECULAR_ASSEMBLER)
+                    .input(AEBlocks.MOLECULAR_ASSEMBLER, 3)
+                    .input(concurrentProcessor, 4)
+                    .input(ConventionTags.FLUIX_DUST, 4)
+                    .input(AEItems.ENGINEERING_PROCESSOR, 3)
+                    .input(AEItems.SPEED_CARD)
+                    .power(20000)
+                    .save(conditional, assemblerId(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER));
+
+            partAndBlock(conditional, MEGAItems.MEGA_EXTENDED_INTERFACE, MEGABlocks.MEGA_EXTENDED_INTERFACE);
+            partAndBlock(conditional, MEGAItems.MEGA_OVERSIZE_INTERFACE, MEGABlocks.MEGA_OVERSIZE_INTERFACE);
+            partAndBlock(
+                    conditional, MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER, MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER);
+        }
+
+        // MEGA Advanced: AdvancedAE's small or large provider plus an accumulation processor, and parts to blocks.
+        private void megaAdvanced(RecipeOutput output) {
+            var conditional = conditional(output, Addons.ADVANCEDAE);
+            for (var recipe : List.of(
+                    Map.entry(MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER, modItem("advanced_ae", "small_adv_pattern_provider")),
+                    Map.entry(
+                            MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER,
+                            modItem("advanced_ae", "adv_pattern_provider")))) {
+                var block = recipe.getKey();
+                var advanced = recipe.getValue();
+                ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, block)
+                        .requires(advanced)
+                        .requires(MEGAItems.ACCUMULATION_PROCESSOR)
+                        .unlockedBy("has_accumulation_processor", has(MEGAItems.ACCUMULATION_PROCESSOR))
+                        .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(advanced).getPath(), has(advanced))
+                        .save(conditional, recipeKey("network/" + block.id().getPath()));
+            }
+            // Or, with ExtendedAE, the large one from the small one in its crystal assembler, as AdvancedAE's.
+            extendedKit(
+                            assemble(MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER)
+                                    .input(Ingredient.of(
+                                            MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER,
+                                            MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER)),
+                            PROVIDER_KIT)
+                    .save(
+                            conditional(conditional, Addons.EXTENDEDAE),
+                            assemblerId(MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER));
+            // Or as AdvancedAE makes its own from AE2's and ExtendedAE's providers: from MEGA's and MEGA Extended's.
+            advancedFrom(
+                    conditional,
+                    MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER,
+                    Ingredient.of(MEGABlocks.MEGA_PATTERN_PROVIDER, MEGAItems.MEGA_PATTERN_PROVIDER));
+            advancedFrom(
+                    conditional(conditional, Addons.EXTENDEDAE),
+                    MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER,
+                    Ingredient.of(MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER, MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER));
+            partAndBlock(conditional, MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER, MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER);
+            partAndBlock(
+                    conditional,
+                    MEGAItems.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER,
+                    MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER);
+        }
+
+        // AdvancedAE's recipe for its providers: the provider, redstone, an ender pearl and a logic processor.
+        private void advancedFrom(RecipeOutput output, BlockDefinition<?> advanced, Ingredient provider) {
+            ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, advanced)
+                    .pattern("PR")
+                    .pattern("EL")
+                    .define('P', provider)
+                    .define('R', Items.REDSTONE)
+                    .define('E', Items.ENDER_PEARL)
+                    .define('L', AEItems.LOGIC_PROCESSOR)
+                    .unlockedBy("has_logic_processor", has(AEItems.LOGIC_PROCESSOR))
+                    .save(output, recipeKey("network/" + advanced.id().getPath() + "_crafting"));
+        }
+
+        // The upgrade items cost only what their machine adds, not a whole machine (ExtendedAE's own take one, and
+        // the machine they are used on is lost): else upgrading would cost more than crafting anew.
+        private void upgrades(RecipeOutput output) {
+            // MEGA's machines are the machine plus an accumulation processor.
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, MEGAItems.MEGA_UPGRADE)
+                    .requires(MEGAItems.ACCUMULATION_PROCESSOR)
+                    .requires(Tags.Items.INGOTS)
+                    .unlockedBy("has_accumulation_processor", has(MEGAItems.ACCUMULATION_PROCESSOR))
+                    .save(output, recipeKey("upgrade/" + MEGAItems.MEGA_UPGRADE.id().getPath()));
+
+            // ExtendedAE's are AE2's plus these, in its crystal assembler. On an accumulation processor, not an
+            // ingot: with an ingot the provider's would take what AdvancedAE's capacity upgrade takes.
+            var extended = conditional(output, Addons.EXTENDEDAE);
+            extendedUpgrade(extended, MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER_UPGRADE, PROVIDER_KIT);
+            extendedUpgrade(extended, MEGAItems.MEGA_EXTENDED_INTERFACE_UPGRADE, INTERFACE_KIT);
+
+            // AdvancedAE's own upgrade items take our providers too (mixins into them): no MEGA copies.
+        }
+
+        private void extendedUpgrade(
+                RecipeOutput output, ItemDefinition<?> upgrade, UnaryOperator<CrystalAssemblerRecipeBuilder> kit) {
+            extendedKit(assemble(upgrade).input(MEGAItems.ACCUMULATION_PROCESSOR), kit)
+                    .save(output, MEGACells.makeId("upgrade/" + upgrade.id().getPath()));
+        }
+
+        // What ExtendedAE's crystal assembler adds to AE2's pattern provider and interface to make its extended ones:
+        // three capacity cards, three of what kit adds (crafting tables, glass), a concurrent processor and six glass
+        // cables.
+        private static final UnaryOperator<CrystalAssemblerRecipeBuilder> PROVIDER_KIT =
+                recipe -> recipe.input(Items.CRAFTING_TABLE, 3);
+        private static final UnaryOperator<CrystalAssemblerRecipeBuilder> INTERFACE_KIT =
+                recipe -> recipe.input(ConventionTags.GLASS, 3);
+
+        private static CrystalAssemblerRecipeBuilder extendedKit(
+                CrystalAssemblerRecipeBuilder recipe, UnaryOperator<CrystalAssemblerRecipeBuilder> kit) {
+            return kit.apply(recipe.input(AEItems.CAPACITY_CARD, 3))
+                    .input(modItem("extendedae", "concurrent_processor"))
+                    .input(ConventionTags.GLASS_CABLE, 6)
+                    .power(10000);
+        }
+
+        private CrystalAssemblerRecipeBuilder assemble(ItemLike result) {
+            return CrystalAssemblerRecipeBuilder.assemble(result, items, null);
+        }
+
+        // A crystal assembler recipe making a machine, next to its crafting one: network/<id>_assembler.
+        private static Identifier assemblerId(BlockDefinition<?> block) {
+            return MEGACells.makeId("network/" + block.id().getPath() + "_assembler");
+        }
+
+        // A part from its block and back, under <block id>_part and <block id>_block.
+        private void partAndBlock(RecipeOutput output, ItemDefinition<?> part, BlockDefinition<?> block) {
+            var id = block.id().getPath();
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, part)
+                    .requires(block)
+                    .unlockedBy("has_" + id, has(block))
+                    .save(output, recipeKey("network/" + id + "_part"));
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, block)
+                    .requires(part)
+                    .unlockedBy("has_" + part.id().getPath(), has(part))
+                    .save(output, recipeKey("network/" + id + "_block"));
+        }
+
+        // Another mod's item, by id: it must be loaded in data runs.
+        private static Item modItem(String namespace, String path) {
+            var id = Identifier.fromNamespaceAndPath(namespace, path);
+            return BuiltInRegistries.ITEM.getOptional(id)
+                    .orElseThrow(() -> new IllegalStateException("Not loaded in data runs: " + id));
         }
 
         private void component(RecipeOutput output, StorageTier tier, StorageTier preceding, Ingredient binder) {

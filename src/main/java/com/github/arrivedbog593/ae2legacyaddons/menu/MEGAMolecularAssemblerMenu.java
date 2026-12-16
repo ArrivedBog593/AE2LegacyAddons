@@ -15,6 +15,7 @@ import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAMolecularAssemb
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAMenus;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -37,7 +38,13 @@ public class MEGAMolecularAssemblerMenu extends UpgradeableMenu<MEGAMolecularAss
     public int page;
 
     public MEGAMolecularAssemblerMenu(int id, Inventory playerInventory, MEGAMolecularAssemblerBlockEntity host) {
-        super(MEGAMenus.MEGA_MOLECULAR_ASSEMBLER.get(), id, playerInventory, host);
+        this(MEGAMenus.MEGA_MOLECULAR_ASSEMBLER.get(), id, playerInventory, host);
+    }
+
+    /** For another assembler's menu type (the MEGA Extended one). */
+    public MEGAMolecularAssemblerMenu(
+            MenuType<?> menuType, int id, Inventory playerInventory, MEGAMolecularAssemblerBlockEntity host) {
+        super(menuType, id, playerInventory, host);
         registerClientAction(SET_PAGE, ByteBufCodecs.VAR_INT, this::setPage);
     }
 

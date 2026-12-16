@@ -15,7 +15,13 @@ import appeng.menu.me.common.MEStorageMenu;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationItem;
+import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.MEGAExtendedInterfacePart;
+import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.MEGAExtendedPatternProviderPart;
+import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.MEGAOversizeInterfacePart;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.item.MachineUpgrade;
+import com.github.arrivedbog593.ae2legacyaddons.item.MachineUpgradeItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.BulkCellItem;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.MEGAPortableCell;
 import com.github.arrivedbog593.ae2legacyaddons.item.cell.PortableCellWorkbenchItem;
@@ -23,6 +29,7 @@ import com.github.arrivedbog593.ae2legacyaddons.item.part.CellDockPart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.DecompressionModulePart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAInterfacePart;
 import com.github.arrivedbog593.ae2legacyaddons.item.part.MEGAPatternProviderPart;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
@@ -115,6 +122,46 @@ public final class MEGAItems {
 
     public static final ItemDefinition<PartItem<CellDockPart>> CELL_DOCK = part("ME Cell Dock", "cell_dock", CellDockPart.class, CellDockPart::new);
     public static final ItemDefinition<PortableCellWorkbenchItem> PORTABLE_CELL_WORKBENCH = item("Portable Cell Workbench", "portable_cell_workbench", PortableCellWorkbenchItem::new);
+
+    public static final ItemDefinition<?> MEGA_EXTENDED_INTERFACE = integrationItem("MEGA Extended Interface", "cable_mega_extended_interface", () -> p -> new PartItem<>(p, MEGAExtendedInterfacePart.class, MEGAExtendedInterfacePart::new), Addons.EXTENDEDAE);
+    public static final ItemDefinition<?> MEGA_OVERSIZE_INTERFACE = integrationItem("MEGA Oversize Interface", "cable_mega_oversize_interface", () -> p -> new PartItem<>(p, MEGAOversizeInterfacePart.class, MEGAOversizeInterfacePart::new), Addons.EXTENDEDAE);
+    public static final ItemDefinition<?> MEGA_EXTENDED_PATTERN_PROVIDER = integrationItem("MEGA Extended Pattern Provider", "cable_mega_extended_pattern_provider", () -> p -> new PartItem<>(p, MEGAExtendedPatternProviderPart.class, MEGAExtendedPatternProviderPart::new), Addons.EXTENDEDAE);
+
+    @SuppressWarnings("Convert2MethodRef") // A method reference would load AdvancedAEIntegration without AdvancedAE
+    public static final ItemDefinition<?> MEGA_ADVANCED_PATTERN_PROVIDER = integrationItem("MEGA Advanced Pattern Provider", "cable_mega_advanced_pattern_provider", () -> AdvancedAEIntegration.megaProviderPart(), Addons.ADVANCEDAE);
+    @SuppressWarnings("Convert2MethodRef") // A method reference would load AdvancedAEIntegration without AdvancedAE
+    public static final ItemDefinition<?> MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER = integrationItem("MEGA Extended Advanced Pattern Provider", "cable_mega_extended_advanced_pattern_provider", () -> AdvancedAEIntegration.extendedProviderPart(), Addons.ADVANCEDAE);
+
+    // Upgrades: turn a placed machine into a bigger one, keeping what it holds (see MachineUpgradeItem). Each costs
+    // only what its machine adds, so that the machine it is used on is not lost.
+
+    // MEGA's: AE2's, ExtendedAE's and AdvancedAE's machines to their MEGA ones, which all add an accumulation
+    // processor. Machines of mods not installed are not registered, so never matched.
+    public static final ItemDefinition<MachineUpgradeItem> MEGA_UPGRADE = item("MEGA Upgrade", "mega_upgrade", p -> new MachineUpgradeItem(p,
+            upgrades(id("ae2", "pattern_provider"), ours("mega_pattern_provider"),
+                    id("ae2", "interface"), ours("mega_interface"),
+                    id("ae2", "molecular_assembler"), ours("mega_molecular_assembler"),
+                    id("extendedae", "ex_pattern_provider"), ours("mega_extended_pattern_provider"),
+                    id("extendedae", "ex_interface"), ours("mega_extended_interface"),
+                    id("extendedae", "oversize_interface"), ours("mega_oversize_interface"),
+                    id("extendedae", "ex_molecular_assembler"), ours("mega_extended_molecular_assembler"),
+                    id("advanced_ae", "small_adv_pattern_provider"), ours("mega_advanced_pattern_provider"),
+                    id("advanced_ae", "adv_pattern_provider"), ours("mega_extended_advanced_pattern_provider")),
+            Map.of(id("ae2", "cable_pattern_provider"), ours("cable_mega_pattern_provider"),
+                    id("ae2", "cable_interface"), ours("cable_mega_interface"),
+                    id("extendedae", "ex_pattern_provider_part"), ours("cable_mega_extended_pattern_provider"),
+                    id("extendedae", "ex_interface_part"), ours("cable_mega_extended_interface"),
+                    id("extendedae", "oversize_interface_part"), ours("cable_mega_oversize_interface"),
+                    id("advanced_ae", "small_adv_pattern_provider_part"), ours("cable_mega_advanced_pattern_provider"),
+                    id("advanced_ae", "adv_pattern_provider_part"), ours("cable_mega_extended_advanced_pattern_provider"))));
+
+    // MEGA Extended's: MEGA's machines to MEGA Extended ones, as ExtendedAE's crystal assembler recipes extend AE2's.
+    public static final ItemDefinition<?> MEGA_EXTENDED_PATTERN_PROVIDER_UPGRADE = integrationItem("MEGA Extended Pattern Provider Upgrade", "mega_extended_pattern_provider_upgrade", () -> p -> new MachineUpgradeItem(p,
+            upgrades(ours("mega_pattern_provider"), ours("mega_extended_pattern_provider")),
+            Map.of(ours("cable_mega_pattern_provider"), ours("cable_mega_extended_pattern_provider"))), Addons.EXTENDEDAE);
+    public static final ItemDefinition<?> MEGA_EXTENDED_INTERFACE_UPGRADE = integrationItem("MEGA Extended Interface Upgrade", "mega_extended_interface_upgrade", () -> p -> new MachineUpgradeItem(p,
+            upgrades(ours("mega_interface"), ours("mega_extended_interface")),
+            Map.of(ours("cable_mega_interface"), ours("cable_mega_extended_interface"))), Addons.EXTENDEDAE);
 
     public static final ItemDefinition<?> SKY_OSMIUM_INGOT = integrationItem("Sky Osmium Ingot", "sky_osmium_ingot", () -> MaterialItem::new, Item.Properties::fireResistant, Addons.MEKANISM);
     public static final ItemDefinition<?> MEGA_CHEMICAL_CELL_HOUSING = integrationItem("MEGA Chemical Cell Housing", "mega_chemical_cell_housing", () -> MaterialItem::new, Addons.MEKANISM);
@@ -300,6 +347,18 @@ public final class MEGAItems {
     private static ItemDefinition<?> integrationItem(
             String englishName, String id, Supplier<Function<Item.Properties, Item>> factory, Addons addon) {
         return integrationItem(englishName, id, factory, p -> p, addon);
+    }
+
+    private static Identifier id(String namespace, String path) {
+        return Identifier.fromNamespaceAndPath(namespace, path);
+    }
+
+    private static Identifier ours(String path) {
+        return MachineUpgrade.ours(path);
+    }
+
+    private static Map<Identifier, Identifier> upgrades(Identifier... fromTo) {
+        return MachineUpgrade.upgrades(fromTo);
     }
 
     public record CellDefinition(ItemDefinition<?> item, StorageTier tier, String keyType, boolean portable) {}

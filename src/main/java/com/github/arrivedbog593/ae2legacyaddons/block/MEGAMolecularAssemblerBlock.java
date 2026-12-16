@@ -2,10 +2,7 @@ package com.github.arrivedbog593.ae2legacyaddons.block;
 
 import appeng.block.AEBaseBlock;
 import appeng.block.AEBaseEntityBlock;
-import appeng.menu.MenuOpener;
-import appeng.menu.locator.MenuLocators;
 import com.github.arrivedbog593.ae2legacyaddons.block.entity.MEGAMolecularAssemblerBlockEntity;
-import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -50,7 +47,7 @@ public class MEGAMolecularAssemblerBlock extends AEBaseEntityBlock<MEGAMolecular
         }
 
         if (!level.isClientSide()) {
-            MenuOpener.open(MEGAMenus.MEGA_MOLECULAR_ASSEMBLER.get(), player, MenuLocators.forBlockEntity(be));
+            be.openMenu(player);
         }
         return InteractionResult.SUCCESS;
     }

@@ -89,6 +89,13 @@
   "item.ae2legacyaddons.cable_mega_interface": "Interfaz MEGA",
   "item.ae2legacyaddons.cable_mega_pattern_provider": "Proveedor de patrones MEGA",
 
+  "item.ae2legacyaddons.mega_upgrade": "Mejora MEGA",
+  "gui.tooltips.ae2legacyaddons.UpgradeTitle": "Mejora:",
+  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Úsala sobre la máquina colocada: conserva lo que contiene.",
+  "gui.tooltips.ae2legacyaddons.UpgradeCount": "Mejora %s máquinas.",
+  "gui.tooltips.ae2legacyaddons.UpgradeAlsoMega": "También mejora los proveedores de patrones MEGA, conservando lo que contienen:",
+  "gui.tooltips.ae2legacyaddons.UpgradeEmptyFirst": "Vacía la máquina primero: se perderían sus trabajos.",
+
   "item.ae2legacyaddons.greater_energy_card": "Tarjeta de energía superior",
 
   "item.ae2legacyaddons.cell_dock": "Base de celdas ME",
@@ -181,6 +188,30 @@
   "_comment.megacells.appliede": "MEGA Cells: AppliedE integration (ProjectE EMC)",
   "block.ae2legacyaddons.mega_emc_interface": "Interfaz de transmutación MEGA",
   "item.ae2legacyaddons.cable_mega_emc_interface": "Interfaz de transmutación MEGA",
+
+  "_comment.megaadvancedextended": "MEGA Advanced Extended (ExtendedAE and AdvancedAE)",
+  "itemGroup.ae2legacyaddons.mega_advanced_extended": "AE2LA: MEGA Advanced Extended",
+
+  "block.ae2legacyaddons.mega_extended_interface": "Interfaz MEGA extendida",
+  "block.ae2legacyaddons.mega_oversize_interface": "Interfaz MEGA sobredimensionada",
+  "block.ae2legacyaddons.mega_extended_pattern_provider": "Proveedor de patrones MEGA extendido",
+  "block.ae2legacyaddons.mega_extended_molecular_assembler": "Ensamblador molecular MEGA extendido",
+  "gui.tooltips.ae2legacyaddons.ConfigPage": "Configuración (%s/%s)",
+  "gui.tooltips.ae2legacyaddons.PatternsPage": "Patrones (%s/%s)",
+  "gui.tooltips.ae2legacyaddons.NextPage": "Siguiente página",
+  "gui.tooltips.ae2legacyaddons.PreviousPage": "Página anterior",
+
+  "item.ae2legacyaddons.cable_mega_extended_interface": "Interfaz MEGA extendida",
+  "item.ae2legacyaddons.cable_mega_oversize_interface": "Interfaz MEGA sobredimensionada",
+  "item.ae2legacyaddons.cable_mega_extended_pattern_provider": "Proveedor de patrones MEGA extendido",
+
+  "block.ae2legacyaddons.mega_advanced_pattern_provider": "Proveedor de patrones MEGA avanzado",
+  "block.ae2legacyaddons.mega_extended_advanced_pattern_provider": "Proveedor de patrones MEGA extendido avanzado",
+  "item.ae2legacyaddons.cable_mega_advanced_pattern_provider": "Proveedor de patrones MEGA avanzado",
+  "item.ae2legacyaddons.cable_mega_extended_advanced_pattern_provider": "Proveedor de patrones MEGA extendido avanzado",
+
+  "item.ae2legacyaddons.mega_extended_pattern_provider_upgrade": "Mejora de proveedor de patrones MEGA extendido",
+  "item.ae2legacyaddons.mega_extended_interface_upgrade": "Mejora de interfaz MEGA extendida",
 
   "_comment.harddrives": "Hard Drives (AE2 Things and AE2 MEGA Things)",
   "itemGroup.ae2legacyaddons.ae2_things": "AE2LA: AE2 Things",

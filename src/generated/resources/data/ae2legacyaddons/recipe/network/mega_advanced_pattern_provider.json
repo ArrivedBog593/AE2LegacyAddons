@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advanced_ae"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "advanced_ae:small_adv_pattern_provider",
+    "ae2legacyaddons:accumulation_processor"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mega_advanced_pattern_provider"
+  }
+}

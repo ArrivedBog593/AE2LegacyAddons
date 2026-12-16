@@ -6,7 +6,6 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.MachineUpgradesChanged;
 import appeng.api.upgrades.UpgradeInventories;
 import appeng.api.upgrades.Upgrades;
-import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.filter.IAEItemFilter;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulItems;
@@ -28,7 +27,8 @@ public final class PatternProviderUpgrades {
 
     private PatternProviderUpgrades() {}
 
-    public static IUpgradeInventory create(ItemLike provider, PatternProviderLogic logic, MachineUpgradesChanged changed) {
+    // logic: the provider's logic (AE2's or AdvancedAE's), where Applied Flux may have put its own upgrade inventory.
+    public static IUpgradeInventory create(ItemLike provider, Object logic, MachineUpgradesChanged changed) {
         var slots = Upgrades.getMaxInstallable(AppSoulItems.SOUL_CARD, provider);
         if (slots <= 0) {
             return UpgradeInventories.empty();
@@ -37,7 +37,7 @@ public final class PatternProviderUpgrades {
         var upgrades = UpgradeInventories.forMachine(provider, slots, changed);
         filter(upgrades, true);
         // Applied Flux's, reached through AE2's own interface (no class of its own needed).
-        if ((Object) logic instanceof IUpgradeableObject upgradeable) {
+        if (logic instanceof IUpgradeableObject upgradeable) {
             filter(upgradeable.getUpgrades(), false);
         }
         return upgrades;

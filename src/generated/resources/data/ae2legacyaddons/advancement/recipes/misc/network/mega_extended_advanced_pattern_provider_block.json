@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advanced_ae"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cable_mega_extended_advanced_pattern_provider": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2legacyaddons:cable_mega_extended_advanced_pattern_provider"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2legacyaddons:network/mega_extended_advanced_pattern_provider_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cable_mega_extended_advanced_pattern_provider"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2legacyaddons:network/mega_extended_advanced_pattern_provider_block"
+    ]
+  }
+}

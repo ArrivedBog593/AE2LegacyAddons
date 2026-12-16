@@ -1,10 +1,12 @@
 package com.github.arrivedbog593.ae2legacyaddons.integration;
 
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGATranslations;
+import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.ae2wt.AE2WTIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appbot.AppBotIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appex.AppExIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.appflux.AppFluxIntegration;
+import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismApiCheck;
 import com.github.arrivedbog593.ae2legacyaddons.integration.mekanism.MekanismIntegration;
 import com.github.arrivedbog593.ae2legacyaddons.integration.soul.SoulIntegration;
@@ -40,6 +42,11 @@ public enum Addons {
             () -> new SoulIntegration(),
             true,
             () -> true),
+    // Our own MEGA Extended blocks: ExtendedAE's extended pattern provider, interface and molecular assembler, with
+    // MEGA's multiplier on top.
+    EXTENDEDAE("ExtendedAE", "MEGA Extended", () -> new ExtendedAEIntegration(), true, () -> true),
+    // Our own MEGA Advanced pattern providers: AdvancedAE's, with MEGA's multiplier on top.
+    ADVANCEDAE("advanced_ae", "AdvancedAE", "MEGA Advanced", () -> new AdvancedAEIntegration(), true, () -> true),
     // No 26.1 release of these mods: their items stay registered as unavailable placeholders
     // (DummyIntegrationItem/Block), and their integration code was removed until they are ported.
     ARSENG("Ars Énergistique"),

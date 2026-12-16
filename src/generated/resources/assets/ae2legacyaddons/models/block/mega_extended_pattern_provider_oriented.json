@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "ae2legacyaddons:block/mega_extended_pattern_provider_alternate",
+    "side": "ae2legacyaddons:block/mega_extended_pattern_provider_alternate_arrow",
+    "top": "ae2legacyaddons:block/mega_extended_pattern_provider_alternate_front"
+  }
+}

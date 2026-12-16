@@ -1,0 +1,349 @@
+{
+  "$comment": "The MEGA Interface's page, repeated: the screen stacks every page of 18 slots where the first is (see MEGAExtendedInterfaceScreen). Each config slot's amount button sits on its page's spot.",
+  "includes": ["../megacells/mega_interface.json"],
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_extended_interface"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "interface_config": {
+      "$comment": "Drawn by the screen, with the page.",
+      "text": "",
+      "position": {
+        "left": 8,
+        "top": 24
+      }
+    }
+  },
+  "widgets": {
+    "amtButton19": {
+      "left": 8,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton20": {
+      "left": 26,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton21": {
+      "left": 44,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton22": {
+      "left": 62,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton23": {
+      "left": 80,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton24": {
+      "left": 98,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton25": {
+      "left": 116,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton26": {
+      "left": 134,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton27": {
+      "left": 152,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton28": {
+      "left": 8,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton29": {
+      "left": 26,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton30": {
+      "left": 44,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton31": {
+      "left": 62,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton32": {
+      "left": 80,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton33": {
+      "left": 98,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton34": {
+      "left": 116,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton35": {
+      "left": 134,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton36": {
+      "left": 152,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton37": {
+      "left": 8,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton38": {
+      "left": 26,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton39": {
+      "left": 44,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton40": {
+      "left": 62,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton41": {
+      "left": 80,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton42": {
+      "left": 98,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton43": {
+      "left": 116,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton44": {
+      "left": 134,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton45": {
+      "left": 152,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton46": {
+      "left": 8,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton47": {
+      "left": 26,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton48": {
+      "left": 44,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton49": {
+      "left": 62,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton50": {
+      "left": 80,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton51": {
+      "left": 98,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton52": {
+      "left": 116,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton53": {
+      "left": 134,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton54": {
+      "left": 152,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton55": {
+      "left": 8,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton56": {
+      "left": 26,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton57": {
+      "left": 44,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton58": {
+      "left": 62,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton59": {
+      "left": 80,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton60": {
+      "left": 98,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton61": {
+      "left": 116,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton62": {
+      "left": 134,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton63": {
+      "left": 152,
+      "top": 35,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton64": {
+      "left": 8,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton65": {
+      "left": 26,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton66": {
+      "left": 44,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton67": {
+      "left": 62,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton68": {
+      "left": 80,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton69": {
+      "left": 98,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton70": {
+      "left": 116,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton71": {
+      "left": 134,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    },
+    "amtButton72": {
+      "left": 152,
+      "top": 91,
+      "width": 16,
+      "height": 16
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$comment": "ExtendedAE's four rows of patterns; the screen stacks every page of 36 where the first is (see MEGAExtendedPatternProviderScreen).",
+  "includes": ["../pattern_provider.json"],
+  "helpTopic": "items-blocks-machines/pattern_provider.md",
+  "background": {
+    "texture": "guis/megacells/mega_extended_pattern_provider.png",
+    "srcRect": [0, 0, 176, 251]
+  },
+  "slots": {
+    "ENCODED_PATTERN": {
+      "left": 8,
+      "top": 45,
+      "grid": "BREAK_AFTER_9COLS"
+    },
+    "STORAGE": {
+      "left": 8,
+      "top": 133,
+      "grid": "HORIZONTAL"
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_extended_pattern_provider"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    },
+    "interface_config": {
+      "$comment": "Drawn by the screen, with the page.",
+      "text": "",
+      "position": {
+        "left": 8,
+        "top": 34
+      }
+    },
+    "interface_stored_items": {
+      "text": {
+        "translate": "gui.ae2.ReturnInventory"
+      },
+      "position": {
+        "left": 8,
+        "top": 122
+      }
+    }
+  }
+}

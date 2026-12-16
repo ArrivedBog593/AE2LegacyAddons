@@ -1,0 +1,14 @@
+{
+  "includes": ["../megacells/mega_molecular_assembler.json"],
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_extended_molecular_assembler"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -29,11 +30,16 @@ import java.util.function.Supplier;
  * <li>"AE2 Things": the Hard Drives (the counterpart of AE2 Things and AE2 MEGA Things).</li>
  * <li>One tab per integration with items (Applied Mekanistics for Mekanism, Applied Experienced...), only while the
  * mod it needs is installed: without it, its items are inert placeholders.</li>
+ * <li>"MEGA Advanced Extended": the MEGA Extended and MEGA Advanced blocks, parts and upgrades together (ExtendedAE's
+ * and AdvancedAE's), while either mod is installed.</li>
  * </ul>
  */
 public final class AE2LegacyAddonsCreativeTabs {
     private static final DeferredRegister<CreativeModeTab> DR =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, AE2LegacyAddons.MOD_ID);
+
+    /** The integrations whose items go into the one "MEGA Advanced Extended" tab. */
+    private static final Set<Addons> ADVANCED_EXTENDED = EnumSet.of(Addons.EXTENDEDAE, Addons.ADVANCEDAE);
 
     private AE2LegacyAddonsCreativeTabs() {}
 
@@ -58,17 +64,31 @@ public final class AE2LegacyAddonsCreativeTabs {
                 previous,
                 AE2LegacyAddonsCreativeTabs::hardDrives);
 
+        // ExtendedAE's and AdvancedAE's blocks share one tab, "MEGA Advanced Extended", after the others.
+        var advancedExtended = new ArrayList<ItemLike>();
         for (var addon : integrationsWithItems()) {
             if (!addon.isLoaded()) {
                 continue;
             }
             var items = integrationItems(addon);
+            if (ADVANCED_EXTENDED.contains(addon)) {
+                advancedExtended.addAll(items);
+                continue;
+            }
             previous = register(
                     addon.getModId(),
                     Component.translatable("itemGroup.ae2legacyaddons.integration", addon.getFeatureName()),
                     () -> items.getFirst().asItem().getDefaultInstance(),
                     previous,
                     (params, output) -> accept(output, params, items));
+        }
+        if (!advancedExtended.isEmpty()) {
+            register(
+                    "mega_advanced_extended",
+                    Component.translatable("itemGroup.ae2legacyaddons.mega_advanced_extended"),
+                    () -> advancedExtended.getFirst().asItem().getDefaultInstance(),
+                    previous,
+                    (params, output) -> accept(output, params, advancedExtended));
         }
 
         DR.register(modEventBus);
