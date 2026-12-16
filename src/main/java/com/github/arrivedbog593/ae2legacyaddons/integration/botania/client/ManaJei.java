@@ -111,9 +111,10 @@ public final class ManaJei {
             return stack.what() instanceof ManaKey mana ? mana : null;
         }
 
+        // One unit, a pool, as AE2 gives a bucket for a fluid: dragged into a config slot, 1 mana would show as ~0.
         @Override
         public GenericStack getStackFromIngredient(ManaKey mana) {
-            return new GenericStack(mana, 1);
+            return new GenericStack(mana, mana.getType().getAmountPerUnit());
         }
     }
 }
