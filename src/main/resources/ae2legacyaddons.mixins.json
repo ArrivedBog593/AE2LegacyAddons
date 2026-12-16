@@ -10,6 +10,7 @@
     "AdvPatternProviderMenuMixin",
     "AdvPatternProviderPartMixin",
     "AdvPatternProviderUpgradeItemMixin",
+    "BasicCellInventoryMixin",
     "CellWorkbenchBlockEntityMixin",
     "CellWorkbenchMenuMixin",
     "CondenserMEStorageMixin",

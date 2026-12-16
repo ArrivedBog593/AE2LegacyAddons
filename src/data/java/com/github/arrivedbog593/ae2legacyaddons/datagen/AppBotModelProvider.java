@@ -63,12 +63,13 @@ public class AppBotModelProvider extends ModelProvider {
             var size = cell.tier().namePrefix();
 
             if (cell.portable()) {
-                // MEGA's mana housing, on AE2's portable cell parts.
+                // Applied Botanics' blue housing, screen and tier sides (MEGA's 1M-256M keep MEGA's green housing),
+                // with AE2's LED.
                 var layers = new LinkedHashMap<String, Identifier>();
-                layers.put("layer0", AE2LegacyAddons.id("item/portable_cell_mana_housing"));
+                layers.put("layer0", AE2LegacyAddons.id("item/portable_mana_cell_housing"));
                 layers.put("layer1", AppEng.makeId("item/portable_cell_led"));
-                layers.put("layer2", AppEng.makeId("item/portable_cell_screen"));
-                layers.put("layer3", AppEng.makeId("item/portable_cell_side_" + size));
+                layers.put("layer2", AE2LegacyAddons.id("item/portable_mana_cell_screen"));
+                layers.put("layer3", AE2LegacyAddons.id("item/portable_mana_cell_side_" + size));
                 rawModel(model, layers);
                 itemModels.itemModelOutput.accept(
                         item,
