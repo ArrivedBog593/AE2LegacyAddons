@@ -34,6 +34,8 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -41,7 +43,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * Turns a machine already in the world into a bigger one, keeping what it holds and how it is set up (patterns,
@@ -52,6 +53,7 @@ import java.util.Optional;
  * mods' machines without their classes: an id that is not registered (its mod is not installed) is never matched.
  * Machines that craft (molecular assemblers) are only upgraded empty: their jobs are not kept across kinds.
  */
+@NullMarked
 public final class MachineUpgrade {
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -222,21 +224,22 @@ public final class MachineUpgrade {
     public List<Component> lines() {
         var lines = new ArrayList<Component>();
         blocks.forEach((fromId, toId) -> {
-            var from = BuiltInRegistries.BLOCK.getOptional(fromId);
-            var to = BuiltInRegistries.BLOCK.getOptional(toId);
-            if (isReal(from) && isReal(to)) {
+            var from = realBlock(fromId);
+            var to = realBlock(toId);
+            if (from != null && to != null) {
                 lines.add(Component.literal(" ")
-                        .append(from.get().getName())
+                        .append(from.getName())
                         .append(Component.literal(" → ").withStyle(ChatFormatting.DARK_GRAY))
-                        .append(to.get().getName())
+                        .append(to.getName())
                         .withStyle(ChatFormatting.GRAY));
             }
         });
         return lines;
     }
 
-    // Registered, and not the stand-in of a mod that is not installed.
-    private static boolean isReal(Optional<Block> block) {
-        return block.isPresent() && !(block.get() instanceof DummyIntegrationBlock);
+    // The block with that id, if registered and not the stand-in of a mod that is not installed.
+    private static @Nullable Block realBlock(Identifier id) {
+        var block = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+        return block instanceof DummyIntegrationBlock ? null : block;
     }
 }

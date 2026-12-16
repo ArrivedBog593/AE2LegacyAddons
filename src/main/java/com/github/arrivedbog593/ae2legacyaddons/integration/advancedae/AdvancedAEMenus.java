@@ -26,8 +26,7 @@ public final class AdvancedAEMenus {
         return DR.register(
                 id,
                 () -> MenuTypeBuilder.<AdvPatternProviderMenu, AdvPatternProviderLogicHost>create(
-                                (type, containerId, inventory, host) ->
-                                        new MEGAAdvancedPatternProviderMenu(type, containerId, inventory, host),
+                                MEGAAdvancedPatternProviderMenu::new,
                                 AdvPatternProviderLogicHost.class)
                         .buildUnregistered(AE2LegacyAddons.id(id)));
     }

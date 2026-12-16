@@ -91,7 +91,7 @@
 
   "item.ae2legacyaddons.mega_upgrade": "Mejora MEGA",
   "gui.tooltips.ae2legacyaddons.UpgradeTitle": "Mejora:",
-  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Úsala sobre la máquina colocada: conserva lo que contiene.",
+  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Agáchate y haz clic derecho en la máquina colocada: conserva lo que contiene.",
   "gui.tooltips.ae2legacyaddons.UpgradeCount": "Mejora %s máquinas.",
   "gui.tooltips.ae2legacyaddons.UpgradeAlsoMega": "También mejora los proveedores de patrones MEGA, conservando lo que contienen:",
   "gui.tooltips.ae2legacyaddons.UpgradeEmptyFirst": "Vacía la máquina primero: se perderían sus trabajos.",

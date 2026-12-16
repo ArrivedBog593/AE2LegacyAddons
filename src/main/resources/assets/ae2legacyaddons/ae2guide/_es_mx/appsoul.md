@@ -146,6 +146,9 @@ Applied Flux:
   el que está orientado con la llave, o los seis si no lo está, como un proveedor rodeado de
   <ItemLink id="ae2:molecular_assembler" />.
 
+Las interfaces y los proveedores de patrones de [MEGA Advanced Extended](mega_advanced_extended.md) la admiten de la
+misma forma.
+
 Su velocidad va de uno a seis Soul Surges: haz clic derecho con la tarjeta para subirla, y Shift + clic derecho para
 bajarla. Cada máquina que acelera cuesta tantas almas como su velocidad cada 15 segundos.
 

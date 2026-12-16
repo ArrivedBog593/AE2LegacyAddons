@@ -14,6 +14,9 @@ stayed behind on older versions of Minecraft, rebuilt as a single add-on:
 
 * [MEGA Cells](mega_cells.md): higher tiers of storage, from **1M** to **256M**, along with bigger crafting CPUs,
   specialised storage cells and other extra tooling.
+* [MEGA Advanced Extended](mega_advanced_extended.md): MEGA versions of *ExtendedAE*'s extended pattern provider,
+  interfaces and molecular assembler and of *AdvancedAE*'s advanced pattern providers, and upgrades for placed
+  machines. Needs ExtendedAE or AdvancedAE.
 * [Hard Drives](hard_drives.md): storage cells without a limit on the number of types they can hold, the counterpart of
   the *AE2 Things* and *AE2 MEGA Things* add-ons.
 * [Applied Mekanistics](appmek.md): *Mekanism*'s chemicals in the ME network, with their own storage cells and P2P

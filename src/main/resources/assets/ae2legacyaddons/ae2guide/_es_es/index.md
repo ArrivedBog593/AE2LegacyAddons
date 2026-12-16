@@ -14,6 +14,9 @@ complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas
 
 * [MEGA Cells](mega_cells.md): niveles superiores de almacenamiento, de **1M** a **256M**, junto con CPUs de
   fabricación más grandes, celdas de almacenamiento especializadas y otras herramientas adicionales.
+* [MEGA Advanced Extended](mega_advanced_extended.md): versiones MEGA del proveedor de patrones, las interfaces y el
+  ensamblador molecular extendidos de *ExtendedAE* y de los proveedores de patrones avanzados de *AdvancedAE*, y mejoras
+  para máquinas ya colocadas. Requiere ExtendedAE o AdvancedAE.
 * [Discos duros](hard_drives.md): celdas de almacenamiento sin límite en la cantidad de tipos que pueden contener, el
   equivalente de los complementos *AE2 Things* y *AE2 MEGA Things*.
 * [Applied Mekanistics](appmek.md): los químicos de *Mekanism* en la red ME, con sus propias celdas de almacenamiento y

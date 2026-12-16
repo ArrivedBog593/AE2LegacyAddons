@@ -91,7 +91,7 @@
 
   "item.ae2legacyaddons.mega_upgrade": "MEGA Upgrade",
   "gui.tooltips.ae2legacyaddons.UpgradeTitle": "Upgrades:",
-  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Use it on the placed machine: it keeps what it holds.",
+  "gui.tooltips.ae2legacyaddons.UpgradeHint": "Sneak and right-click the placed machine: it keeps what it holds.",
   "gui.tooltips.ae2legacyaddons.UpgradeCount": "Upgrades %s machines.",
   "gui.tooltips.ae2legacyaddons.UpgradeAlsoMega": "Also upgrades MEGA pattern providers, keeping what they hold:",
   "gui.tooltips.ae2legacyaddons.UpgradeEmptyFirst": "Empty the machine first: its jobs would be lost.",

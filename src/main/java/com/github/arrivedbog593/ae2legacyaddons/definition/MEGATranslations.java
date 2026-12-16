@@ -34,7 +34,7 @@ public enum MEGATranslations implements LocalizationEnum {
     UpgradeAlsoMega("Also upgrades MEGA pattern providers, keeping what they hold:"),
     UpgradeCount("Upgrades %s machines."),
     UpgradeEmptyFirst("Empty the machine first: its jobs would be lost."),
-    UpgradeHint("Use it on the placed machine: it keeps what it holds."),
+    UpgradeHint("Sneak and right-click the placed machine: it keeps what it holds."),
     UpgradeTitle("Upgrades:"),
     WorkbenchCell("Cell:"),
     WorkbenchConfig("Config:");

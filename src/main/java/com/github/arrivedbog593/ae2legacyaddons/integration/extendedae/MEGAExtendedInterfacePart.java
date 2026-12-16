@@ -7,7 +7,6 @@ import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuHostLocator;
 import appeng.parts.misc.InterfacePart;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 
 /** The MEGA Extended Interface part: AE2's with {@link ExtendedAEIntegration#INTERFACE_SLOTS} slots. */
 public class MEGAExtendedInterfacePart extends InterfacePart {
@@ -29,10 +28,5 @@ public class MEGAExtendedInterfacePart extends InterfacePart {
     @Override
     public void returnToMainMenu(Player player, ISubMenu subMenu) {
         MenuOpener.returnTo(ExtendedAEMenus.MEGA_EXTENDED_INTERFACE.get(), player, subMenu.getLocator());
-    }
-
-    @Override
-    public ItemStack getMainMenuIcon() {
-        return new ItemStack(getPartItem());
     }
 }

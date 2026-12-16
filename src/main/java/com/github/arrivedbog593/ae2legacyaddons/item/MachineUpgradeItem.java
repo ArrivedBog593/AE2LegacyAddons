@@ -11,13 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
-
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.Map;
 import java.util.function.Consumer;
 
 /** An upgrade item: a {@link MachineUpgrade}, spent on use. */
+@NullMarked
 public class MachineUpgradeItem extends AEBaseItem {
     /** Up to this many machines are listed in the tooltip as they are; more only while Shift is held. */
     private static final int LISTED_WITHOUT_SHIFT = 3;
@@ -38,7 +38,6 @@ public class MachineUpgradeItem extends AEBaseItem {
         return upgrade.useOn(context);
     }
 
-    @ParametersAreNonnullByDefault
     @SuppressWarnings("deprecation") // No replacement in 26.1; AE2 uses it too
     @Override
     public void appendHoverText(

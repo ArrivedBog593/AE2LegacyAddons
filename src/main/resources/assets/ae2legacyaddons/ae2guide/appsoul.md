@@ -141,6 +141,8 @@ interface. Pattern providers take it too, in a slot of their own beside Applied 
 * <ItemLink id="ae2:pattern_provider" />, AE2's and MEGA's: every machine it pushes to. That is the side it is wrenched
   to, or all six when it is not, such as a provider surrounded by <ItemLink id="ae2:molecular_assembler" />s.
 
+The interfaces and pattern providers of [MEGA Advanced Extended](mega_advanced_extended.md) take it the same way.
+
 Its speed goes from one to six Soul Surges: right-click the card to raise it, sneak and right-click to lower it. Each
 machine it speeds up costs as many souls as its speed every 15 seconds.
 
