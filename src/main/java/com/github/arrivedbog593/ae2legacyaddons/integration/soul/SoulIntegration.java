@@ -16,8 +16,11 @@ import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
+import com.github.arrivedbog593.ae2legacyaddons.definition.MEGATranslations;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.IntegrationHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -26,7 +29,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-import java.util.List;
 import java.util.function.Function;
 
 /**
@@ -105,25 +107,49 @@ public final class SoulIntegration implements IntegrationHelper {
         Upgrades.add(AppSoulItems.RANGE_CARD, AppSoulBlocks.SOUL_BROADCAST, SoulBroadcastBlockEntity.RANGE_CARD_SLOTS);
 
         // The Soul Card: in the parts that face a block, and in pattern providers (parts and blocks), which get
-        // upgrade slots for it from our mixins (see PatternProviderUpgrades), one per card registered here.
-        for (var machine : List.of(AEParts.IMPORT_BUS, AEParts.EXPORT_BUS, AEParts.INTERFACE,
-                MEGAItems.MEGA_INTERFACE, AEParts.PATTERN_PROVIDER, MEGAItems.MEGA_PATTERN_PROVIDER,
-                AEBlocks.PATTERN_PROVIDER, MEGABlocks.MEGA_PATTERN_PROVIDER)) {
-            Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
-        }
+        // upgrade slots for it from our mixins (see PatternProviderUpgrades), one per card registered here. Grouped as
+        // AE2 groups its own cards' machines, so that its tooltip lists kinds of machines, not each one twice (part and
+        // block share a name).
+        var ioBuses = GuiText.IOBuses.getTranslationKey();
+        var interfaces = GuiText.Interface.getTranslationKey();
+        var providers = MEGATranslations.PatternProviderGroup.getTranslationKey();
+        addSoulCard(ioBuses, AEParts.IMPORT_BUS, AEParts.EXPORT_BUS);
+        addSoulCard(interfaces, AEParts.INTERFACE, MEGAItems.MEGA_INTERFACE);
+        addSoulCard(providers, AEParts.PATTERN_PROVIDER, MEGAItems.MEGA_PATTERN_PROVIDER, AEBlocks.PATTERN_PROVIDER,
+                MEGABlocks.MEGA_PATTERN_PROVIDER);
         if (Addons.EXTENDEDAE.isLoaded()) {
-            for (var machine : List.of(MEGAItems.MEGA_EXTENDED_INTERFACE, MEGAItems.MEGA_OVERSIZE_INTERFACE,
-                    MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER,
-                    MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER)) {
-                Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
-            }
+            addSoulCard(interfaces, MEGAItems.MEGA_EXTENDED_INTERFACE, MEGAItems.MEGA_OVERSIZE_INTERFACE);
+            addSoulCard(providers, MEGAItems.MEGA_EXTENDED_PATTERN_PROVIDER, MEGABlocks.MEGA_EXTENDED_PATTERN_PROVIDER);
+            // ExtendedAE's own: its buses are AE2's, its interfaces use AE2's logic, and its provider gets the slot
+            // from our mixins (the part from ExPatternProviderPartMixin, the block from AE2's).
+            addSoulCard(ioBuses, "extendedae", "ex_import_bus_part", "ex_export_bus_part", "precise_export_bus",
+                    "threshold_export_bus", "tag_export_bus", "mod_export_bus");
+            addSoulCard(interfaces, "extendedae", "ex_interface_part", "oversize_interface_part");
+            addSoulCard(providers, "extendedae", "ex_pattern_provider_part", "ex_pattern_provider");
         }
         if (Addons.ADVANCEDAE.isLoaded()) {
-            for (var machine : List.of(MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER,
+            addSoulCard(providers, MEGAItems.MEGA_ADVANCED_PATTERN_PROVIDER,
                     MEGAItems.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER, MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER,
-                    MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER)) {
-                Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1);
-            }
+                    MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER);
+            // AdvancedAE's own: its buses are AE2's export bus, its providers get the slot from our mixins.
+            addSoulCard(ioBuses, "advanced_ae", "stock_export_bus_part", "import_export_bus_part",
+                    "advanced_io_bus_part");
+            addSoulCard(providers, "advanced_ae", "small_adv_pattern_provider_part", "adv_pattern_provider_part",
+                    "small_adv_pattern_provider", "adv_pattern_provider");
+        }
+    }
+
+    private static void addSoulCard(String group, ItemLike... machines) {
+        for (var machine : machines) {
+            Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1, group);
+        }
+    }
+
+    // Another mod's machines, by id, so as not to load its classes here.
+    private static void addSoulCard(String group, String namespace, String... paths) {
+        for (var path : paths) {
+            BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath(namespace, path))
+                    .ifPresent(machine -> Upgrades.add(AppSoulItems.SOUL_CARD, machine, 1, group));
         }
     }
 

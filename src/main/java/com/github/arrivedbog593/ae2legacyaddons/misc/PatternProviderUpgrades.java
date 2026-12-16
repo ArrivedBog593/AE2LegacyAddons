@@ -18,8 +18,9 @@ import net.minecraft.world.level.ItemLike;
  * takes).
  * <p>
  * Applied Flux mixes a one-slot upgrade inventory of its own into every pattern provider's logic, for its induction
- * card, and that card works only there. So the two are kept apart: ours takes only the Soul Card, and theirs anything but
- * it, so a Soul Card put in first cannot leave the induction card without a slot.
+ * card. The two work as one ({@link LinkedUpgradeInventory}): Applied Flux's counts our cards too, so its induction
+ * card works in either slot, and a card put into ours tells Applied Flux as one put into its own does. Each slot takes
+ * either card, but not one the other already holds.
  */
 public final class PatternProviderUpgrades {
     /** Where they are saved, beside the provider's own data. */
@@ -34,24 +35,32 @@ public final class PatternProviderUpgrades {
             return UpgradeInventories.empty();
         }
 
-        var upgrades = UpgradeInventories.forMachine(provider, slots, changed);
-        filter(upgrades, true);
         // Applied Flux's, reached through AE2's own interface (no class of its own needed).
-        if (logic instanceof IUpgradeableObject upgradeable) {
-            filter(upgradeable.getUpgrades(), false);
+        var theirs = logic instanceof IUpgradeableObject upgradeable ? upgradeable.getUpgrades() : null;
+        var ours = UpgradeInventories.forMachine(provider, slots, () -> {
+            changed.onUpgradesChanged();
+            if (theirs instanceof LinkedUpgradeInventory linked) {
+                linked.ae2legacyaddons$notifyChanged();
+            }
+        });
+        if (theirs instanceof LinkedUpgradeInventory linked) {
+            linked.ae2legacyaddons$setPartner(ours);
+            // Theirs now counts both: a card is installed once, in either slot.
+            filter(ours, theirs);
+            filter(theirs, theirs);
+        } else {
+            filter(ours, ours);
         }
-        return upgrades;
+        return ours;
     }
 
-    // Keeps AE2's own rule (at most as many of a card as the machine takes), plus: only the Soul Card, or anything but.
-    private static void filter(IUpgradeInventory upgrades, boolean soulCardOnly) {
+    // AE2's own rule, at most as many of a card as the machine takes, counted in both slots.
+    private static void filter(IUpgradeInventory upgrades, IUpgradeInventory counter) {
         if (upgrades instanceof AppEngInternalInventory inventory) {
             inventory.setFilter(new IAEItemFilter() {
                 @Override
                 public boolean allowInsert(InternalInventory inv, int slot, ItemStack stack) {
-                    return stack.is(AppSoulItems.SOUL_CARD.asItem()) == soulCardOnly
-                            && upgrades.getInstalledUpgrades(stack.getItem())
-                                    < upgrades.getMaxInstalled(stack.getItem());
+                    return counter.getInstalledUpgrades(stack.getItem()) < upgrades.getMaxInstalled(stack.getItem());
                 }
             });
         }

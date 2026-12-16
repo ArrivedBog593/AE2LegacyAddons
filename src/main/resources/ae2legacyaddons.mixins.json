@@ -6,21 +6,34 @@
   "mixins": [
     "AbstractCraftingUnitBlockMixin",
     "AdvPatternProviderCapacityUpgradeItemMixin",
+    "AdvPatternProviderEntityMixin",
+    "AdvPatternProviderMenuMixin",
+    "AdvPatternProviderPartMixin",
     "AdvPatternProviderUpgradeItemMixin",
     "CellWorkbenchBlockEntityMixin",
     "CellWorkbenchMenuMixin",
     "CondenserMEStorageMixin",
     "CraftingBlockItemMixin",
+    "ExPatternProviderPartMixin",
     "GenericStackInvMixin",
+    "InterfaceLogicMixin",
     "ItemEntityMixin",
     "ItemMenuHostMixin",
+    "MachineUpgradeInventoryMixin",
     "MEInventoryHandlerMixin",
     "PatternProviderBlockEntityMixin",
     "PatternProviderMenuMixin",
     "PatternProviderPartMixin",
-    "SoulSurgeBlockEntityMixin"
+    "SoulSurgeBlockEntityMixin",
+    "UpgradeInventoryMixin",
+    "UpgradesAccessor"
   ],
-  "client": ["client.CellWorkbenchScreenMixin", "client.PatternProviderScreenMixin"],
+  "client": [
+    "client.AdvPatternProviderScreenMixin",
+    "client.CellWorkbenchScreenMixin",
+    "client.PatternProviderScreenMixin",
+    "client.SmallAdvPatternProviderScreenMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

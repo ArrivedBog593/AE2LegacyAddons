@@ -326,5 +326,6 @@
   "gui.ae2legacyaddons.CollectorCollected": "Último minuto: %s almas",
   "item.ae2legacyaddons.soul_card": "Tarjeta de almas",
   "gui.ae2legacyaddons.SoulCardMultiplier": "Velocidad: %s Soul Surges",
-  "gui.ae2legacyaddons.SoulCardHint": "Clic derecho para subirla, Shift + clic derecho para bajarla"
+  "gui.ae2legacyaddons.SoulCardHint": "Clic derecho para subirla, Shift + clic derecho para bajarla",
+  "gui.tooltips.ae2legacyaddons.PatternProviderGroup": "Proveedor de patrones ME"
 }

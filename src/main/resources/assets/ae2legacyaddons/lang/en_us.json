@@ -326,5 +326,6 @@
   "gui.ae2legacyaddons.CollectorCollected": "Last minute: %s souls",
   "item.ae2legacyaddons.soul_card": "Soul Card",
   "gui.ae2legacyaddons.SoulCardMultiplier": "Speed: %s Soul Surges",
-  "gui.ae2legacyaddons.SoulCardHint": "Right-click to raise it, sneak + right-click to lower it"
+  "gui.ae2legacyaddons.SoulCardHint": "Right-click to raise it, sneak + right-click to lower it",
+  "gui.tooltips.ae2legacyaddons.PatternProviderGroup": "ME Pattern Provider"
 }

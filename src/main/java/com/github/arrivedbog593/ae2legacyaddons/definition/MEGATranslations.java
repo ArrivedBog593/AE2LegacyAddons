@@ -25,6 +25,7 @@ public enum MEGATranslations implements LocalizationEnum {
     NextPage("Next Page"),
     NotYetAvailable("Not yet available."),
     PartitionedFor("Partitioned for: %s"),
+    PatternProviderGroup("ME Pattern Provider"),
     PatternsPage("Patterns (%s/%s)"),
     PreviousCraftingJob("Previous Crafting Job"),
     PreviousPage("Previous Page"),
