@@ -24,6 +24,9 @@ complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas
 * [Applied Soul](appsoul.md): las almas de *Industrial Foregoing Souls* en la red ME, con sus propias celdas de
   almacenamiento, un recolector y formas de acelerar máquinas con ellas. Requiere Industrial Foregoing Souls y
   Soulplied Energistics.
+* [Applied Botanics](appbot.md): el maná de *Botania* en la red ME, con sus propias celdas de almacenamiento, su
+  túnel punto a punto y una Mana Pool conectada a la red, y los bloques de crafteo de Botania usados por los
+  proveedores de patrones. Requiere Botania.
 
 Algunos de sus objetos solo aparecen cuando están instalados otros mods con los que se integra, como
 *Mekanism* o *Applied Experienced*. Estos tienen sus propias pestañas en el inventario creativo.

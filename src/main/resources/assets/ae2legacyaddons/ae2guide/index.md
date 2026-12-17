@@ -23,6 +23,8 @@ stayed behind on older versions of Minecraft, rebuilt as a single add-on:
   tunnel. Needs Mekanism.
 * [Applied Soul](appsoul.md): *Industrial Foregoing Souls*' souls in the ME network, with their own storage cells, a
   collector, and ways to speed machines up with them. Needs Industrial Foregoing Souls and Soulplied Energistics.
+* [Applied Botanics](appbot.md): *Botania*'s mana in the ME network, with its own storage cells, P2P tunnel and a
+  Mana Pool on the network, and Botania's crafting blocks used by pattern providers. Needs Botania.
 
 Some of its items only appear when other mods it integrates with are installed, such as *Mekanism* or
 *Applied Experienced*. These have their own tabs in the creative inventory.
