@@ -65,7 +65,7 @@ public final class ManaExternalStorageStrategy implements ExternalStorageStrateg
 
         @Override
         public void getAvailableStacks(KeyCounter out) {
-            var mana = receiver.getCurrentMana();
+            var mana = ManaAccess.available(receiver);
             if (mana > 0) {
                 out.add(ManaKey.INSTANCE, mana);
             }

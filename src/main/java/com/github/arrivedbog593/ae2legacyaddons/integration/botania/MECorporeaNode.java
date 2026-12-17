@@ -37,7 +37,10 @@ public final class MECorporeaNode extends AbstractCorporeaNode {
     /** The node for a spark sitting on a block with ME storage, or null to leave it to the other detectors. */
     public static @Nullable CorporeaNode find(Level level, CorporeaSpark spark) {
         var storage = level.getCapability(AECapabilities.ME_STORAGE, spark.getAttachPos(), Direction.UP);
-        return storage != null ? new MECorporeaNode(level, spark.getAttachPos(), spark, storage) : null;
+        // Not the plate or the altar, whose ME storage only takes a pattern provider's inputs.
+        return storage != null && !(storage instanceof ManaCraftingTarget)
+                ? new MECorporeaNode(level, spark.getAttachPos(), spark, storage)
+                : null;
     }
 
     @Override
@@ -52,7 +55,8 @@ public final class MECorporeaNode extends AbstractCorporeaNode {
 
     private List<ItemStack> work(CorporeaRequest request, boolean execute) {
         var stacks = new ArrayList<ItemStack>();
-        var source = request.getEntity() instanceof Player player ? IActionSource.ofPlayer(player) : IActionSource.empty();
+        var source =
+                request.getEntity() instanceof Player player ? IActionSource.ofPlayer(player) : IActionSource.empty();
 
         for (var entry : storage.getAvailableStacks()) {
             if (!(entry.getKey() instanceof AEItemKey key)) {

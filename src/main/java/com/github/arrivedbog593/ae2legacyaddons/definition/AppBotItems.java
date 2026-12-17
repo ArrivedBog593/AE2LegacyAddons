@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 
 /**
  * Applied Botanics' items, brought back as part of this mod: 1k-256k mana cells and portable cells, their housing
- * and the mana P2P tunnel.
+ * the mana P2P tunnel, and our creative mana cell.
  * Without Botania they are inert placeholders ({@link DummyIntegrationItem}), so that they survive in worlds and
  * inventories until Botania is back.
  *
@@ -39,6 +39,10 @@ public final class AppBotItems {
 
     public static final ItemDefinition<?> MANA_P2P_TUNNEL =
             item("Mana P2P Tunnel", "mana_p2p_tunnel", () -> BotaniaIntegration.p2pTunnel());
+
+    // Ours: endless mana, only in creative.
+    public static final ItemDefinition<?> CREATIVE_MANA_CELL = item(
+            "Creative ME Mana Storage Cell", "creative_mana_storage_cell", () -> BotaniaIntegration.creativeCell());
 
     static {
         for (var tier : TIERS) {

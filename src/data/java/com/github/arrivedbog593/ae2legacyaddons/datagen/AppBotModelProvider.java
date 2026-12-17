@@ -58,6 +58,7 @@ public class AppBotModelProvider extends ModelProvider {
         this.blockModels = blockModels;
 
         itemModels.generateFlatItem(AppBotItems.MANA_CELL_HOUSING.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(AppBotItems.CREATIVE_MANA_CELL.asItem(), ModelTemplates.FLAT_ITEM);
 
         for (var cell : AppBotItems.getCells()) {
             var item = cell.item().asItem();

@@ -6,6 +6,7 @@ import appeng.api.behaviors.GenericSlotCapacities;
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.api.parts.RegisterPartCapabilitiesEvent;
 import appeng.api.stacks.AEKeyTypes;
+import appeng.api.storage.StorageCells;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
@@ -36,6 +37,7 @@ import velrondevs.botania.api.BotaniaCapabilities;
 import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 import velrondevs.botania.common.integration.corporea.CorporeaNodeDetectors;
 import velrondevs.botania.registry.BotaniaBlocks;
+import velrondevs.botania.registry.BotaniaBlockEntities;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -53,6 +55,8 @@ import java.util.function.Function;
  * portable mana cells are mana items to Botania.</li>
  * <li>The Fluix Mana Pool ({@link FluixManaPoolBlockEntity}): a Mana Pool holding the network's mana.</li>
  * <li>Corporea sparks on ME storage reach the network's items ({@link MECorporeaNode}).</li>
+ * <li>Ours: a pattern provider next to the Terrestrial Agglomeration Plate or the Runic Altar sends it its recipe's
+ * items and mana ({@link ManaCraftingTarget}).</li>
  * </ul>
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's storage behaviours API is marked experimental
@@ -70,6 +74,7 @@ public final class BotaniaIntegration implements IntegrationHelper {
         modEventBus.addListener(BotaniaIntegration::registerPartCapabilities);
         modEventBus.addListener(BotaniaIntegration::commonSetup);
         AppBotBlockEntities.DR.register(modEventBus);
+        ManaCraftingTarget.ATTACHMENTS.register(modEventBus);
 
         StackWorldBehaviors.registerImportStrategy(ManaKeyType.TYPE, ManaImportStrategy::new);
         StackWorldBehaviors.registerExportStrategy(ManaKeyType.TYPE, ManaExportStrategy::new);
@@ -94,6 +99,10 @@ public final class BotaniaIntegration implements IntegrationHelper {
 
     public static Function<Item.Properties, Item> p2pTunnel() {
         return p -> new PartItem<>(p, ManaP2PTunnelPart.class, ManaP2PTunnelPart::new);
+    }
+
+    public static Function<Item.Properties, Item> creativeCell() {
+        return CreativeManaCellItem::new;
     }
 
     public static Block fluixManaPool(BlockBehaviour.Properties properties) {
@@ -167,6 +176,7 @@ public final class BotaniaIntegration implements IntegrationHelper {
             P2PTunnelAttunement.registerAttunementTag(AppBotItems.MANA_P2P_TUNNEL);
             // Corporea sparks on ME storage reach the network.
             CorporeaNodeDetectors.register(MECorporeaNode::find);
+            StorageCells.addCellHandler(CreativeManaCellItem.HANDLER);
         });
     }
 
@@ -184,6 +194,16 @@ public final class BotaniaIntegration implements IntegrationHelper {
                 registerGenericInventoryAdapter(event, block);
             }
         }
+
+        // Ours: a pattern provider sends the plate and the Runic Altar their recipe's items and mana.
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE,
+                BotaniaBlockEntities.TERRA_PLATE,
+                (plate, _) -> ManaCraftingTarget.plate(plate));
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE,
+                BotaniaBlockEntities.RUNE_ALTAR,
+                (altar, _) -> ManaCraftingTarget.altar(altar));
 
         // The Fluix Mana Pool: an ME network node, and to Botania a pool (Botania gives these only to its own blocks).
         var fluixPool = AppBotBlockEntities.FLUIX_MANA_POOL.get();

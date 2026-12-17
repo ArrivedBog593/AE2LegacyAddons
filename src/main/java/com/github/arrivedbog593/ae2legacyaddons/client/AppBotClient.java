@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons.client;
 
 import appeng.api.client.StorageCellModels;
+import appeng.core.AppEng;
 import appeng.client.InitScreens;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.menu.me.common.MEStorageMenu;
@@ -37,7 +38,7 @@ public final class AppBotClient {
                 "/screens/ae2legacyaddons/portable_mana_cell.json");
     }
 
-    // How the 1k-256k mana cells look inside an ME Drive.
+    // How the 1k-256k mana cells and the creative mana cell look inside an ME Drive.
     private static void initStorageCellModels(InitializeClientRegistriesEvent event) {
         for (var cell : AppBotItems.getCells()) {
             if (!cell.portable()) {
@@ -45,5 +46,7 @@ public final class AppBotClient {
                         cell.item(), AE2LegacyAddons.id("block/drive/cells/" + cell.item().id().getPath()));
             }
         }
+        // The creative mana cell looks like AE2's creative cell in a drive.
+        StorageCellModels.registerModel(AppBotItems.CREATIVE_MANA_CELL, AppEng.makeId("block/drive_creative_cell"));
     }
 }

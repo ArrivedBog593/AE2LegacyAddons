@@ -14,8 +14,8 @@ import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 import velrondevs.botania.common.block.mana.ManaPoolBlock;
 
 /**
- * The Fluix Mana Pool: a Mana Pool, shaped and drawn as Botania's, on the ME network ({@link FluixManaPoolBlockEntity}).
- * Adapted from Applied Botanics' {@code FluixPool} (LGPL-3.0, ramidzkh).
+ * The Fluix Mana Pool: a Mana Pool, shaped and drawn as Botania's, on the ME network
+ * ({@link FluixManaPoolBlockEntity}). Adapted from Applied Botanics' {@code FluixPool} (LGPL-3.0, ramidzkh).
  */
 public final class FluixManaPoolBlock extends ManaPoolBlock {
     public FluixManaPoolBlock(Properties properties) {
@@ -35,9 +35,10 @@ public final class FluixManaPoolBlock extends ManaPoolBlock {
         if (type != AppBotBlockEntities.FLUIX_MANA_POOL.get()) {
             return null;
         }
-        return level.isClientSide()
-                ? (BlockEntityTicker<T>) (BlockEntityTicker<FluixManaPoolBlockEntity>) ManaPoolBlockEntity::clientTick
-                : (BlockEntityTicker<T>) (BlockEntityTicker<FluixManaPoolBlockEntity>) FluixManaPoolBlockEntity::serverTick;
+        BlockEntityTicker<FluixManaPoolBlockEntity> ticker = level.isClientSide()
+                ? ManaPoolBlockEntity::clientTick
+                : FluixManaPoolBlockEntity::serverTick;
+        return (BlockEntityTicker<T>) ticker;
     }
 
     @Override

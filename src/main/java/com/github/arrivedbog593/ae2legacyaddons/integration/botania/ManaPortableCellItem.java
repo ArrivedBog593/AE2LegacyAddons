@@ -13,7 +13,8 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * A 1k-256k portable mana cell (Applied Botanics'): one type, and to Botania a mana item ({@link PortableCellManaItem}).
+ * A 1k-256k portable mana cell (Applied Botanics'): one type, and to Botania a mana item
+ * ({@link PortableCellManaItem}).
  */
 public class ManaPortableCellItem extends PortableCellItem {
     /** Applied Botanics' blue for the portable cells' bar. */
