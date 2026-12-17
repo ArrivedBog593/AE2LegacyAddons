@@ -2,6 +2,7 @@ package com.github.arrivedbog593.ae2legacyaddons.integration.botania;
 
 import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
+import appeng.api.networking.IGridNode;
 import appeng.api.networking.crafting.ICraftingProvider;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
@@ -11,6 +12,7 @@ import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.hooks.ticking.TickHandler;
 import appeng.me.InWorldGridNode;
+import appeng.parts.AEBasePart;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.google.common.primitives.Ints;
 import com.mojang.serialization.Codec;
@@ -440,12 +442,21 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         // A pattern provider pushes with itself as the source; an item it returns to the network, which may pass a
         // storage bus on this pool, does too, so it must also be next to the pool.
         private boolean fromProviderNextTo(IActionSource source) {
-            return source.machine()
-                    .map(IActionHost::getActionableNode)
-                    .filter(node -> node.getService(ICraftingProvider.class) != null)
-                    .filter(node -> node instanceof InWorldGridNode inWorld
-                            && inWorld.getLocation().distManhattan(pool.getBlockPos()) == 1)
-                    .isPresent();
+            var node = source.machine().map(IActionHost::getActionableNode).orElse(null);
+            if (node == null || node.getService(ICraftingProvider.class) == null) {
+                return false;
+            }
+            var at = positionOf(node);
+            return at != null && at.distManhattan(pool.getBlockPos()) == 1;
+        }
+
+        // A provider part's node is not in the world itself (it is the cable's): its block is the part's host.
+        private static @Nullable BlockPos positionOf(IGridNode node) {
+            return switch (node.getOwner()) {
+                case BlockEntity blockEntity -> blockEntity.getBlockPos();
+                case AEBasePart part -> part.getBlockEntity().getBlockPos();
+                default -> node instanceof InWorldGridNode inWorld ? inWorld.getLocation() : null;
+            };
         }
 
         // Only what the pool infuses, with the catalyst below it: anything else would lie in the pool for good.
@@ -515,15 +526,19 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
 
     /**
      * Ours: a pool infused an item; if a pattern provider put it there, the result goes back to it. Returns whether it
-     * all went back; what does not fit stays in {@code result}, for Botania to drop in the pool.
+     * all went back; what does not fit stays in {@code result}, for Botania to drop in the pool. {@code pool} is the
+     * Mana Pool (an Object, as the mixin calling this sees itself).
      */
-    public static boolean returnInfusionResult(ManaPoolBlockEntity pool, ItemEntity input, ItemEntity result) {
-        var level = pool.getLevel();
+    public static boolean returnInfusionResult(Object pool, ItemEntity input, ItemEntity result) {
         var key = AEItemKey.of(result.getItem());
-        if (level == null || level.isClientSide() || key == null || !input.entityTags().contains(FROM_PROVIDER)) {
+        if (!(pool instanceof ManaPoolBlockEntity poolEntity)
+                || !(poolEntity.getLevel() instanceof Level level)
+                || level.isClientSide()
+                || key == null
+                || !input.entityTags().contains(FROM_PROVIDER)) {
             return false;
         }
-        var left = insertIntoNeighbours(level, pool.getBlockPos(), key, result.getItem().getCount());
+        var left = insertIntoNeighbours(level, poolEntity.getBlockPos(), key, result.getItem().getCount());
         if (left <= 0) {
             return true;
         }
