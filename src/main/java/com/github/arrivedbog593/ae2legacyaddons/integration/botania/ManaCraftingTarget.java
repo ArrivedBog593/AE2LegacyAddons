@@ -100,8 +100,10 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
             return 0;
         }
         if (what instanceof AEItemKey item) {
+            // Ours: one craft at a time, as if the provider were in blocking mode: Botania makes one recipe at a time,
+            // and a second set sent before the first is used mixes with it.
             if (mode == Actionable.SIMULATE) {
-                return acceptsItems(item, amount);
+                return holdsItems() ? 0 : acceptsItems(item, amount);
             }
             var inserted = insertItems(item, amount);
             if (inserted > 0) {
@@ -127,6 +129,12 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
             return direct + toWait;
         }
         return 0;
+    }
+
+    private boolean holdsItems() {
+        var items = new KeyCounter();
+        listItems(items);
+        return !items.isEmpty();
     }
 
     // Only the items: mana waiting with no items to use it (a cancelled craft's) must not keep a provider in blocking

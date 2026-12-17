@@ -4,12 +4,15 @@ import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.botania.client.ManaJei;
 import com.github.arrivedbog593.ae2legacyaddons.integration.botania.client.ManaPatternTransfer;
+import com.github.arrivedbog593.ae2legacyaddons.integration.botania.client.ManaRecipeUses;
 import com.github.arrivedbog593.ae2legacyaddons.integration.soul.client.SoulJei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.registration.IAdvancedRegistration;
 import mezz.jei.api.registration.IModIngredientRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -38,6 +41,27 @@ public final class AE2LegacyAddonsJeiPlugin implements IModPlugin {
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         if (Addons.BOTANIA.isLoaded()) {
             ManaPatternTransfer.register(registration);
+        }
+    }
+
+    @Override
+    public void registerAdvanced(IAdvancedRegistration registration) {
+        if (Addons.BOTANIA.isLoaded()) {
+            ManaRecipeUses.register(registration);
+        }
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        if (Addons.BOTANIA.isLoaded()) {
+            ManaRecipeUses.setRuntime(jeiRuntime);
+        }
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        if (Addons.BOTANIA.isLoaded()) {
+            ManaRecipeUses.setRuntime(null);
         }
     }
 
