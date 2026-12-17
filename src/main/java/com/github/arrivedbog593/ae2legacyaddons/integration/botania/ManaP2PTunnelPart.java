@@ -1,6 +1,10 @@
 package com.github.arrivedbog593.ae2legacyaddons.integration.botania;
 
 import appeng.api.config.Actionable;
+import appeng.api.networking.IGridNode;
+import appeng.api.networking.ticking.IGridTickable;
+import appeng.api.networking.ticking.TickRateModulation;
+import appeng.api.networking.ticking.TickingRequest;
 import appeng.api.parts.IPartItem;
 import appeng.parts.p2p.CapabilityP2PTunnelPart;
 import net.minecraft.core.BlockPos;
@@ -24,10 +28,17 @@ import java.util.Optional;
  * Carries mana from its input to the blocks at its outputs. The input is a mana receiver, as a pool is to Botania:
  * spreaders shoot at it, ME export buses and interfaces push into it, and a spark on top (a tunnel on the top face of
  * its cable) takes mana from sparked pools. What comes in is shared among the outputs that still take mana. Outputs
- * expose nothing: mana only moves one way. Adapted from Applied Botanics' {@code ManaP2PTunnelPart} (LGPL-3.0,
- * ramidzkh). Its look comes from its part model (assets/ae2legacyaddons/ae2/parts/mana_p2p_tunnel.json).
+ * expose nothing: mana only moves one way.
+ *
+ * <p>Ours: the input also draws mana itself from a block it can be taken from without loss (a Mana Pool, an ME
+ * interface), as much as the outputs take each tick, as AE2's tunnels carry with no limit. Applied Botanics' tunnel
+ * only passed on what was pushed into it, and nothing pushes mana out of a pool.
+ *
+ * <p>Adapted from Applied Botanics' {@code ManaP2PTunnelPart} (LGPL-3.0, ramidzkh). Its look comes from its part model
+ * (assets/ae2legacyaddons/ae2/parts/mana_p2p_tunnel.json).
  */
-public final class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart, ManaReceiver> {
+public final class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart, ManaReceiver>
+        implements IGridTickable {
     private final InputHandler input = new InputHandler();
 
     // NeoForge declares the capability's context as @Nullable Direction, AE2's tunnel base takes a plain Direction.
@@ -36,11 +47,43 @@ public final class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunn
         super(partItem, BotaniaCapabilities.MANA_RECEIVER);
         inputHandler = input;
         emptyHandler = new EmptyHandler();
+        getMainNode().addService(IGridTickable.class, this);
     }
 
     /** The input's spark side; outputs take no spark. */
     public @Nullable SparkAttachable getSparkAttachable() {
         return isOutput() ? null : input;
+    }
+
+    // Every tick while it moves mana, slowing to once a second while it has none to move.
+    @Override
+    public TickingRequest getTickingRequest(IGridNode node) {
+        return new TickingRequest(1, 20, false);
+    }
+
+    @Override
+    public TickRateModulation tickingRequest(IGridNode node, int ticksSinceLastCall) {
+        return !isOutput() && getMainNode().isActive() && drawFromSource() > 0
+                ? TickRateModulation.URGENT
+                : TickRateModulation.SLOWER;
+    }
+
+    // Moves what the outputs take from the block the input faces, if mana can be taken out of it; returns how much.
+    private int drawFromSource() {
+        try (var guard = getAdjacentCapability()) {
+            var source = guard.get();
+            if (!ManaAccess.canExtract(source)) {
+                return 0;
+            }
+            var available = ManaAccess.extract(source, Integer.MAX_VALUE, Actionable.SIMULATE);
+            var amount = input.insert(available, Actionable.SIMULATE);
+            var drawn = ManaAccess.extract(source, amount, Actionable.MODULATE);
+            var sent = input.insert(drawn, Actionable.MODULATE);
+            if (sent < drawn) {
+                ManaAccess.insert(source, drawn - sent, Actionable.MODULATE);
+            }
+            return sent;
+        }
     }
 
     // What the input still sends on to its outputs, as best known.
