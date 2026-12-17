@@ -4,6 +4,7 @@ import appeng.client.item.PortableCellColorTintSource;
 import appeng.client.item.StorageCellStateTintSource;
 import appeng.core.AppEng;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
 import com.google.gson.JsonObject;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -27,7 +28,8 @@ import java.util.stream.Stream;
 
 /**
  * Models of Applied Botanics' items: the cells (their own texture with AE2's status LED, tinted by state as AE2's
- * cells are), the portable cells (layered like AE2's), the cells inside an ME Drive, and the mana P2P tunnel.
+ * cells are), the portable cells (layered like AE2's), the cells inside an ME Drive, the mana P2P tunnel and the Fluix
+ * Mana Pool (its block model is hand-written: Applied Botanics', made in Blockbench).
  */
 public class AppBotModelProvider extends ModelProvider {
     private static final List<String> TIERS = List.of("1k", "4k", "16k", "64k", "256k");
@@ -96,6 +98,12 @@ public class AppBotModelProvider extends ModelProvider {
         }
 
         p2pTunnel();
+
+        var pool = AppBotBlocks.FLUIX_MANA_POOL.block();
+        var poolModel = ModelLocationUtils.getModelLocation(pool);
+        blockModels.blockStateOutput.accept(
+                BlockModelGenerators.createSimpleBlock(pool, BlockModelGenerators.plainVariant(poolModel)));
+        blockModels.registerSimpleItemModel(pool, poolModel);
     }
 
     // Like AE2's own tunnels: their base model with Botania's manasteel block as the type, as Applied Botanics had.

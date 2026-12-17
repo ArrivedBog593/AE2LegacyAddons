@@ -4,6 +4,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.client.api.AEKeyRendering;
 import appeng.client.api.integrations.jei.IngredientConverter;
 import appeng.client.api.integrations.jei.IngredientConverters;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.integration.botania.ManaKey;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -13,6 +14,7 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.rendering.IIngredientRenderContext;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IModIngredientRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -21,6 +23,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 import org.jspecify.annotations.Nullable;
+import velrondevs.botania.client.integration.jei.ManaPoolRecipeCategory;
 
 import java.util.List;
 
@@ -39,6 +42,11 @@ public final class ManaJei {
     public static void registerIngredients(IModIngredientRegistration registration) {
         registration.register(MANA, List.of(ManaKey.INSTANCE), new Helper(), new Renderer(), CODEC);
         IngredientConverters.register(new Converter());
+    }
+
+    // The Fluix Mana Pool infuses as a Mana Pool does.
+    public static void registerCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addCraftingStation(ManaPoolRecipeCategory.TYPE, AppBotBlocks.FLUIX_MANA_POOL);
     }
 
     private static final class Helper implements IIngredientHelper<ManaKey> {

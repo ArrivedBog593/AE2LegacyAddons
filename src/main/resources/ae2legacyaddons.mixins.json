@@ -10,6 +10,7 @@
     "AdvPatternProviderMenuMixin",
     "AdvPatternProviderPartMixin",
     "AdvPatternProviderUpgradeItemMixin",
+    "AnnihilationPlanePartMixin",
     "BasicCellInventoryMixin",
     "CellWorkbenchBlockEntityMixin",
     "CellWorkbenchMenuMixin",

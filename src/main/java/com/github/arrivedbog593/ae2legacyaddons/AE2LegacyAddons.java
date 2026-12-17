@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons;
 
 import com.github.arrivedbog593.ae2legacyaddons.definition.AE2LegacyAddonsCreativeTabs;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotMenus;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppMekItems;
@@ -37,6 +38,7 @@ public final class AE2LegacyAddons {
         // Applied Soul's items, the same way: placeholders without the soul mods.
         // The blocks first: their items go into AppSoulItems.DR.
         AppSoulBlocks.DR.register(modEventBus);
+        AppBotBlocks.DR.register(modEventBus);
         AppSoulItems.DR.register(modEventBus);
         if (Addons.APPLIEDSOUL.isLoaded()) {
             SoulIntegration.init(modEventBus);

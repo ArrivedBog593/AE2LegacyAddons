@@ -26,6 +26,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -33,6 +34,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import velrondevs.botania.api.BotaniaCapabilities;
 import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
+import velrondevs.botania.common.integration.corporea.CorporeaNodeDetectors;
+import velrondevs.botania.registry.BotaniaBlocks;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -48,6 +51,8 @@ import java.util.function.Function;
  * shoot into them, sparks attach on top.</li>
  * <li>Items: Applied Botanics' cells, portable cells and mana P2P tunnel ({@link AppBotItems}), MEGA's mana cells;
  * portable mana cells are mana items to Botania.</li>
+ * <li>The Fluix Mana Pool ({@link FluixManaPoolBlockEntity}): a Mana Pool holding the network's mana.</li>
+ * <li>Corporea sparks on ME storage reach the network's items ({@link MECorporeaNode}).</li>
  * </ul>
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's storage behaviours API is marked experimental
@@ -64,6 +69,7 @@ public final class BotaniaIntegration implements IntegrationHelper {
         modEventBus.addListener(EventPriority.LOWEST, BotaniaIntegration::registerCapabilities);
         modEventBus.addListener(BotaniaIntegration::registerPartCapabilities);
         modEventBus.addListener(BotaniaIntegration::commonSetup);
+        AppBotBlockEntities.DR.register(modEventBus);
 
         StackWorldBehaviors.registerImportStrategy(ManaKeyType.TYPE, ManaImportStrategy::new);
         StackWorldBehaviors.registerExportStrategy(ManaKeyType.TYPE, ManaExportStrategy::new);
@@ -88,6 +94,15 @@ public final class BotaniaIntegration implements IntegrationHelper {
 
     public static Function<Item.Properties, Item> p2pTunnel() {
         return p -> new PartItem<>(p, ManaP2PTunnelPart.class, ManaP2PTunnelPart::new);
+    }
+
+    public static Block fluixManaPool(BlockBehaviour.Properties properties) {
+        return new FluixManaPoolBlock(properties);
+    }
+
+    // Botania's pools are made of livingrock.
+    public static BlockBehaviour.Properties poolProperties() {
+        return BlockBehaviour.Properties.ofFullCopy(BotaniaBlocks.livingrock);
     }
 
     // MEGA's 1M-256M mana cells.
@@ -145,10 +160,14 @@ public final class BotaniaIntegration implements IntegrationHelper {
         }
     }
 
-    // Attuned by right-clicking a P2P tunnel with a petal, as in Applied Botanics (the p2p_attunements/mana_p2p_tunnel
-    // tag).
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> P2PTunnelAttunement.registerAttunementTag(AppBotItems.MANA_P2P_TUNNEL));
+        event.enqueueWork(() -> {
+            // Attuned by right-clicking a P2P tunnel with a petal, as in Applied Botanics (the
+            // p2p_attunements/mana_p2p_tunnel tag).
+            P2PTunnelAttunement.registerAttunementTag(AppBotItems.MANA_P2P_TUNNEL);
+            // Corporea sparks on ME storage reach the network.
+            CorporeaNodeDetectors.register(MECorporeaNode::find);
+        });
     }
 
     private static void registerPartCapabilities(RegisterPartCapabilitiesEvent event) {
@@ -165,6 +184,13 @@ public final class BotaniaIntegration implements IntegrationHelper {
                 registerGenericInventoryAdapter(event, block);
             }
         }
+
+        // The Fluix Mana Pool: an ME network node, and to Botania a pool (Botania gives these only to its own blocks).
+        var fluixPool = AppBotBlockEntities.FLUIX_MANA_POOL.get();
+        event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, fluixPool, (pool, _) -> pool);
+        event.registerBlockEntity(BotaniaCapabilities.MANA_RECEIVER, fluixPool, (pool, _) -> pool);
+        event.registerBlockEntity(BotaniaCapabilities.SPARK_ATTACHABLE, fluixPool, (pool, _) -> pool);
+        event.registerBlockEntity(BotaniaCapabilities.WANDABLE, fluixPool, (pool, _) -> pool);
 
         // Portable mana cells, ours and MEGA's, are mana items.
         for (var cell : AppBotItems.getCells()) {

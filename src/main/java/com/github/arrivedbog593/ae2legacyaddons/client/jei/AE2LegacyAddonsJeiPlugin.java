@@ -7,6 +7,7 @@ import com.github.arrivedbog593.ae2legacyaddons.integration.soul.client.SoulJei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IModIngredientRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -28,6 +29,13 @@ public final class AE2LegacyAddonsJeiPlugin implements IModPlugin {
         }
         if (Addons.BOTANIA.isLoaded()) {
             ManaJei.registerIngredients(registration);
+        }
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (Addons.BOTANIA.isLoaded()) {
+            ManaJei.registerCatalysts(registration);
         }
     }
 }

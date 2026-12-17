@@ -23,6 +23,7 @@
     "ae2legacyaddons:mega_extended_advanced_pattern_provider",
     "ae2legacyaddons:mega_emc_interface",
     "ae2legacyaddons:soul_collector",
-    "ae2legacyaddons:soul_broadcast"
+    "ae2legacyaddons:soul_broadcast",
+    "ae2legacyaddons:fluix_mana_pool"
   ]
 }

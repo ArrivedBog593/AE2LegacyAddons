@@ -1,0 +1,27 @@
+{
+  "values": [
+    { "id": "botania:terra_plate", "required": false },
+    { "id": "botania:runic_altar", "required": false },
+    { "id": "botania:mana_pool", "required": false },
+    { "id": "botania:diluted_pool", "required": false },
+    { "id": "botania:fabulous_pool", "required": false },
+    { "id": "botania:creative_pool", "required": false },
+    { "id": "botania:brewery", "required": false },
+    { "id": "botania:apothecary_default", "required": false },
+    { "id": "botania:apothecary_forest", "required": false },
+    { "id": "botania:apothecary_plains", "required": false },
+    { "id": "botania:apothecary_mountain", "required": false },
+    { "id": "botania:apothecary_fungal", "required": false },
+    { "id": "botania:apothecary_swamp", "required": false },
+    { "id": "botania:apothecary_desert", "required": false },
+    { "id": "botania:apothecary_taiga", "required": false },
+    { "id": "botania:apothecary_mesa", "required": false },
+    { "id": "botania:apothecary_mossy", "required": false },
+    { "id": "botania:apothecary_livingrock", "required": false },
+    { "id": "botania:apothecary_deepslate", "required": false },
+    { "id": "botania:apothecary_blackstone", "required": false },
+    { "id": "botania:apothecary_nether_brick", "required": false },
+    { "id": "botania:apothecary_red_nether_brick", "required": false },
+    "ae2legacyaddons:fluix_mana_pool"
+  ]
+}

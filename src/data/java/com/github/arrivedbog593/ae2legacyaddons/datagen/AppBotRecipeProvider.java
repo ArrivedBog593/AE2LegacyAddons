@@ -6,6 +6,7 @@ import appeng.core.definitions.ItemDefinition;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import net.minecraft.core.HolderLookup;
@@ -32,8 +33,9 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * Applied Botanics' recipes, as it had them: the housing from Gaia Spirits and manasteel, cells and portable cells from
- * the housing and an AE2 storage component, upgrades to a higher tier, and the disassembly that shift-use takes a cell
- * apart with. All of them only load with Botania.
+ * the housing and an AE2 storage component, upgrades to a higher tier, the disassembly that shift-use takes a cell
+ * apart with, and the Fluix Mana Pool from a Fabulous Mana Pool and an ME Interface. All of them only load with
+ * Botania.
  */
 public class AppBotRecipeProvider extends RecipeProvider.Runner {
     public AppBotRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -79,6 +81,14 @@ public class AppBotRecipeProvider extends RecipeProvider.Runner {
                     .define('m', botania("manasteel_ingot"))
                     .unlockedBy("has_gaia_spirit", has(gaiaSpirit))
                     .save(output, recipeKey("appbot/" + housing.id().getPath()));
+
+            // As in Applied Botanics: a Fabulous Mana Pool and an ME Interface.
+            var fluixPool = AppBotBlocks.FLUIX_MANA_POOL;
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, fluixPool)
+                    .requires(botania("fabulous_pool"))
+                    .requires(AEBlocks.INTERFACE)
+                    .unlockedBy("has_interface", has(AEBlocks.INTERFACE))
+                    .save(output, recipeKey("appbot/" + fluixPool.id().getPath()));
 
             var cells = new ArrayList<AppBotItems.Cell>();
             var portables = new ArrayList<AppBotItems.Cell>();
