@@ -1,5 +1,6 @@
 package com.github.arrivedbog593.ae2legacyaddons.integration.botania;
 
+import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
@@ -10,17 +11,24 @@ import appeng.hooks.ticking.TickHandler;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.google.common.primitives.Ints;
 import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.jspecify.annotations.Nullable;
 import velrondevs.botania.common.block.block_entity.RunicAltarBlockEntity;
 import velrondevs.botania.common.block.block_entity.TerrestrialAgglomerationPlateBlockEntity;
 import velrondevs.botania.registry.BotaniaBlocks;
+import velrondevs.botania.registry.BotaniaItems;
+import velrondevs.botania.xplat.XplatAbstractions;
 
 import java.util.function.Supplier;
 
@@ -32,9 +40,9 @@ import java.util.function.Supplier;
  * block takes it.
  *
  * <p>Botania's blocks take mana only for the recipe of the items they hold, and a pattern provider checks that every
- * input fits before it sends any. Mana that does not fit yet waits in the block (an attachment, saved with it, at most
- * a Mana Pool's worth) and goes in as soon as the recipe is there: on every insert, and for some ticks after. Mana
- * still waiting is lost if the block is broken.
+ * input fits before it sends any. Mana that does not fit yet waits in the block (an attachment, saved with it) and goes
+ * in as soon as the recipe is there: on every insert, and for some ticks after. Mana still waiting is lost if the block
+ * is broken.
  */
 public abstract sealed class ManaCraftingTarget implements MEStorage {
     static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
@@ -44,8 +52,12 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
     private static final Supplier<AttachmentType<Integer>> WAITING_MANA = ATTACHMENTS.register(
             "waiting_mana", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("mana")).build());
 
-    /** The most mana that waits: a Mana Pool's, more than any of Botania's plate or altar recipes needs. */
-    private static final int MAX_WAITING = 1_000_000;
+    /**
+     * The most mana that waits: no real limit. With a cap, a provider sending many crafts at once (without blocking
+     * mode or a crafting lock) filled it, and then the block took no mana, so the provider sent no more items to use
+     * it.
+     */
+    private static final int MAX_WAITING = Integer.MAX_VALUE;
 
     // How many ticks a block keeps being offered its waiting mana after an insert.
     private static final int RETRY_TICKS = 100;
@@ -79,6 +91,9 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
     /** Gives the block this mana (no more than {@link #manaRoom}). */
     protected abstract void giveMana(int mana);
 
+    /** After a provider sent something: the altar starts its craft by itself. */
+    protected void afterInsert() {}
+
     @Override
     public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
         if (amount <= 0 || blockEntity.isRemoved() || blockEntity.getLevel() == null) {
@@ -91,6 +106,7 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
             var inserted = insertItems(item, amount);
             if (inserted > 0) {
                 deliverWaitingMana();
+                afterInsert();
             }
             return inserted;
         }
@@ -106,19 +122,18 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
                     setWaitingMana(waitingMana() + toWait);
                     deliverWaitingMana();
                 }
+                afterInsert();
             }
             return direct + toWait;
         }
         return 0;
     }
 
+    // Only the items: mana waiting with no items to use it (a cancelled craft's) must not keep a provider in blocking
+    // mode from sending the next ones, which will use it.
     @Override
     public void getAvailableStacks(KeyCounter out) {
         listItems(out);
-        var waiting = waitingMana();
-        if (waiting > 0) {
-            out.add(ManaKey.INSTANCE, waiting);
-        }
     }
 
     @Override
@@ -160,9 +175,17 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         }
     }
 
-    // Items go on the plate as a player puts them there: one item each, at rest on top.
+    // Items go on the plate as a player puts them there: one item each, at rest on top. Ours: the plate crafts on its
+    // own tick, so after a provider sent it something it is watched for a while, and its result goes back to the
+    // provider.
     private static final class Plate extends ManaCraftingTarget {
+        // How long a plate is watched after an insert: its mana is usually there at once, but may come later.
+        private static final int WATCH_TICKS = 600;
+
         private final TerrestrialAgglomerationPlateBlockEntity plate;
+        private @Nullable AEItemKey expected;
+        private int watchLeft;
+        private boolean watching;
 
         Plate(TerrestrialAgglomerationPlateBlockEntity plate) {
             super(plate);
@@ -213,9 +236,52 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         protected void giveMana(int mana) {
             plate.receiveMana(mana);
         }
+
+        @Override
+        protected void afterInsert() {
+            watchLeft = WATCH_TICKS;
+            var level = plate.getLevel();
+            if (!watching && level != null && !level.isClientSide()) {
+                watching = true;
+                TickHandler.instance().addCallable(level, this::watch);
+            }
+        }
+
+        // At the end of each tick: remembers what the recipe on the plate makes, and sends it back once it appears
+        // (Botania puts it at rest on the plate in its tick, so it is new by then).
+        private void watch() {
+            var level = plate.getLevel();
+            if (plate.isRemoved() || level == null) {
+                watching = false;
+                return;
+            }
+            var output = AEItemKey.of(plate.getCurrentRecipeOutput());
+            if (output != null) {
+                expected = output;
+            }
+            if (expected != null) {
+                var pos = plate.getBlockPos();
+                var key = expected;
+                var results = level.getEntitiesOfClass(
+                        ItemEntity.class,
+                        new AABB(pos),
+                        entity -> entity.isAlive() && entity.tickCount == 0 && key.matches(entity.getItem()));
+                for (var entity : results) {
+                    returnToNeighbours(level, pos, entity, Vec3.atCenterOf(pos));
+                }
+            }
+            if (--watchLeft > 0) {
+                TickHandler.instance().addCallable(level, this::watch);
+            } else {
+                watching = false;
+                expected = null;
+            }
+        }
     }
 
     // Items go into the altar one by one, as a player puts them; livingrock rests on top, where the wand takes it.
+    // Ours: once the altar holds its recipe, its livingrock and its mana, it crafts as if struck with a wand (as
+    // Botania's dispenser does, with no player), so a pattern provider needs no dispenser and comparator next to it.
     private static final class Altar extends ManaCraftingTarget {
         private final RunicAltarBlockEntity altar;
 
@@ -270,6 +336,72 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         @Override
         protected void giveMana(int mana) {
             altar.receiveMana(mana);
+        }
+
+        @Override
+        protected void afterInsert() {
+            craftWhenReady(RETRY_TICKS);
+        }
+
+        // The altar sees its recipe on its next tick, and its mana may still be on the way: tries for a while.
+        private void craftWhenReady(int ticksLeft) {
+            var level = altar.getLevel();
+            if (altar.isRemoved() || level == null || level.isClientSide()) {
+                return;
+            }
+            var target = altar.getTargetMana();
+            if (target > 0 && altar.getCurrentMana() >= target
+                    && altar.onUsedByWand(null, new ItemStack(BotaniaItems.twigWand), Direction.UP)) {
+                returnResult(level);
+                return;
+            }
+            if (ticksLeft > 0) {
+                TickHandler.instance().addCallable(level, () -> craftWhenReady(ticksLeft - 1));
+            }
+        }
+
+        // The altar throws its result out above it, in a random direction: it goes back to the provider instead, and
+        // what does not fit rests on the altar.
+        private void returnResult(Level level) {
+            var pos = altar.getBlockPos();
+            var results = level.getEntitiesOfClass(
+                    ItemEntity.class,
+                    new AABB(pos.above()).inflate(0.5),
+                    entity -> entity.isAlive()
+                            && entity.tickCount == 0
+                            && XplatAbstractions.INSTANCE.itemFlagsComponent(entity).runicAltarSpawned);
+            for (var entity : results) {
+                returnToNeighbours(level, pos, entity, Vec3.upFromBottomCenterOf(pos, 1));
+            }
+        }
+    }
+
+    /**
+     * Ours: a craft's result goes back into the pattern provider (or interface) next to the block, through its return
+     * inventory, as an AE2 machine returns its result, so the craft completes with no annihilation plane. What does
+     * not fit stays as an item, at rest at {@code rest}.
+     */
+    @SuppressWarnings("UnstableApiUsage") // AE2's generic inventory API is marked experimental
+    private static void returnToNeighbours(Level level, BlockPos pos, ItemEntity entity, Vec3 rest) {
+        var stack = entity.getItem();
+        var key = AEItemKey.of(stack);
+        if (key == null) {
+            return;
+        }
+        long left = stack.getCount();
+        for (var side : Direction.values()) {
+            var inventory =
+                    level.getCapability(AECapabilities.GENERIC_INTERNAL_INV, pos.relative(side), side.getOpposite());
+            for (var slot = 0; inventory != null && slot < inventory.size() && left > 0; slot++) {
+                left -= inventory.insert(slot, key, left, Actionable.MODULATE);
+            }
+        }
+        if (left <= 0) {
+            entity.discard();
+        } else {
+            entity.setItem(stack.copyWithCount((int) left));
+            entity.setPos(rest);
+            entity.setDeltaMovement(Vec3.ZERO);
         }
     }
 }
