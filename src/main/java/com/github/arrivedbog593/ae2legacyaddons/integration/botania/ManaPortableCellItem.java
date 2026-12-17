@@ -28,6 +28,11 @@ public class ManaPortableCellItem extends PortableCellItem {
         return AE2LegacyAddons.id("appbot/portable/" + Objects.requireNonNull(getRegistryName()).getPath());
     }
 
+    @Override
+    public int getBytesPerType(ItemStack cellItem) {
+        return ManaStorageCellItem.BYTES_PER_TYPE;
+    }
+
     // Only the bytes: mana has no types to count (see ManaCellTooltips).
     @Override
     public void addCellInformationToTooltip(ItemStack stack, Consumer<Component> lines) {

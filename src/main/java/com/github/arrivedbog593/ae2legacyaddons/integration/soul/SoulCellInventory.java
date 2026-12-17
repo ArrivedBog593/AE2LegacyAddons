@@ -41,12 +41,11 @@ public class SoulCellInventory implements StorageCell {
     }
 
     public long getUsedBytes() {
-        var perByte = SoulKey.INSTANCE.getType().getAmountPerByte();
-        return (souls + perByte - 1) / perByte;
+        return (souls + SoulCellItem.SOULS_PER_BYTE - 1) / SoulCellItem.SOULS_PER_BYTE;
     }
 
     public long getTotalBytes() {
-        return getCapacity() / SoulKey.INSTANCE.getType().getAmountPerByte();
+        return getCapacity() / SoulCellItem.SOULS_PER_BYTE;
     }
 
     @Override

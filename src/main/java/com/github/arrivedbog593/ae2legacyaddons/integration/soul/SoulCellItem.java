@@ -58,9 +58,15 @@ public class SoulCellItem extends AEBaseItem implements ICellWorkbenchItem {
         return tier;
     }
 
+    /**
+     * Souls in a byte of the cell. Soulplied's key type counts one soul a byte, which would show a 1k cell as 10,240
+     * bytes; the cell counts its own bytes instead, so it shows its tier's.
+     */
+    public static final int SOULS_PER_BYTE = 10;
+
     /** The most souls the cell holds. */
     public long getCapacity() {
-        return 10L * tier.bytes() * SoulAEKeyType.TYPE.getAmountPerByte();
+        return SOULS_PER_BYTE * (long) tier.bytes();
     }
 
     @Override

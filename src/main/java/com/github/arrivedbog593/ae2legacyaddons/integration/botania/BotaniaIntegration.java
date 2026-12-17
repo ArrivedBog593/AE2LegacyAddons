@@ -87,11 +87,16 @@ public final class BotaniaIntegration implements IntegrationHelper {
         return cell(tier);
     }
 
-    // One type, as the 1k-256k ones, and only the bytes in its tooltip.
+    // One type costing one byte, as the 1k-256k ones, and only the bytes in its tooltip.
     @Override
     public Function<Item.Properties, Item> createPortable(StorageTier tier) {
         return p -> new MEGAPortableCell(
                 p, tier, ManaKeyType.TYPE, 1, AppBotMenus.PORTABLE_MANA_CELL, ManaPortableCellItem.COLOR) {
+            @Override
+            public int getBytesPerType(ItemStack cellItem) {
+                return ManaStorageCellItem.BYTES_PER_TYPE;
+            }
+
             @Override
             public void addCellInformationToTooltip(ItemStack stack, Consumer<Component> lines) {
                 ManaCellTooltips.addBytesUsed(stack, lines);
