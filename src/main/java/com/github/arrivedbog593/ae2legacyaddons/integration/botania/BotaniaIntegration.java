@@ -204,6 +204,9 @@ public final class BotaniaIntegration implements IntegrationHelper {
                 AECapabilities.ME_STORAGE,
                 BotaniaBlockEntities.RUNE_ALTAR,
                 (altar, _) -> ManaCraftingTarget.altar(altar));
+        // Ours: and Mana Pools their infusions' items (and mana, if the pattern holds it).
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE, BotaniaBlockEntities.POOL, (pool, _) -> ManaCraftingTarget.pool(pool));
 
         // The Fluix Mana Pool: an ME network node, and to Botania a pool (Botania gives these only to its own blocks).
         var fluixPool = AppBotBlockEntities.FLUIX_MANA_POOL.get();
@@ -211,6 +214,7 @@ public final class BotaniaIntegration implements IntegrationHelper {
         event.registerBlockEntity(BotaniaCapabilities.MANA_RECEIVER, fluixPool, (pool, _) -> pool);
         event.registerBlockEntity(BotaniaCapabilities.SPARK_ATTACHABLE, fluixPool, (pool, _) -> pool);
         event.registerBlockEntity(BotaniaCapabilities.WANDABLE, fluixPool, (pool, _) -> pool);
+        event.registerBlockEntity(AECapabilities.ME_STORAGE, fluixPool, (pool, _) -> ManaCraftingTarget.pool(pool));
 
         // Portable mana cells, ours and MEGA's, are mana items.
         for (var cell : AppBotItems.getCells()) {

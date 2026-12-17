@@ -21,6 +21,7 @@
     "ItemEntityMixin",
     "ItemMenuHostMixin",
     "MachineUpgradeInventoryMixin",
+    "ManaPoolBlockEntityMixin",
     "MEInventoryHandlerMixin",
     "PatternProviderBlockEntityMixin",
     "PatternProviderMenuMixin",

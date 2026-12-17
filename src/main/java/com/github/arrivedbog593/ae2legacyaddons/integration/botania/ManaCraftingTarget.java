@@ -2,12 +2,15 @@ package com.github.arrivedbog593.ae2legacyaddons.integration.botania;
 
 import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
+import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.hooks.ticking.TickHandler;
+import appeng.me.InWorldGridNode;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.google.common.primitives.Ints;
 import com.mojang.serialization.Codec;
@@ -26,6 +29,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jspecify.annotations.Nullable;
 import velrondevs.botania.common.block.block_entity.RunicAltarBlockEntity;
 import velrondevs.botania.common.block.block_entity.TerrestrialAgglomerationPlateBlockEntity;
+import velrondevs.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 import velrondevs.botania.registry.BotaniaBlocks;
 import velrondevs.botania.registry.BotaniaItems;
 import velrondevs.botania.xplat.XplatAbstractions;
@@ -33,11 +37,11 @@ import velrondevs.botania.xplat.XplatAbstractions;
 import java.util.function.Supplier;
 
 /**
- * Ours: Botania's Terrestrial Agglomeration Plate and Runic Altar as the target of a pattern provider next to them,
- * so a processing pattern can hold the recipe's mana as well as its items, and AE2 counts the mana when it plans a
- * craft. AE2's pattern providers reach a block through its ME storage first (as do storage buses), so this is that
- * storage: items go in as a player puts them in (onto the plate, into the altar), and mana goes straight in when the
- * block takes it.
+ * Ours: Botania's Terrestrial Agglomeration Plate, Runic Altar and Mana Pools (the Fluix Mana Pool too) as the target
+ * of a pattern provider next to them, so a processing pattern can hold the recipe's mana as well as its items, and AE2
+ * counts the mana when it plans a craft. AE2's pattern providers reach a block through its ME storage first (as do
+ * storage buses), so this is that storage: items go in as a player puts them in (onto the plate, into the altar, into
+ * the pool), and mana goes straight in when the block takes it.
  *
  * <p>Botania's blocks take mana only for the recipe of the items they hold, and a pattern provider checks that every
  * input fits before it sends any. Mana that does not fit yet waits in the block (an attachment, saved with it) and goes
@@ -76,6 +80,15 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         return new Altar(altar);
     }
 
+    public static MEStorage pool(ManaPoolBlockEntity pool) {
+        return new Pool(pool);
+    }
+
+    /** Whether the block makes one recipe at a time, so a provider sends the next set only once the last is used. */
+    protected boolean oneCraftAtATime() {
+        return true;
+    }
+
     /** How many of these items the block would take now. */
     protected abstract long acceptsItems(AEItemKey item, long amount);
 
@@ -103,7 +116,7 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
             // Ours: one craft at a time, as if the provider were in blocking mode: Botania makes one recipe at a time,
             // and a second set sent before the first is used mixes with it.
             if (mode == Actionable.SIMULATE) {
-                return holdsItems() ? 0 : acceptsItems(item, amount);
+                return oneCraftAtATime() && holdsItems() ? 0 : acceptsItems(item, amount);
             }
             var inserted = insertItems(item, amount);
             if (inserted > 0) {
@@ -384,26 +397,152 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
         }
     }
 
+    // Items go into the pool as a player throws them in, at rest; Botania infuses them one a tick with the pool's mana,
+    // so a provider may send many sets at once. Their results go back to the provider (ManaPoolBlockEntityMixin).
+    // Only a pattern provider next to the pool sends it items and waiting mana: to anything else (a storage bus facing
+    // the pool) it is the pool's mana, as it was before.
+    private static final class Pool extends ManaCraftingTarget {
+        private final ManaPoolBlockEntity pool;
+
+        Pool(ManaPoolBlockEntity pool) {
+            super(pool);
+            this.pool = pool;
+        }
+
+        @Override
+        protected boolean oneCraftAtATime() {
+            return false;
+        }
+
+        @Override
+        public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
+            if (fromProviderNextTo(source)) {
+                return super.insert(what, amount, mode, source);
+            }
+            return what instanceof ManaKey ? ManaAccess.insert(pool, Ints.saturatedCast(amount), mode) : 0;
+        }
+
+        @Override
+        public long extract(AEKey what, long amount, Actionable mode, IActionSource source) {
+            return what instanceof ManaKey ? ManaAccess.extract(pool, Ints.saturatedCast(amount), mode) : 0;
+        }
+
+        // The pool's mana, for storage buses. Not its items: a provider in blocking mode would wait for every
+        // infusion to end, and a pool needs no such wait.
+        @Override
+        public void getAvailableStacks(KeyCounter out) {
+            var mana = ManaAccess.available(pool);
+            if (mana > 0) {
+                out.add(ManaKey.INSTANCE, mana);
+            }
+        }
+
+        // A pattern provider pushes with itself as the source; an item it returns to the network, which may pass a
+        // storage bus on this pool, does too, so it must also be next to the pool.
+        private boolean fromProviderNextTo(IActionSource source) {
+            return source.machine()
+                    .map(IActionHost::getActionableNode)
+                    .filter(node -> node.getService(ICraftingProvider.class) != null)
+                    .filter(node -> node instanceof InWorldGridNode inWorld
+                            && inWorld.getLocation().distManhattan(pool.getBlockPos()) == 1)
+                    .isPresent();
+        }
+
+        // Only what the pool infuses, with the catalyst below it: anything else would lie in the pool for good.
+        @Override
+        protected long acceptsItems(AEItemKey item, long amount) {
+            var level = pool.getLevel();
+            if (level == null) {
+                return 0;
+            }
+            var catalyst = level.getBlockState(pool.getBlockPos().below());
+            return pool.getMatchingRecipe(item.toStack(), catalyst) != null ? amount : 0;
+        }
+
+        // Never despawning (an infusion may wait long for mana) and so never merging with a player's items.
+        @Override
+        protected long insertItems(AEItemKey item, long amount) {
+            var level = pool.getLevel();
+            if (level == null) {
+                return 0;
+            }
+            var at = Vec3.upFromBottomCenterOf(pool.getBlockPos(), 0.25);
+            var maxStack = item.toStack().getMaxStackSize();
+            for (var left = amount; left > 0; left -= maxStack) {
+                var entity = new ItemEntity(level, at.x, at.y, at.z, item.toStack((int) Math.min(left, maxStack)));
+                entity.setDeltaMovement(Vec3.ZERO);
+                entity.setPickUpDelay(40);
+                entity.setUnlimitedLifetime();
+                entity.addTag(FROM_PROVIDER);
+                level.addFreshEntity(entity);
+            }
+            return amount;
+        }
+
+        @Override
+        protected void listItems(KeyCounter out) {
+            var level = pool.getLevel();
+            if (level == null) {
+                return;
+            }
+            for (var entity : level.getEntitiesOfClass(
+                    ItemEntity.class, new AABB(pool.getBlockPos()), e -> e.entityTags().contains(FROM_PROVIDER))) {
+                var key = AEItemKey.of(entity.getItem());
+                if (key != null) {
+                    out.add(key, entity.getItem().getCount());
+                }
+            }
+        }
+
+        // A creative pool never fills or empties: it takes any mana, and keeps none of it.
+        @Override
+        protected int manaRoom() {
+            return ManaAccess.isCreativePool(pool)
+                    ? Integer.MAX_VALUE
+                    : ManaAccess.insert(pool, Integer.MAX_VALUE, Actionable.SIMULATE);
+        }
+
+        @Override
+        protected void giveMana(int mana) {
+            if (!ManaAccess.isCreativePool(pool)) {
+                ManaAccess.insert(pool, mana, Actionable.MODULATE);
+            }
+        }
+    }
+
+    /** The tag of items a pattern provider put into a Mana Pool, whose infusions go back to it. */
+    private static final String FROM_PROVIDER = AE2LegacyAddons.MOD_ID + ".from_provider";
+
+    /**
+     * Ours: a pool infused an item; if a pattern provider put it there, the result goes back to it. Returns whether it
+     * all went back; what does not fit stays in {@code result}, for Botania to drop in the pool.
+     */
+    public static boolean returnInfusionResult(ManaPoolBlockEntity pool, ItemEntity input, ItemEntity result) {
+        var level = pool.getLevel();
+        var key = AEItemKey.of(result.getItem());
+        if (level == null || level.isClientSide() || key == null || !input.entityTags().contains(FROM_PROVIDER)) {
+            return false;
+        }
+        var left = insertIntoNeighbours(level, pool.getBlockPos(), key, result.getItem().getCount());
+        if (left <= 0) {
+            return true;
+        }
+        result.setItem(result.getItem().copyWithCount((int) left));
+        return false;
+    }
+
     /**
      * Ours: a craft's result goes back into the pattern provider (or interface) next to the block, through its return
      * inventory, as an AE2 machine returns its result, so the craft completes with no annihilation plane. What does
      * not fit stays as an item, at rest at {@code rest}.
      */
-    @SuppressWarnings("UnstableApiUsage") // AE2's generic inventory API is marked experimental
     private static void returnToNeighbours(Level level, BlockPos pos, ItemEntity entity, Vec3 rest) {
         var stack = entity.getItem();
         var key = AEItemKey.of(stack);
         if (key == null) {
             return;
         }
-        long left = stack.getCount();
-        for (var side : Direction.values()) {
-            var inventory =
-                    level.getCapability(AECapabilities.GENERIC_INTERNAL_INV, pos.relative(side), side.getOpposite());
-            for (var slot = 0; inventory != null && slot < inventory.size() && left > 0; slot++) {
-                left -= inventory.insert(slot, key, left, Actionable.MODULATE);
-            }
-        }
+        var left = insertIntoNeighbours(level, pos, key, stack.getCount());
         if (left <= 0) {
             entity.discard();
         } else {
@@ -411,5 +550,19 @@ public abstract sealed class ManaCraftingTarget implements MEStorage {
             entity.setPos(rest);
             entity.setDeltaMovement(Vec3.ZERO);
         }
+    }
+
+    // Into the return inventories of the providers (or interfaces) around the block; returns how many did not fit.
+    @SuppressWarnings("UnstableApiUsage") // AE2's generic inventory API is marked experimental
+    private static long insertIntoNeighbours(Level level, BlockPos pos, AEItemKey key, long amount) {
+        var left = amount;
+        for (var side : Direction.values()) {
+            var inventory =
+                    level.getCapability(AECapabilities.GENERIC_INTERNAL_INV, pos.relative(side), side.getOpposite());
+            for (var slot = 0; inventory != null && slot < inventory.size() && left > 0; slot++) {
+                left -= inventory.insert(slot, key, left, Actionable.MODULATE);
+            }
+        }
+        return left;
     }
 }

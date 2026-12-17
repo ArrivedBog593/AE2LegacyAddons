@@ -121,7 +121,7 @@ public final class ManaAccess {
         return isCreativePool(receiver) ? ENDLESS : receiver.getCurrentMana();
     }
 
-    private static boolean isCreativePool(ManaReceiver receiver) {
+    public static boolean isCreativePool(ManaReceiver receiver) {
         return receiver instanceof ManaPoolBlockEntity pool
                 && pool.getBlockState().getBlock() instanceof ManaPoolBlock block
                 && block.variant == ManaPoolBlock.Variant.CREATIVE;
