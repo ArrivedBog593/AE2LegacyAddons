@@ -41,9 +41,6 @@ public final class CreativeManaCellItem extends AEBaseItem {
     }
 
     private record Inventory(ItemStack stack) implements StorageCell {
-        // As much as AE2's creative cell shows of each of its items.
-        private static final int SHOWN = Integer.MAX_VALUE;
-
         @Override
         public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
             return what instanceof ManaKey ? amount : 0;
@@ -56,7 +53,7 @@ public final class CreativeManaCellItem extends AEBaseItem {
 
         @Override
         public void getAvailableStacks(KeyCounter out) {
-            out.add(ManaKey.INSTANCE, SHOWN);
+            out.add(ManaKey.INSTANCE, ManaAccess.ENDLESS);
         }
 
         @Override

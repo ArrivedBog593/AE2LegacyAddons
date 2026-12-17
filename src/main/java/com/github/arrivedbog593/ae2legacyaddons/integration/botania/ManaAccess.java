@@ -107,11 +107,18 @@ public final class ManaAccess {
     }
 
     /**
-     * How much mana can be taken out of it. Ours: a creative Mana Pool, whose mana never runs out, has as much as AE2's
-     * creative cell has of each item (it shows a pool's worth to Botania, so storage buses showed one pool).
+     * How much mana endless sources show (a creative Mana Pool, the creative mana cell): 10^18, a million million
+     * pools. AE2's creative cell shows Integer.MAX_VALUE of each item, but that is only 2,147 pools, less than a MEGA
+     * mana cell holds; this leaves AE2 room to add it to other storage without overflowing.
      */
-    public static int available(ManaReceiver receiver) {
-        return isCreativePool(receiver) ? Integer.MAX_VALUE : receiver.getCurrentMana();
+    public static final long ENDLESS = 1_000_000_000_000_000_000L;
+
+    /**
+     * How much mana can be taken out of it. Ours: a creative Mana Pool, whose mana never runs out, shows
+     * {@link #ENDLESS} (it shows a pool's worth to Botania, so storage buses showed one pool).
+     */
+    public static long available(ManaReceiver receiver) {
+        return isCreativePool(receiver) ? ENDLESS : receiver.getCurrentMana();
     }
 
     private static boolean isCreativePool(ManaReceiver receiver) {

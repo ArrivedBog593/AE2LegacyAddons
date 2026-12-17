@@ -86,10 +86,15 @@ public final class FluixManaPoolBlockEntity extends ManaPoolBlockEntity
                 .insert(ManaKey.INSTANCE, Long.MAX_VALUE, Actionable.SIMULATE, actionSource);
     }
 
+    // With endless storage on the network (a creative cell takes any amount), mana plus room would overflow.
+    private static long saturatedAdd(long a, long b) {
+        return a > Long.MAX_VALUE - b ? Long.MAX_VALUE : a + b;
+    }
+
     // Reads the network again, and tells the client when it changed.
     private void refreshCache() {
         var mana = isOnline() ? networkMana() : 0;
-        var capacity = isOnline() ? mana + networkRoom() : 0;
+        var capacity = isOnline() ? saturatedAdd(mana, networkRoom()) : 0;
         if (mana != cachedMana || capacity != cachedCapacity) {
             cachedMana = mana;
             cachedCapacity = capacity;
@@ -160,7 +165,7 @@ public final class FluixManaPoolBlockEntity extends ManaPoolBlockEntity
         if (onClient() || writing) {
             return Ints.saturatedCast(cachedCapacity);
         }
-        return isOnline() ? Ints.saturatedCast(networkMana() + networkRoom()) : 0;
+        return isOnline() ? Ints.saturatedCast(saturatedAdd(networkMana(), networkRoom())) : 0;
     }
 
     @Override
