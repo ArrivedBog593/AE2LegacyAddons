@@ -22,7 +22,7 @@ import java.util.Optional;
  * Botanics' {@code ManaGenericStackInvStorage}.
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's generic inventory API is marked experimental
-public final class GenericStackManaReceiver implements ManaPool, SparkAttachable {
+public final class GenericStackManaReceiver implements ManaPool, SparkAttachable, ExactManaReceiver {
     private final GenericInternalInventory inventory;
     private final Level level;
     private final BlockPos pos;
@@ -33,7 +33,8 @@ public final class GenericStackManaReceiver implements ManaPool, SparkAttachable
         this.pos = pos;
     }
 
-    int insert(int amount, Actionable mode) {
+    @Override
+    public int insert(int amount, Actionable mode) {
         var inserted = 0L;
         for (var slot = 0; slot < inventory.size() && inserted < amount; slot++) {
             inserted += inventory.insert(slot, ManaKey.INSTANCE, amount - inserted, mode);
@@ -41,7 +42,8 @@ public final class GenericStackManaReceiver implements ManaPool, SparkAttachable
         return (int) inserted;
     }
 
-    int extract(int amount, Actionable mode) {
+    @Override
+    public int extract(int amount, Actionable mode) {
         var extracted = 0L;
         for (var slot = 0; slot < inventory.size() && extracted < amount; slot++) {
             extracted += inventory.extract(slot, ManaKey.INSTANCE, amount - extracted, mode);

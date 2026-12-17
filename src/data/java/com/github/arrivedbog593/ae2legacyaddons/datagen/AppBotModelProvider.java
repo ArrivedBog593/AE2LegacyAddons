@@ -27,7 +27,7 @@ import java.util.stream.Stream;
 
 /**
  * Models of Applied Botanics' items: the cells (their own texture with AE2's status LED, tinted by state as AE2's
- * cells are), the portable cells (layered like AE2's) and the cells inside an ME Drive.
+ * cells are), the portable cells (layered like AE2's), the cells inside an ME Drive, and the mana P2P tunnel.
  */
 public class AppBotModelProvider extends ModelProvider {
     private static final List<String> TIERS = List.of("1k", "4k", "16k", "64k", "256k");
@@ -95,15 +95,33 @@ public class AppBotModelProvider extends ModelProvider {
             }
         }
 
+        p2pTunnel();
+    }
+
+    // Like AE2's own tunnels: their base model with Botania's manasteel block as the type, as Applied Botanics had.
+    // The part's full model, with the frequency and status overlays, is written by hand, as the chemical tunnel's:
+    // assets/ae2legacyaddons/ae2/parts/mana_p2p_tunnel.json.
+    private void p2pTunnel() {
+        var tunnel = AppBotItems.MANA_P2P_TUNNEL;
+        var type = Identifier.fromNamespaceAndPath("botania", "block/manasteel_block");
+        var itemModel = ModelLocationUtils.getModelLocation(tunnel.asItem());
+
+        rawModel(AE2LegacyAddons.id("part/p2p_tunnel_mana"), "ae2:part/p2p_tunnel_base", Map.of("type", type));
+        rawModel(itemModel, "ae2:item/p2p_tunnel_base", Map.of("type", type));
+        blockModels.registerSimpleItemModel(tunnel.asItem(), itemModel);
     }
 
     // A generated item model with these layers.
     private void rawModel(Identifier id, Map<String, Identifier> textures) {
+        rawModel(id, "minecraft:item/generated", textures);
+    }
+
+    private void rawModel(Identifier id, String parent, Map<String, Identifier> textures) {
         var texturesJson = new JsonObject();
         textures.forEach((slot, texture) -> texturesJson.addProperty(slot, texture.toString()));
 
         var json = new JsonObject();
-        json.addProperty("parent", "minecraft:item/generated");
+        json.addProperty("parent", parent);
         json.add("textures", texturesJson);
         blockModels.modelOutput.accept(id, () -> json);
     }

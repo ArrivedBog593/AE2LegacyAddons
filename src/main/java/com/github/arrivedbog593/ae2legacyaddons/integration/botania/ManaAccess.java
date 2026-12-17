@@ -33,7 +33,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li>Spreaders, the Mana Fluxfield, the Life Imbuer, the Runic Altar, the Avatar, the Botanical Brewery and the Mana
  * Enchanter: in what they keep (they clamp it), never out.</li>
  * <li>Splitters and the Mana Void pass on all they get: in everything while not full, never out.</li>
- * <li>Our interfaces' and pattern providers' mana ({@link GenericStackManaReceiver}): exactly.</li>
+ * <li>Ours ({@link ExactManaReceiver}: interfaces' and pattern providers' mana, the mana P2P tunnel's input):
+ * exactly.</li>
  * <li>Anything else: as splitters, never out, and logged once.</li>
  * </ul>
  */
@@ -48,8 +49,8 @@ public final class ManaAccess {
         if (amount <= 0) {
             return 0;
         }
-        if (receiver instanceof GenericStackManaReceiver generic) {
-            return generic.insert(amount, mode);
+        if (receiver instanceof ExactManaReceiver exact) {
+            return exact.insert(amount, mode);
         }
         if (receiver instanceof ManaPoolBlockEntity || receiver instanceof TerrestrialAgglomerationPlateBlockEntity) {
             var inserted = Math.min(amount, ((SparkAttachable) receiver).getAvailableSpaceForMana());
@@ -88,8 +89,8 @@ public final class ManaAccess {
         if (amount <= 0) {
             return 0;
         }
-        if (receiver instanceof GenericStackManaReceiver generic) {
-            return generic.extract(amount, mode);
+        if (receiver instanceof ExactManaReceiver exact) {
+            return exact.extract(amount, mode);
         }
         if (receiver instanceof ManaPoolBlockEntity) {
             var extracted = Math.min(amount, receiver.getCurrentMana());

@@ -3,11 +3,14 @@ package com.github.arrivedbog593.ae2legacyaddons.integration.botania;
 import appeng.api.AECapabilities;
 import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.behaviors.GenericSlotCapacities;
+import appeng.api.features.P2PTunnelAttunement;
+import appeng.api.parts.RegisterPartCapabilitiesEvent;
 import appeng.api.stacks.AEKeyTypes;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.items.materials.MaterialItem;
+import appeng.items.parts.PartItem;
 import appeng.items.storage.StorageTier;
 import appeng.parts.automation.StackWorldBehaviors;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import velrondevs.botania.api.BotaniaCapabilities;
@@ -42,8 +46,8 @@ import java.util.function.Function;
  * terminals handle; Botania's mana items fill and empty in terminals.</li>
  * <li>Blocks with an AE2 generic inventory (interfaces, pattern providers) take and give mana as a pool: spreaders
  * shoot into them, sparks attach on top.</li>
- * <li>Items: Applied Botanics' cells and portable cells ({@link AppBotItems}), MEGA's mana cells; portable mana cells
- * are mana items to Botania.</li>
+ * <li>Items: Applied Botanics' cells, portable cells and mana P2P tunnel ({@link AppBotItems}), MEGA's mana cells;
+ * portable mana cells are mana items to Botania.</li>
  * </ul>
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's storage behaviours API is marked experimental
@@ -58,6 +62,8 @@ public final class BotaniaIntegration implements IntegrationHelper {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(BotaniaIntegration::registerKeyType);
         modEventBus.addListener(EventPriority.LOWEST, BotaniaIntegration::registerCapabilities);
+        modEventBus.addListener(BotaniaIntegration::registerPartCapabilities);
+        modEventBus.addListener(BotaniaIntegration::commonSetup);
 
         StackWorldBehaviors.registerImportStrategy(ManaKeyType.TYPE, ManaImportStrategy::new);
         StackWorldBehaviors.registerExportStrategy(ManaKeyType.TYPE, ManaExportStrategy::new);
@@ -78,6 +84,10 @@ public final class BotaniaIntegration implements IntegrationHelper {
 
     public static Function<Item.Properties, Item> portableCell(StorageTier tier) {
         return p -> new ManaPortableCellItem(p, tier, AppBotMenus.PORTABLE_MANA_CELL);
+    }
+
+    public static Function<Item.Properties, Item> p2pTunnel() {
+        return p -> new PartItem<>(p, ManaP2PTunnelPart.class, ManaP2PTunnelPart::new);
     }
 
     // MEGA's 1M-256M mana cells.
@@ -133,6 +143,19 @@ public final class BotaniaIntegration implements IntegrationHelper {
         if (event.getRegistryKey().equals(Registries.BLOCK)) {
             AEKeyTypes.register(ManaKeyType.TYPE);
         }
+    }
+
+    // Attuned by right-clicking a P2P tunnel with a petal, as in Applied Botanics (the p2p_attunements/mana_p2p_tunnel
+    // tag).
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> P2PTunnelAttunement.registerAttunementTag(AppBotItems.MANA_P2P_TUNNEL));
+    }
+
+    private static void registerPartCapabilities(RegisterPartCapabilitiesEvent event) {
+        event.register(
+                BotaniaCapabilities.MANA_RECEIVER, (part, _) -> part.getExposedApi(), ManaP2PTunnelPart.class);
+        event.register(
+                BotaniaCapabilities.SPARK_ATTACHABLE, (part, _) -> part.getSparkAttachable(), ManaP2PTunnelPart.class);
     }
 
     // Lowest priority: after AE2, MEGA and other add-ons have given their blocks a generic inventory.
