@@ -6,9 +6,11 @@ import appeng.core.definitions.ItemDefinition;
 import appeng.items.AEBaseItem;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
@@ -17,6 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
@@ -78,9 +81,9 @@ public final class AE2LegacyAddonsCreativeTabs {
             previous = register(
                     addon.getModId(),
                     Component.translatable("itemGroup.ae2legacyaddons.integration", addon.getFeatureName()),
-                    () -> items.getFirst().asItem().getDefaultInstance(),
+                    () -> largestCell(items).asItem().getDefaultInstance(),
                     previous,
-                    (params, output) -> accept(output, params, items));
+                    (params, output) -> accept(output, params, sorted(items)));
         }
         if (!advancedExtended.isEmpty()) {
             register(
@@ -88,7 +91,7 @@ public final class AE2LegacyAddonsCreativeTabs {
                     Component.translatable("itemGroup.ae2legacyaddons.mega_advanced_extended"),
                     () -> advancedExtended.getFirst().asItem().getDefaultInstance(),
                     previous,
-                    (params, output) -> accept(output, params, advancedExtended));
+                    (params, output) -> accept(output, params, sorted(advancedExtended)));
         }
 
         DR.register(modEventBus);
@@ -100,7 +103,9 @@ public final class AE2LegacyAddonsCreativeTabs {
             Supplier<ItemStack> icon,
             @Nullable ResourceKey<CreativeModeTab> after,
             CreativeModeTab.DisplayItemsGenerator items) {
-        var holder = DR.register(id, () -> {
+        // Among the tabs that may come next, NeoForge takes the first by path, whatever its mod: the "0_" puts ours
+        // before other mods' ones, which would end up between them.
+        var holder = DR.register(after == null ? id : "0_" + id, () -> {
             var builder = CreativeModeTab.builder().title(title).icon(icon).displayItems(items);
             // Keep the mod's tabs together, in this order.
             if (after != null) {
@@ -123,7 +128,7 @@ public final class AE2LegacyAddonsCreativeTabs {
                 items.add(block.item());
             }
         }
-        accept(output, params, items);
+        accept(output, params, sorted(items));
     }
 
     private static void hardDrives(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output output) {
@@ -157,7 +162,8 @@ public final class AE2LegacyAddonsCreativeTabs {
 
     private static List<ItemLike> integrationItems(Addons addon) {
         var items = new ArrayList<ItemLike>();
-        // The add-on's own items first (Applied Mekanistics', Applied Soul's), then MEGA's for the same add-on.
+        // The add-on's own items first (Applied Mekanistics', Applied Soul's), then MEGA's for the same add-on:
+        // once sorted, each group goes on from the ME ones to the MEGA ones.
         if (addon == Addons.MEKANISM) {
             items.addAll(AppMekItems.getItems());
         }
@@ -186,8 +192,57 @@ public final class AE2LegacyAddonsCreativeTabs {
         return items;
     }
 
+    // Groups the items of a tab by what they are, and keeps the order they are registered in within each group.
+    // Only for registered items: call it when a tab fills up, not while setting the tabs up.
+    private static List<ItemLike> sorted(List<ItemLike> items) {
+        return items.stream().sorted(Comparator.comparing(Group::of)).toList();
+    }
+
+    // The icon of an add-on's tab: its largest storage cell, like the MEGA Cells tab.
+    private static ItemLike largestCell(List<ItemLike> items) {
+        return items.stream()
+                .filter(item -> Group.of(item) == Group.CELL)
+                .reduce((_, last) -> last)
+                .orElseGet(items::getFirst);
+    }
+
+    /** What an item is, in the order the tabs show them. */
+    private enum Group {
+        BLOCK,
+        /** Materials, parts, cards and tools. */
+        OTHER,
+        COMPONENT,
+        HOUSING,
+        CELL,
+        /** Cells without tiers: bulk, radioactive, creative. */
+        SPECIAL_CELL,
+        PORTABLE_CELL;
+
+        // By id: without its add-on, a cell is only a placeholder, and its class says nothing.
+        private static Group of(ItemLike entry) {
+            if (entry.asItem() instanceof BlockItem) {
+                return BLOCK;
+            }
+            var id = BuiltInRegistries.ITEM.getKey(entry.asItem()).getPath();
+            if (id.contains("cell_component")) {
+                return COMPONENT;
+            } else if (id.endsWith("_housing")) {
+                return HOUSING;
+            } else if (id.contains("_storage_cell_")) {
+                return CELL;
+            } else if (id.endsWith("_cell")) {
+                return SPECIAL_CELL;
+            } else if (id.startsWith("portable_") && id.contains("_cell_") && !id.endsWith("_workbench")) {
+                return PORTABLE_CELL;
+            }
+            return OTHER;
+        }
+    }
+
     private static void accept(
-            CreativeModeTab.Output output, CreativeModeTab.ItemDisplayParameters params, List<? extends ItemLike> items) {
+            CreativeModeTab.Output output,
+            CreativeModeTab.ItemDisplayParameters params,
+            List<? extends ItemLike> items) {
         for (var entry : items) {
             var item = entry.asItem();
             // AE2's own items and blocks decide how they show up (a charged energy cell next to an empty one...).
