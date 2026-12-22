@@ -1,0 +1,119 @@
+# GitHub only reads issue templates from the default branch. Add every newly
+# supported Minecraft version to the dropdown below.
+name: Bug or crash report
+description: Something doesn't work as it should, or the game crashes.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this!
+
+        Before opening, please check that you're on the latest version of the mod for your Minecraft version, and that the problem still happens with only this mod, Applied Energistics 2 and the mods the broken section needs.
+
+        This mod is not made by the authors of the original add-ons (MEGA Cells, AE2 Things, Applied Mekanistics, Applied Botanics, Applied Soul...): please report its problems here, not to them.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Bug (something doesn't work as expected)
+        - Crash (the game closes or won't start)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: The part of the mod it happens in.
+      options:
+        - MEGA Cells
+        - Hard Drives
+        - AE2 Things Machines
+        - MEGA Advanced Extended
+        - Applied Mekanistics
+        - Applied Botanics
+        - Applied Soul
+        - Something else, or not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - "26.1.2"
+    validations:
+      required: true
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: Shown in the mod list, or in the jar's name.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: dependency-versions
+    attributes:
+      label: NeoForge and Applied Energistics 2 versions
+      placeholder: "NeoForge 26.1.2.130 / AE2 26.1.15-beta"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: |
+        A full mod list is welcome. At least the versions of the mods the section works with, such as ExtendedAE, AdvancedAE, Modern Mekanism, Botania Revived, Industrial Foregoing Souls or Soulplied Energistics.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        For a crash, the crash report from `.minecraft/crash-reports/`. For anything else, `.minecraft/logs/latest.log`.
+        Upload it to [mclo.gs](https://mclo.gs) and paste the link, or drag the file into this box.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I'm using the latest version of the mod for my Minecraft version.
+          required: true
+        - label: I searched the existing issues and this hasn't been reported yet.
+          required: true

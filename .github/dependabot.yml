@@ -1,0 +1,46 @@
+# Keeps the workflow actions, the Gradle wrapper and ModDevGradle current on
+# their own. Without this, versions silently rot until a runtime deprecation
+# breaks a release.
+#
+# Dependabot reads this file from the default branch only, and without
+# target-branch it only updates the default branch. Every branch has its own
+# workflows and wrapper, so each needs its own entries here (one per
+# ecosystem): add them when a branch is created, remove them when one is
+# dropped.
+#
+# The gradle ecosystem is limited to the wrapper and ModDevGradle. Neither
+# raises what players need to install, so their minor and patch releases are
+# proposed; ModDevGradle's majors are left to a person. The mods in the build
+# (AE2, JEI, the optional ones) stay closed: their versions are in
+# gradle.properties and are raised by hand, after testing them in game.
+#
+# The Build workflow builds a plugin pull request like any push, but does not
+# start the game: run runClient before merging one.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "NeoForge/26.1.2"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "gradle"
+    directory: "/"
+    target-branch: "NeoForge/26.1.2"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    allow:
+      - dependency-name: "gradle-wrapper"
+      # A plugin shows up as its id or as its marker
+      # (<id>:<id>.gradle.plugin); the wildcard takes both.
+      - dependency-name: "net.neoforged.moddev*"
+    ignore:
+      - dependency-name: "net.neoforged.moddev*"
+        update-types: ["version-update:semver-major"]

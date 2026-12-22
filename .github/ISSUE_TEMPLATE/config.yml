@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: What the mod includes
+    url: https://github.com/ArrivedBog593/AE2LegacyAddons#readme
+    about: Every section and the mods it needs, in English and Spanish.
+  - name: Changelog and known issues
+    url: https://github.com/ArrivedBog593/AE2LegacyAddons/blob/HEAD/CHANGELOG.md
+    about: Check here first whether the problem is already known.

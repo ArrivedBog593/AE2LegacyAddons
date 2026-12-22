@@ -1,0 +1,233 @@
+name: Build
+
+# One branch per Minecraft version (NeoForge/26.1.2...). This file reads the
+# versions from gradle.properties, so it is the same on every branch.
+on:
+  push:
+    branches:
+      - "**"
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+  pull_request:
+  # Run by hand (Actions > Build > Run workflow) to publish what is already
+  # pushed: an empty [curseforge] commit changes no files, so paths-ignore
+  # skips it and nothing runs.
+  workflow_dispatch:
+    inputs:
+      curseforge:
+        description: "Publish to CurseForge as"
+        type: choice
+        options: [none, release, beta, alpha]
+        default: none
+
+permissions:
+  contents: read
+
+# Actions are pinned by commit SHA, with the version in a comment: a tag can be
+# moved to other code by whoever controls the action's repository, a commit
+# cannot. Dependabot updates both together.
+jobs:
+  build:
+    # A pull request from a branch of this repository (Dependabot's
+    # dependabot/..., or your own) was already built by the push of that
+    # branch, and the pull request shows that run, since it is the same commit:
+    # only one from a fork, which pushes nowhere here, is built as a pull
+    # request. Without this, each of those is built twice.
+    if: >-
+      ${{ github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    outputs:
+      mod_name: ${{ steps.gradle_props.outputs.mod_name }}
+      mod_version: ${{ steps.gradle_props.outputs.mod_version }}
+      minecraft_version: ${{ steps.gradle_props.outputs.minecraft_version }}
+      java_version: ${{ steps.gradle_props.outputs.java_version }}
+      jar: ${{ steps.gradle_props.outputs.jar }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read mod properties
+        id: gradle_props
+        run: |
+          set -euo pipefail
+          prop() {
+            local value
+            value=$(grep -E "^$1=" gradle.properties | head -n1 | cut -d= -f2- | sed 's/[[:space:]]*$//')
+            [ -n "$value" ] || { echo "::error::$1 not found in gradle.properties" >&2; return 1; }
+            printf '%s' "$value"
+          }
+          mod_id=$(prop mod_id)
+          mod_name=$(prop mod_name)
+          mod_version=$(prop mod_version)
+          minecraft_version=$(prop minecraft_version)
+          java_version=$(prop java_version)
+          {
+            echo "mod_name=$mod_name"
+            echo "mod_version=$mod_version"
+            echo "minecraft_version=$minecraft_version"
+            echo "java_version=$java_version"
+            # Named exactly: a glob would also pick up the sources jar.
+            echo "jar=$mod_id-$mod_version+mc$minecraft_version.jar"
+          } >> "$GITHUB_OUTPUT"
+
+      # The JDK the mod is compiled for, which also runs Gradle. Without it,
+      # foojay downloads one mid-build: it works, but it re-downloads every run
+      # and turns an outage in someone else's service into a failed build.
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: ${{ steps.gradle_props.outputs.java_version }}
+          distribution: "temurin"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # Compiles, runs the tests and makes the jars.
+      - name: Build
+        run: ./gradlew build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jar
+          path: build/libs/${{ steps.gradle_props.outputs.jar }}
+          retention-days: 14
+          if-no-files-found: error
+
+  # Publishes the jar to CurseForge only when the pushed commit message
+  # contains [curseforge], optionally with a release type ([curseforge beta],
+  # [curseforge alpha]), or when the workflow is run by hand with a release
+  # type other than none. The changelog is the English part of
+  # changelogs/changelog-<version>.md or, without it, the body of the commit
+  # message. Needs the CURSEFORGE_TOKEN secret and the CURSEFORGE_PROJECT_ID
+  # variable. Its own job, so only it gets write access.
+  publish-curseforge:
+    needs: build
+    if: >-
+      ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[curseforge'))
+      || (github.event_name == 'workflow_dispatch' && inputs.curseforge != 'none') }}
+    runs-on: ubuntu-latest
+    # One publish per branch at a time: a push and a manual run together would
+    # both pass the tag check before either pushed its tag. Queued, never
+    # cancelled: an upload cut midway is worse than a second one that finds the
+    # tag and stops.
+    concurrency:
+      group: curseforge-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write # needed to push the curseforge-* tags
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: jar
+          path: dist
+
+      - name: Publish to CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          # The environments the mod runs in, as CurseForge names them.
+          CURSEFORGE_SIDES: "Client,Server"
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          DISPATCH_TYPE: ${{ inputs.curseforge }}
+          MOD_NAME: ${{ needs.build.outputs.mod_name }}
+          MOD_VERSION: ${{ needs.build.outputs.mod_version }}
+          MC: ${{ needs.build.outputs.minecraft_version }}
+          JAVA: ${{ needs.build.outputs.java_version }}
+          JAR: ${{ needs.build.outputs.jar }}
+          # Slug plus project ID, which the Upload API takes for an exact
+          # match; the ID is a JSON number (as a string the API rejects the
+          # whole upload). Types: requiredDependency, optionalDependency,
+          # embeddedLibrary, tool, incompatible. The incompatible ones are
+          # those in neoforge.mods.toml.
+          RELATIONS: |
+            [
+              {"slug": "applied-energistics-2", "projectID": 223794, "type": "requiredDependency"},
+              {"slug": "ex-pattern-provider", "projectID": 892005, "type": "optionalDependency"},
+              {"slug": "advancedae", "projectID": 1084104, "type": "optionalDependency"},
+              {"slug": "modern-mekanism", "projectID": 1850483, "type": "optionalDependency"},
+              {"slug": "botania-revived", "projectID": 1725641, "type": "optionalDependency"},
+              {"slug": "industrial-foregoing-souls", "projectID": 904394, "type": "optionalDependency"},
+              {"slug": "soulplied-energistics", "projectID": 1143614, "type": "optionalDependency"},
+              {"slug": "applied-flux", "projectID": 965012, "type": "optionalDependency"},
+              {"slug": "applied-experienced", "projectID": 1157608, "type": "optionalDependency"},
+              {"slug": "applied-mekanistics", "projectID": 574300, "type": "incompatible"},
+              {"slug": "modern-applied-mekanistics", "projectID": 1878001, "type": "incompatible"},
+              {"slug": "applied-botanics-addon", "projectID": 610632, "type": "incompatible"}
+            ]
+        run: |
+          set -euo pipefail
+          : "${CURSEFORGE_TOKEN:?Add the CURSEFORGE_TOKEN secret to the repository}"
+          : "${CURSEFORGE_PROJECT_ID:?Add the CURSEFORGE_PROJECT_ID variable to the repository}"
+
+          RELEASE_TYPE=release
+          if [[ "$COMMIT_MESSAGE" =~ \[curseforge\ (alpha|beta|release)\] ]]; then RELEASE_TYPE="${BASH_REMATCH[1]}"; fi
+          if [[ "$DISPATCH_TYPE" =~ ^(alpha|beta|release)$ ]]; then RELEASE_TYPE="$DISPATCH_TYPE"; fi
+
+          # "AE2 Legacy Addons 0.1.0 for NeoForge 26.1.2": the Minecraft version
+          # keeps every name unique across branches, which upload the same mod
+          # version each for its own Minecraft version.
+          name="$MOD_NAME $MOD_VERSION for NeoForge $MC"
+
+          # The English part of changelogs/changelog-<version>.md (from the
+          # first "## " heading up to a "---" or <details> line), else the
+          # commit message without its first line and the markers, else a
+          # plain line.
+          CHANGELOG=""
+          file="changelogs/changelog-$MOD_VERSION.md"
+          if [ -f "$file" ]; then
+            CHANGELOG=$(awk '/^---[[:space:]]*$/ || /^<details>/{ exit } /^## /{ found=1 } found' "$file")
+          fi
+          if [ -z "$CHANGELOG" ]; then
+            CHANGELOG=$(printf '%s\n' "$COMMIT_MESSAGE" | tail -n +2 | sed -E 's/\[curseforge[^]]*\]//g' | sed '/./,$!d')
+          fi
+          [ -n "$CHANGELOG" ] || CHANGELOG="$name."
+
+          # A version already on CurseForge (marked with a tag, see the upload
+          # below) is not uploaded again.
+          tag="curseforge-$MC-$MOD_VERSION"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null 2>&1; then
+            echo "$name is already on CurseForge (tag $tag), not uploading it again"
+            exit 0
+          fi
+
+          metadata=$(jq -nc \
+            --arg changelog "$CHANGELOG" \
+            --arg type "$RELEASE_TYPE" \
+            --arg name "$name" \
+            --arg mc "$MC" \
+            --arg java "Java $JAVA" \
+            --arg sides "$CURSEFORGE_SIDES" \
+            --argjson relations "$RELATIONS" \
+            '{changelog: $changelog, changelogType: "markdown", releaseType: $type, displayName: $name,
+              gameVersionNames: ([$mc, $java, "NeoForge"] + ($sides | split(","))),
+              relations: {projects: $relations}}')
+
+          # The tag goes up BEFORE the upload and comes back down if the upload
+          # fails. The other way round, an upload whose tag then failed to push
+          # got uploaded a second time by the next run, and a duplicate on
+          # CurseForge can only be removed by hand.
+          git tag "$tag"
+          git push origin "$tag"
+
+          echo "Uploading $JAR to CurseForge as a $RELEASE_TYPE"
+          if ! curl -sS --fail-with-body -X POST \
+            "https://minecraft.curseforge.com/api/projects/$CURSEFORGE_PROJECT_ID/upload-file" \
+            -H "X-Api-Token: $CURSEFORGE_TOKEN" \
+            --form-string "metadata=$metadata" -F "file=@dist/$JAR"; then
+            echo
+            echo "::error::The upload to CurseForge failed; removing tag $tag so a new run uploads it."
+            git push --delete origin "$tag" \
+              || echo "::error::Could not delete tag $tag: delete it by hand before running again."
+            exit 1
+          fi
+          echo
