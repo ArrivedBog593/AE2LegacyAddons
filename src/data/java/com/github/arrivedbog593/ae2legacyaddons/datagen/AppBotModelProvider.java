@@ -107,12 +107,13 @@ public class AppBotModelProvider extends ModelProvider {
         blockModels.registerSimpleItemModel(pool, poolModel);
     }
 
-    // Like AE2's own tunnels: their base model with Botania's manasteel block as the type, as Applied Botanics had.
+    // Like AE2's own tunnels: their base model with a texture of ours as the type. Applied Botanics had Botania's
+    // manasteel block, but the guide shows the tunnel without Botania too, and there its texture was missing.
     // The part's full model, with the frequency and status overlays, is written by hand, as the chemical tunnel's:
     // assets/ae2legacyaddons/ae2/parts/mana_p2p_tunnel.json.
     private void p2pTunnel() {
         var tunnel = AppBotItems.MANA_P2P_TUNNEL;
-        var type = Identifier.fromNamespaceAndPath("botania", "block/manasteel_block");
+        var type = AE2LegacyAddons.id("part/p2p_tunnel_mana");
         var itemModel = ModelLocationUtils.getModelLocation(tunnel.asItem());
 
         rawModel(AE2LegacyAddons.id("part/p2p_tunnel_mana"), "ae2:part/p2p_tunnel_base", Map.of("type", type));
