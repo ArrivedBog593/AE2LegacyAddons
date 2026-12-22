@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'idea'
     // Versions: https://projects.neoforged.net/neoforged/moddevgradle
-    id 'net.neoforged.moddev' version '2.0.150'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 // ./gradlew wrapper --gradle-version <version> keeps the -bin distribution,
