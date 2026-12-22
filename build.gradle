@@ -312,6 +312,10 @@ tasks.named('jar', Jar) {
     from('LICENSE') {
         rename { "${it}_ae2legacyaddons" }
     }
+    // The notices of the add-ons whose code and textures the mod includes: the MIT ones must go with every copy.
+    from('THIRD_PARTY_LICENSES.md') {
+        rename { 'THIRD_PARTY_LICENSES_ae2legacyaddons.md' }
+    }
 }
 
 tasks.named('test', Test) {
