@@ -15,6 +15,7 @@ import com.github.arrivedbog593.ae2legacyaddons.block.MEGACraftingUnitType;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAInterfaceBlock;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAMolecularAssemblerBlock;
 import com.github.arrivedbog593.ae2legacyaddons.block.MEGAPatternProviderBlock;
+import com.github.arrivedbog593.ae2legacyaddons.block.MultiInscriberBlock;
 import com.github.arrivedbog593.ae2legacyaddons.integration.Addons;
 import com.github.arrivedbog593.ae2legacyaddons.integration.DummyIntegrationBlock;
 import com.github.arrivedbog593.ae2legacyaddons.integration.advancedae.AdvancedAEIntegration;
@@ -177,6 +178,31 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MEGAMolecularAssemblerBlock::new,
             AEBaseBlockItem::new,
+            Addons.EXTENDEDAE);
+
+    // ExtendedAE 1.21.1's Extended Inscriber, which its 26.1 port dropped, and our MEGA one: inscribers of the same family
+    // as AE2 Things' Advanced Inscriber (see AE2ThingsBlocks), at AE2's speed; and ours, the MEGA Advanced Inscriber
+    // extended, at the Advanced one's.
+    public static final BlockDefinition<?> EXTENDED_INSCRIBER = integrationBlock(
+            "Extended Inscriber",
+            "extended_inscriber",
+            AEBaseBlock::metalProps,
+            MultiInscriberBlock::new,
+            AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.EXTENDED_INSCRIBER_JOBS),
+            Addons.EXTENDEDAE);
+    public static final BlockDefinition<?> MEGA_EXTENDED_INSCRIBER = integrationBlock(
+            "MEGA Extended Inscriber",
+            "mega_extended_inscriber",
+            AEBaseBlock::metalProps,
+            MultiInscriberBlock::new,
+            AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS),
+            Addons.EXTENDEDAE);
+    public static final BlockDefinition<?> MEGA_ADVANCED_EXTENDED_INSCRIBER = integrationBlock(
+            "MEGA Advanced Extended Inscriber",
+            "mega_advanced_extended_inscriber",
+            AEBaseBlock::metalProps,
+            MultiInscriberBlock::new,
+            AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS),
             Addons.EXTENDEDAE);
 
     // MEGA Advanced (with AdvancedAE): AdvancedAE's pattern provider block. Lambdas: a method reference would load

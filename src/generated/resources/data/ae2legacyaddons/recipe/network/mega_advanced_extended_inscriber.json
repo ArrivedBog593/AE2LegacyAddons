@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "extendedae"
+    }
+  ],
+  "type": "extendedae:crystal_assembler",
+  "energy": 2000,
+  "input_items": [
+    {
+      "ingredient": "ae2legacyaddons:mega_advanced_inscriber"
+    },
+    {
+      "amount": 3,
+      "ingredient": "ae2:capacity_card"
+    },
+    {
+      "ingredient": "extendedae:concurrent_processor"
+    }
+  ],
+  "output": {
+    "id": "ae2legacyaddons:mega_advanced_extended_inscriber"
+  }
+}

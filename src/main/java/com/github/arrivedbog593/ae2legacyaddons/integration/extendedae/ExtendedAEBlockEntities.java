@@ -4,6 +4,8 @@ import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.core.definitions.BlockDefinition;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.block.entity.MultiInscriberBlockEntity;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -42,6 +44,36 @@ public final class ExtendedAEBlockEntities {
                     MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER,
                     MEGAExtendedMolecularAssemblerBlockEntity.class,
                     MEGAExtendedMolecularAssemblerBlockEntity::new);
+    public static final Supplier<BlockEntityType<MultiInscriberBlockEntity>> EXTENDED_INSCRIBER = create(
+            MEGABlocks.EXTENDED_INSCRIBER,
+            MultiInscriberBlockEntity.class,
+            (type, pos, state) -> new MultiInscriberBlockEntity(
+                    type,
+                    pos,
+                    state,
+                    AE2ThingsBlocks.EXTENDED_INSCRIBER_JOBS,
+                    MultiInscriberBlockEntity.Speed.STANDARD,
+                    ExtendedAEMenus.EXTENDED_INSCRIBER));
+    public static final Supplier<BlockEntityType<MultiInscriberBlockEntity>> MEGA_EXTENDED_INSCRIBER = create(
+            MEGABlocks.MEGA_EXTENDED_INSCRIBER,
+            MultiInscriberBlockEntity.class,
+            (type, pos, state) -> new MultiInscriberBlockEntity(
+                    type,
+                    pos,
+                    state,
+                    AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS,
+                    MultiInscriberBlockEntity.Speed.STANDARD,
+                    ExtendedAEMenus.MEGA_EXTENDED_INSCRIBER));
+    public static final Supplier<BlockEntityType<MultiInscriberBlockEntity>> MEGA_ADVANCED_EXTENDED_INSCRIBER = create(
+            MEGABlocks.MEGA_ADVANCED_EXTENDED_INSCRIBER,
+            MultiInscriberBlockEntity.class,
+            (type, pos, state) -> new MultiInscriberBlockEntity(
+                    type,
+                    pos,
+                    state,
+                    AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS,
+                    MultiInscriberBlockEntity.Speed.FAST,
+                    ExtendedAEMenus.MEGA_ADVANCED_EXTENDED_INSCRIBER));
 
     private ExtendedAEBlockEntities() {}
 

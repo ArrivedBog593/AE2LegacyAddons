@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ae2legacyaddons:block/mega_crystal_growth_chamber/top",
+    "side": "ae2legacyaddons:block/mega_crystal_growth_chamber/side_on"
+  }
+}

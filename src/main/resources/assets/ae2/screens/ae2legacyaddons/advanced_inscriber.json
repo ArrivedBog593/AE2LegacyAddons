@@ -1,0 +1,29 @@
+{
+  "includes": ["../inscriber.json"],
+  "helpTopic": "ae2legacyaddons:ae2_things_machines.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.advanced_inscriber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "widgets": {
+    "progressBar": {
+      "left": 135,
+      "top": 39
+    },
+    "topLock": {
+      "left": 18,
+      "top": 21
+    },
+    "bottomLock": {
+      "left": 18,
+      "top": 53
+    }
+  }
+}

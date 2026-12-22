@@ -135,8 +135,8 @@ public final class MEGAItems {
     // Upgrades: turn a placed machine into a bigger one, keeping what it holds (see MachineUpgradeItem). Each costs
     // only what its machine adds, so that the machine it is used on is not lost.
 
-    // MEGA's: AE2's, ExtendedAE's and AdvancedAE's machines to their MEGA ones, which all add an accumulation
-    // processor. Machines of mods not installed are not registered, so never matched.
+    // MEGA's: AE2's, ExtendedAE's, AdvancedAE's and AE2 Things' machines to their MEGA ones, which all add an
+    // accumulation processor. Machines of mods not installed are not registered, so never matched.
     public static final ItemDefinition<MachineUpgradeItem> MEGA_UPGRADE = item("MEGA Upgrade", "mega_upgrade", p -> new MachineUpgradeItem(p,
             upgrades(id("ae2", "pattern_provider"), ours("mega_pattern_provider"),
                     id("ae2", "interface"), ours("mega_interface"),
@@ -146,7 +146,10 @@ public final class MEGAItems {
                     id("extendedae", "oversize_interface"), ours("mega_oversize_interface"),
                     id("extendedae", "ex_molecular_assembler"), ours("mega_extended_molecular_assembler"),
                     id("advanced_ae", "small_adv_pattern_provider"), ours("mega_advanced_pattern_provider"),
-                    id("advanced_ae", "adv_pattern_provider"), ours("mega_extended_advanced_pattern_provider")),
+                    id("advanced_ae", "adv_pattern_provider"), ours("mega_extended_advanced_pattern_provider"),
+                    ours("advanced_inscriber"), ours("mega_advanced_inscriber"),
+                    ours("extended_inscriber"), ours("mega_extended_inscriber"),
+                    ours("crystal_growth_chamber"), ours("mega_crystal_growth_chamber")),
             Map.of(id("ae2", "cable_pattern_provider"), ours("cable_mega_pattern_provider"),
                     id("ae2", "cable_interface"), ours("cable_mega_interface"),
                     id("extendedae", "ex_pattern_provider_part"), ours("cable_mega_extended_pattern_provider"),

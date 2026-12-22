@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "working=false": {
+      "model": "ae2legacyaddons:block/crystal_growth_chamber"
+    },
+    "working=true": {
+      "model": "ae2legacyaddons:block/crystal_growth_chamber_on"
+    }
+  }
+}

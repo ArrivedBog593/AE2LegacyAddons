@@ -14,6 +14,9 @@ item_ids:
   - mega_oversize_interface
   - cable_mega_oversize_interface
   - mega_extended_molecular_assembler
+  - extended_inscriber
+  - mega_extended_inscriber
+  - mega_advanced_extended_inscriber
   - mega_advanced_pattern_provider
   - cable_mega_advanced_pattern_provider
   - mega_extended_advanced_pattern_provider
@@ -103,11 +106,42 @@ time, and up to 5 <ItemLink id="ae2:speed_card" /> speed up every job.
 
 <Recipe id="network/mega_extended_molecular_assembler" fallbackText="" />
 
+### Extended and MEGA Extended Inscribers
+
+<Row>
+  <BlockImage id="extended_inscriber" scale="4" />
+  <BlockImage id="mega_extended_inscriber" scale="4" />
+  <BlockImage id="mega_advanced_extended_inscriber" scale="4" />
+</Row>
+
+The **Extended Inscriber** was ExtendedAE's own until version 1.21.1, and is back here: it runs **4** inscribing jobs at
+once, each with its own presses, input and output, at the <ItemLink id="ae2:inscriber" />'s speed (up to 4
+<ItemLink id="ae2:speed_card" />). The **MEGA Extended Inscriber** runs **16**: MEGA's 4 times ExtendedAE's 4. Their
+screens show one job at a time.
+
+They belong to the same family as the [Advanced Inscriber](ae2_things_machines.md), with its press locks and the
+Inscriber's settings, and what automation queues is kept even between the inscribing jobs that hold the same item and
+those with no input whose presses take it, so a pattern provider pushing a whole stack keeps every job busy. What you
+put in by hand stays in its job.
+
+The Extended Inscriber is made in ExtendedAE's Crystal Assembler from an <ItemLink id="ae2:inscriber" />, 3
+<ItemLink id="ae2:capacity_card" /> and a Concurrent Processor, as it was in ExtendedAE; the MEGA one from it and an
+<ItemLink id="accumulation_processor" />.
+
+<Recipe id="network/mega_extended_inscriber" fallbackText="" />
+
+The **MEGA Advanced Extended Inscriber** is the [MEGA Advanced Inscriber](ae2_things_machines.md) extended the same
+way: **16** inscribing jobs at the Advanced Inscriber's speed, with up to 5 <ItemLink id="ae2:speed_card" /> (2 ticks a
+job with all 5). It is made in the Crystal Assembler from a <ItemLink id="mega_advanced_inscriber" />, 3
+<ItemLink id="ae2:capacity_card" /> and a Concurrent Processor.
+
+<Recipe id="network/mega_advanced_extended_inscriber" fallbackText="" />
+
 ### Crafting them from MEGA's machines
 
-Each MEGA Extended machine above is ExtendedAE's machine plus an <ItemLink id="accumulation_processor" />. They can
-also be made in ExtendedAE's **Crystal Assembler** from MEGA's machine, with what ExtendedAE's own recipe adds to
-AE2's:
+Apart from the inscribers, each MEGA Extended machine above is ExtendedAE's machine plus an
+<ItemLink id="accumulation_processor" />. They can also be made in ExtendedAE's **Crystal Assembler** from MEGA's
+machine, with what ExtendedAE's own recipe adds to AE2's:
 
 * MEGA Extended Pattern Provider: a <ItemLink id="mega_pattern_provider" />, 3 <ItemLink id="ae2:capacity_card" />,
   3 <ItemLink id="minecraft:crafting_table" />, a Concurrent Processor and 6 <ItemLink id="ae2:fluix_glass_cable" />.
@@ -176,8 +210,8 @@ what they upgrade.
 
 The **MEGA Upgrade** turns a machine into its MEGA version: AE2's <ItemLink id="ae2:pattern_provider" />,
 <ItemLink id="ae2:interface" /> and <ItemLink id="ae2:molecular_assembler" />, as well as ExtendedAE's and AdvancedAE's
-pattern providers, interfaces and molecular assembler. A molecular assembler is only upgraded once it has finished its
-jobs.
+pattern providers, interfaces and molecular assembler, and the Advanced and Extended Inscribers and the Crystal Growth
+Chamber. A molecular assembler is only upgraded once it has finished its jobs.
 
 <Recipe id="upgrade/mega_upgrade" />
 

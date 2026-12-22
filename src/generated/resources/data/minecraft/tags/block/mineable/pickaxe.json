@@ -19,11 +19,18 @@
     "ae2legacyaddons:mega_oversize_interface",
     "ae2legacyaddons:mega_extended_pattern_provider",
     "ae2legacyaddons:mega_extended_molecular_assembler",
+    "ae2legacyaddons:extended_inscriber",
+    "ae2legacyaddons:mega_extended_inscriber",
+    "ae2legacyaddons:mega_advanced_extended_inscriber",
     "ae2legacyaddons:mega_advanced_pattern_provider",
     "ae2legacyaddons:mega_extended_advanced_pattern_provider",
     "ae2legacyaddons:mega_emc_interface",
     "ae2legacyaddons:soul_collector",
     "ae2legacyaddons:soul_broadcast",
-    "ae2legacyaddons:fluix_mana_pool"
+    "ae2legacyaddons:fluix_mana_pool",
+    "ae2legacyaddons:advanced_inscriber",
+    "ae2legacyaddons:mega_advanced_inscriber",
+    "ae2legacyaddons:crystal_growth_chamber",
+    "ae2legacyaddons:mega_crystal_growth_chamber"
   ]
 }

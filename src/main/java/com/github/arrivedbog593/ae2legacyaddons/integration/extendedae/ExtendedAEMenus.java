@@ -6,7 +6,9 @@ import appeng.menu.implementations.InterfaceMenu;
 import appeng.menu.implementations.MenuTypeBuilder;
 import appeng.menu.implementations.PatternProviderMenu;
 import com.github.arrivedbog593.ae2legacyaddons.AE2LegacyAddons;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsMenus;
 import com.github.arrivedbog593.ae2legacyaddons.menu.MEGAMolecularAssemblerMenu;
+import com.github.arrivedbog593.ae2legacyaddons.menu.MultiInscriberMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -41,6 +43,15 @@ public final class ExtendedAEMenus {
                             (type, id, inventory, host) -> new MEGAMolecularAssemblerMenu(type, id, inventory, host),
                             MEGAExtendedMolecularAssemblerBlockEntity.class)
                     .buildUnregistered(AE2LegacyAddons.id("mega_extended_molecular_assembler")));
+
+    // The Extended Inscribers and the MEGA Advanced Extended one: the inscriber family's menu (see AE2ThingsMenus).
+    public static final Supplier<MenuType<MultiInscriberMenu>> EXTENDED_INSCRIBER =
+            DR.register("extended_inscriber", () -> AE2ThingsMenus.inscriberType("extended_inscriber"));
+    public static final Supplier<MenuType<MultiInscriberMenu>> MEGA_EXTENDED_INSCRIBER =
+            DR.register("mega_extended_inscriber", () -> AE2ThingsMenus.inscriberType("mega_extended_inscriber"));
+    public static final Supplier<MenuType<MultiInscriberMenu>> MEGA_ADVANCED_EXTENDED_INSCRIBER = DR.register(
+            "mega_advanced_extended_inscriber",
+            () -> AE2ThingsMenus.inscriberType("mega_advanced_extended_inscriber"));
 
     private ExtendedAEMenus() {}
 }

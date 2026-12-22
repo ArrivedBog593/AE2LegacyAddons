@@ -2,12 +2,16 @@ package com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.client;
 
 import appeng.client.InitScreens;
 import com.github.arrivedbog593.ae2legacyaddons.client.render.MEGAMolecularAssemblerRenderer;
+import com.github.arrivedbog593.ae2legacyaddons.client.render.MultiInscriberRenderer;
 import com.github.arrivedbog593.ae2legacyaddons.client.screen.MEGAMolecularAssemblerScreen;
+import com.github.arrivedbog593.ae2legacyaddons.client.screen.MultiInscriberScreen;
 import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEBlockEntities;
 import com.github.arrivedbog593.ae2legacyaddons.integration.extendedae.ExtendedAEMenus;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
+import java.util.List;
 
 /** Client side of the MEGA Extended blocks. Only with ExtendedAE loaded ({@code Addons.EXTENDEDAE.isLoaded()}). */
 public final class ExtendedAEClient {
@@ -39,10 +43,31 @@ public final class ExtendedAEClient {
                 ExtendedAEMenus.MEGA_EXTENDED_MOLECULAR_ASSEMBLER.get(),
                 MEGAMolecularAssemblerScreen::new,
                 "/screens/ae2legacyaddons/mega_extended_molecular_assembler.json");
+        InitScreens.register(
+                event,
+                ExtendedAEMenus.EXTENDED_INSCRIBER.get(),
+                MultiInscriberScreen::new,
+                "/screens/ae2legacyaddons/extended_inscriber.json");
+        InitScreens.register(
+                event,
+                ExtendedAEMenus.MEGA_EXTENDED_INSCRIBER.get(),
+                MultiInscriberScreen::new,
+                "/screens/ae2legacyaddons/mega_extended_inscriber.json");
+        InitScreens.register(
+                event,
+                ExtendedAEMenus.MEGA_ADVANCED_EXTENDED_INSCRIBER.get(),
+                MultiInscriberScreen::new,
+                "/screens/ae2legacyaddons/mega_advanced_extended_inscriber.json");
     }
 
     private static void initBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(
                 ExtendedAEBlockEntities.MEGA_EXTENDED_MOLECULAR_ASSEMBLER.get(), MEGAMolecularAssemblerRenderer::new);
+        for (var inscriber : List.of(
+                ExtendedAEBlockEntities.EXTENDED_INSCRIBER.get(),
+                ExtendedAEBlockEntities.MEGA_EXTENDED_INSCRIBER.get(),
+                ExtendedAEBlockEntities.MEGA_ADVANCED_EXTENDED_INSCRIBER.get())) {
+            event.registerBlockEntityRenderer(inscriber, MultiInscriberRenderer::new);
+        }
     }
 }

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_accumulation_processor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2legacyaddons:accumulation_processor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_advanced_inscriber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2legacyaddons:advanced_inscriber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ae2legacyaddons:ae2_things/mega_advanced_inscriber"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_accumulation_processor",
+      "has_advanced_inscriber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2legacyaddons:ae2_things/mega_advanced_inscriber"
+    ]
+  }
+}

@@ -14,6 +14,9 @@ item_ids:
   - mega_oversize_interface
   - cable_mega_oversize_interface
   - mega_extended_molecular_assembler
+  - extended_inscriber
+  - mega_extended_inscriber
+  - mega_advanced_extended_inscriber
   - mega_advanced_pattern_provider
   - cable_mega_advanced_pattern_provider
   - mega_extended_advanced_pattern_provider
@@ -104,9 +107,41 @@ muestra un trabajo cada vez y hasta 5 <ItemLink id="ae2:speed_card" /> aceleran 
 
 <Recipe id="network/mega_extended_molecular_assembler" fallbackText="" />
 
+### Prensadores extendido y MEGA extendido
+
+<Row>
+  <BlockImage id="extended_inscriber" scale="4" />
+  <BlockImage id="mega_extended_inscriber" scale="4" />
+  <BlockImage id="mega_advanced_extended_inscriber" scale="4" />
+</Row>
+
+El **prensador extendido** era de ExtendedAE hasta la versión 1.21.1, y vuelve aquí: hace **4** trabajos de inscripción
+a la vez, cada uno con sus propias prensas, entrada y salida, a la velocidad del <ItemLink id="ae2:inscriber" /> (hasta
+4 <ItemLink id="ae2:speed_card" />). El **prensador MEGA extendido** hace **16**: los 4 de MEGA por los 4 de
+ExtendedAE. Sus pantallas muestran un trabajo cada vez.
+
+Son de la misma familia que el [prensador avanzado](ae2_things_machines.md), con sus candados para las prensas y los
+ajustes del prensador, y lo que la automatización pone en cola se mantiene igualado entre los trabajos de inscripción
+con el mismo objeto y los trabajos sin entrada cuyas prensas lo aceptan, así que un proveedor de patrones que mete un
+stack entero mantiene ocupados todos los trabajos. Lo que pones a mano se queda en su trabajo.
+
+El prensador extendido se fabrica en el ensamblador de cristales de ExtendedAE con un <ItemLink id="ae2:inscriber" />, 3
+<ItemLink id="ae2:capacity_card" /> y un procesador concurrente, como era en ExtendedAE; el MEGA, con él y un
+<ItemLink id="accumulation_processor" />.
+
+<Recipe id="network/mega_extended_inscriber" fallbackText="" />
+
+El <ItemLink id="mega_advanced_extended_inscriber" /> es el [prensador MEGA avanzado](ae2_things_machines.md)
+extendido de la misma forma: **16** trabajos de inscripción a la velocidad del prensador avanzado, con hasta 5
+<ItemLink id="ae2:speed_card" /> (2 ticks por trabajo con las 5). Se fabrica en el ensamblador de cristales con un
+<ItemLink id="mega_advanced_inscriber" />, 3 <ItemLink id="ae2:capacity_card" /> y un procesador concurrente.
+
+<Recipe id="network/mega_advanced_extended_inscriber" fallbackText="" />
+
 ### Fabricarlas a partir de las máquinas de MEGA
 
-Cada máquina MEGA Extended de arriba es la máquina de ExtendedAE más un <ItemLink id="accumulation_processor" />.
+Salvo los prensadores, cada máquina MEGA Extended de arriba es la máquina de ExtendedAE más un
+<ItemLink id="accumulation_processor" />.
 También se pueden fabricar en el **ensamblador de cristales** de ExtendedAE a partir de la máquina de MEGA, con lo que
 la receta de ExtendedAE añade a la de AE2:
 
@@ -179,8 +214,8 @@ de nuevo. Su descripción indica qué mejoran.
 
 La **mejora MEGA** convierte una máquina en su versión MEGA: el <ItemLink id="ae2:pattern_provider" />, la
 <ItemLink id="ae2:interface" /> y el <ItemLink id="ae2:molecular_assembler" /> de AE2, y también los proveedores de
-patrones, las interfaces y el ensamblador molecular de ExtendedAE y AdvancedAE. Un ensamblador molecular solo se mejora
-cuando ha terminado sus trabajos.
+patrones, las interfaces y el ensamblador molecular de ExtendedAE y AdvancedAE, y los prensadores avanzado y extendido
+y la cámara de crecimiento de cristales. Un ensamblador molecular solo se mejora cuando ha terminado sus trabajos.
 
 <Recipe id="upgrade/mega_upgrade" />
 

@@ -19,6 +19,8 @@ complementos que se quedaron en versiones anteriores de Minecraft, reconstruidas
   para máquinas ya colocadas. Requiere ExtendedAE o AdvancedAE.
 * [Discos duros](hard_drives.md): celdas de almacenamiento sin límite en la cantidad de tipos que pueden contener, el
   equivalente de los complementos *AE2 Things* y *AE2 MEGA Things*.
+* [Máquinas de AE2 Things](ae2_things_machines.md): el prensador avanzado y la cámara de crecimiento de cristales de
+  *AE2 Things*, y sus versiones MEGA.
 * [Applied Mekanistics](appmek.md): los químicos de *Mekanism* en la red ME, con sus propias celdas de almacenamiento y
   su túnel punto a punto. Requiere Mekanism.
 * [Applied Soul](appsoul.md): las almas de *Industrial Foregoing Souls* en la red ME, con sus propias celdas de

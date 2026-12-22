@@ -9,6 +9,8 @@ import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.helpers.InterfaceLogic;
 import appeng.parts.misc.InterfacePart;
+import com.github.arrivedbog593.ae2legacyaddons.block.entity.MultiInscriberBlockEntity;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlockEntities;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
 import com.github.arrivedbog593.ae2legacyaddons.integration.IntegrationHelper;
@@ -22,12 +24,13 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import java.util.List;
 
 /**
- * MEGA Extended: the MEGA Extended Pattern Provider, the MEGA Extended and MEGA Oversize Interfaces (blocks and parts)
- * and the MEGA Extended Molecular Assembler. Their size follows the rule "MEGA's multiplier times ExtendedAE's", for
- * each thing either multiplies: AE2's 9 pattern or interface slots become 18 in MEGA (x2) and 36 in ExtendedAE (x4), so
- * 72 here; AE2's assembler runs 1 job, MEGA's 4, ExtendedAE's 8, so 32 here; an oversize interface's slots hold 16
- * times as much in ExtendedAE (its config) and MEGA leaves that alone, so 16 times here too. Only touched with
- * ExtendedAE loaded ({@code Addons.EXTENDEDAE.isLoaded()}).
+ * MEGA Extended: the MEGA Extended Pattern Provider, the MEGA Extended and MEGA Oversize Interfaces (blocks and parts),
+ * the MEGA Extended Molecular Assembler and the MEGA Extended Inscriber. Their size follows the rule "MEGA's multiplier
+ * times ExtendedAE's", for each thing either multiplies: AE2's 9 pattern or interface slots become 18 in MEGA (x2) and
+ * 36 in ExtendedAE (x4), so 72 here; AE2's assembler runs 1 job, MEGA's 4, ExtendedAE's 8, so 32 here; AE2's inscriber
+ * runs 1 job, MEGA's 4, ExtendedAE's 4, so 16 here; an oversize interface's slots hold 16 times as much in ExtendedAE
+ * (its config) and MEGA leaves that alone, so 16 times here too. Also ExtendedAE 1.21.1's Extended Inscriber, which its
+ * 26.1 port dropped. Only touched with ExtendedAE loaded ({@code Addons.EXTENDEDAE.isLoaded()}).
  */
 @SuppressWarnings("UnstableApiUsage") // AE2's part capability API is marked experimental
 public final class ExtendedAEIntegration implements IntegrationHelper {
@@ -64,6 +67,13 @@ public final class ExtendedAEIntegration implements IntegrationHelper {
             Upgrades.add(AEItems.FUZZY_CARD, machine, 1, interfaceGroup);
         }
         Upgrades.add(AEItems.SPEED_CARD, MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER, SPEED_CARD_SLOTS);
+        var inscriberCards = MultiInscriberBlockEntity.Speed.STANDARD.speedCards();
+        Upgrades.add(AEItems.SPEED_CARD, MEGABlocks.EXTENDED_INSCRIBER, inscriberCards);
+        Upgrades.add(AEItems.SPEED_CARD, MEGABlocks.MEGA_EXTENDED_INSCRIBER, inscriberCards);
+        Upgrades.add(
+                AEItems.SPEED_CARD,
+                MEGABlocks.MEGA_ADVANCED_EXTENDED_INSCRIBER,
+                MultiInscriberBlockEntity.Speed.FAST.speedCards());
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
@@ -82,6 +92,14 @@ public final class ExtendedAEIntegration implements IntegrationHelper {
         event.registerBlockEntity(AECapabilities.CRAFTING_MACHINE, assemblerType, (be, _) -> be);
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK, assemblerType, AEBaseInvBlockEntity::getExposedItemHandler);
+
+        for (var inscriber : List.of(
+                ExtendedAEBlockEntities.EXTENDED_INSCRIBER.get(),
+                ExtendedAEBlockEntities.MEGA_EXTENDED_INSCRIBER.get(),
+                ExtendedAEBlockEntities.MEGA_ADVANCED_EXTENDED_INSCRIBER.get())) {
+            AE2ThingsBlockEntities.registerMachine(event, inscriber);
+            AE2ThingsBlockEntities.registerInscriber(event, inscriber);
+        }
     }
 
     private static <T extends InterfaceBlockEntity> void registerInterface(

@@ -1,0 +1,53 @@
+{
+  "includes": ["../common/common.json", "../common/player_inventory.json", "../common/toolbox.json"],
+  "helpTopic": "ae2legacyaddons:ae2_things_machines.md",
+  "background": {
+    "texture": "guis/ae2legacyaddons/crystal_growth_chamber.png",
+    "srcRect": [0, 0, 176, 178]
+  },
+  "slots": {
+    "MACHINE_INPUT": {
+      "left": 10,
+      "top": 18
+    },
+    "MACHINE_OUTPUT": {
+      "left": 120,
+      "top": 18
+    },
+    "AE2LA_GROWTH_CATALYST": {
+      "left": 152,
+      "top": 18
+    }
+  },
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.crystal_growth_chamber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  },
+  "images": {
+    "progressBar": {
+      "texture": "guis/ae2legacyaddons/crystal_growth_chamber.png",
+      "srcRect": [176, 0, 6, 18]
+    }
+  },
+  "widgets": {
+    "progress0": {
+      "left": 142,
+      "top": 17
+    },
+    "progress1": {
+      "left": 142,
+      "top": 37
+    },
+    "progress2": {
+      "left": 142,
+      "top": 57
+    }
+  }
+}

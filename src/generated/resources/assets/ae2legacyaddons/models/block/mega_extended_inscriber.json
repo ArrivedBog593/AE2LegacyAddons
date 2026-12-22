@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/inscriber",
+  "textures": {
+    "base": "ae2legacyaddons:block/mega_extended_inscriber",
+    "particle": "ae2legacyaddons:block/mega_extended_inscriber"
+  }
+}

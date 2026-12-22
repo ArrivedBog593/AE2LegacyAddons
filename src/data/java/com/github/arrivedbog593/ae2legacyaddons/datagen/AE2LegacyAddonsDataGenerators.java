@@ -20,6 +20,8 @@ public final class AE2LegacyAddonsDataGenerators {
         var output = event.getGenerator().getPackOutput();
         event.addProvider(new HardDriveModelProvider(output));
         event.addProvider(new HardDriveRecipeProvider(output, event.getLookupProvider()));
+        event.addProvider(new AE2ThingsModelProvider(output));
+        event.addProvider(new AE2ThingsRecipeProvider(output, event.getLookupProvider()));
         event.addProvider(new AppMekModelProvider(output));
         event.addProvider(new AppMekRecipeProvider(output, event.getLookupProvider()));
         event.addProvider(new AppBotModelProvider(output));

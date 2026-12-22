@@ -1,0 +1,12 @@
+{
+  "type": "ae2legacyaddons:crystal_growth",
+  "base": "ae2:quartz_block",
+  "catalyst": "ae2:charged_certus_quartz_crystal",
+  "chipped": "ae2:chipped_budding_quartz",
+  "damaged": "ae2:damaged_budding_quartz",
+  "flawed": "ae2:flawed_budding_quartz",
+  "flawless": "ae2:flawless_budding_quartz",
+  "result": {
+    "id": "ae2:certus_quartz_crystal"
+  }
+}

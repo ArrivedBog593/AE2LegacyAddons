@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "#c:ingots/iron",
+    "e": "ae2:engineering_processor",
+    "h": "minecraft:hopper",
+    "i": "ae2:inscriber"
+  },
+  "pattern": [
+    "aha",
+    "eie",
+    "aha"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:advanced_inscriber"
+  }
+}

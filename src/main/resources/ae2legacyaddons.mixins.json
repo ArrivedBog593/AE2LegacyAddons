@@ -17,6 +17,8 @@
     "CraftingBlockItemMixin",
     "ExPatternProviderPartMixin",
     "GenericStackInvMixin",
+    "InscriberBaseFilterMixin",
+    "InscriberRecipesMixin",
     "InterfaceLogicMixin",
     "ItemEntityMixin",
     "ItemMenuHostMixin",

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:advanced_inscriber",
+    "ae2legacyaddons:accumulation_processor"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mega_advanced_inscriber"
+  }
+}

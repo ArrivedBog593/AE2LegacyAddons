@@ -63,12 +63,13 @@ public class AppMekModelProvider extends ModelProvider {
             var size = cell.tier().namePrefix();
 
             if (cell.portable()) {
-                // MEGA's chemical housing, on AE2's portable cell parts.
+                // Applied Mekanistics' housing and tier sides (MEGA's 1M-256M keep MEGA's chemical housing), with
+                // AE2's LED and screen.
                 var layers = new LinkedHashMap<String, Identifier>();
-                layers.put("layer0", AE2LegacyAddons.id("item/portable_cell_chemical_housing"));
+                layers.put("layer0", AE2LegacyAddons.id("item/portable_chemical_cell_housing"));
                 layers.put("layer1", AppEng.makeId("item/portable_cell_led"));
                 layers.put("layer2", AppEng.makeId("item/portable_cell_screen"));
-                layers.put("layer3", AppEng.makeId("item/portable_cell_side_" + size));
+                layers.put("layer3", AE2LegacyAddons.id("item/portable_chemical_cell_side_" + size));
                 rawModel(model, "minecraft:item/generated", layers);
                 itemModels.itemModelOutput.accept(
                         item,

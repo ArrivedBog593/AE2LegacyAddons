@@ -1,0 +1,15 @@
+{
+  "includes": ["inscriber_jobs.json"],
+  "helpTopic": "ae2legacyaddons:ae2_things_machines.md",
+  "text": {
+    "dialog_title": {
+      "text": {
+        "translate": "block.ae2legacyaddons.mega_advanced_inscriber"
+      },
+      "position": {
+        "left": 8,
+        "top": 6
+      }
+    }
+  }
+}

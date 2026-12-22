@@ -2,6 +2,7 @@ package com.github.arrivedbog593.ae2legacyaddons.datagen;
 
 import appeng.api.features.P2PTunnelAttunement;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
@@ -42,6 +43,9 @@ public class MEGATagProvider {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.block());
             }
             for (var block : AppBotBlocks.getBlocks()) {
+                tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.block());
+            }
+            for (var block : AE2ThingsBlocks.getBlocks()) {
                 tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block.block());
             }
 

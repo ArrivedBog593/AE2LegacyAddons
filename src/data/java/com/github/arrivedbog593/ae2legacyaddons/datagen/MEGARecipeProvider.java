@@ -17,6 +17,7 @@ import appeng.recipes.transform.TransformRecipeBuilder;
 import com.glodblock.github.extendedae.recipe.CrystalAssemblerRecipeBuilder;
 import com.github.arrivedbog593.ae2legacyaddons.MEGACells;
 import com.github.arrivedbog593.ae2legacyaddons.datagen.integration.DummyObjects;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGAItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGATags;
@@ -536,6 +537,26 @@ public class MEGARecipeProvider extends RecipeProvider.Runner {
                     .input(AEItems.SPEED_CARD)
                     .power(20000)
                     .save(conditional, assemblerId(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER));
+
+            // ExtendedAE 1.21.1's own recipe for its Extended Inscriber, and the MEGA one from it like the others.
+            assemble(MEGABlocks.EXTENDED_INSCRIBER)
+                    .input(AEBlocks.INSCRIBER)
+                    .input(AEItems.CAPACITY_CARD, 3)
+                    .input(concurrentProcessor)
+                    .save(conditional, MEGACells.makeId("network/extended_inscriber"));
+            var extendedInscriber = MEGABlocks.EXTENDED_INSCRIBER;
+            ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, MEGABlocks.MEGA_EXTENDED_INSCRIBER)
+                    .requires(extendedInscriber)
+                    .requires(MEGAItems.ACCUMULATION_PROCESSOR)
+                    .unlockedBy("has_accumulation_processor", has(MEGAItems.ACCUMULATION_PROCESSOR))
+                    .unlockedBy("has_extended_inscriber", has(extendedInscriber))
+                    .save(conditional, recipeKey("network/mega_extended_inscriber"));
+            // Ours: the MEGA Advanced Inscriber extended as the Inscriber is (4 jobs to 16, at its own speed).
+            assemble(MEGABlocks.MEGA_ADVANCED_EXTENDED_INSCRIBER)
+                    .input(AE2ThingsBlocks.MEGA_ADVANCED_INSCRIBER)
+                    .input(AEItems.CAPACITY_CARD, 3)
+                    .input(concurrentProcessor)
+                    .save(conditional, MEGACells.makeId("network/mega_advanced_extended_inscriber"));
 
             partAndBlock(conditional, MEGAItems.MEGA_EXTENDED_INTERFACE, MEGABlocks.MEGA_EXTENDED_INTERFACE);
             partAndBlock(conditional, MEGAItems.MEGA_OVERSIZE_INTERFACE, MEGABlocks.MEGA_OVERSIZE_INTERFACE);

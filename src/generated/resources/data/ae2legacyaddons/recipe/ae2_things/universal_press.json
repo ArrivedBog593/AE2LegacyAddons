@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#c:slime_balls",
+    "c": "ae2:calculation_processor_press",
+    "e": "ae2:engineering_processor_press",
+    "l": "ae2:logic_processor_press",
+    "p": "ae2:silicon_press",
+    "s": "#c:ingots/sky_steel"
+  },
+  "pattern": [
+    "scs",
+    "ebl",
+    "sps"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:universal_press"
+  }
+}

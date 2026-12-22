@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "ae2legacyaddons:crystal_growth_chamber",
+    "ae2legacyaddons:accumulation_processor"
+  ],
+  "result": {
+    "id": "ae2legacyaddons:mega_crystal_growth_chamber"
+  }
+}

@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons;
 
 import com.github.arrivedbog593.ae2legacyaddons.definition.AE2LegacyAddonsCreativeTabs;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotItems;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotMenus;
@@ -61,6 +62,7 @@ public final class AE2LegacyAddons {
         }
 
         HardDrives.init(modEventBus);
+        AE2ThingsBlocks.init(modEventBus);
         AE2LegacyAddonsCreativeTabs.init(modEventBus);
     }
 

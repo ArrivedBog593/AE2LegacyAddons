@@ -19,6 +19,8 @@ stayed behind on older versions of Minecraft, rebuilt as a single add-on:
   machines. Needs ExtendedAE or AdvancedAE.
 * [Hard Drives](hard_drives.md): storage cells without a limit on the number of types they can hold, the counterpart of
   the *AE2 Things* and *AE2 MEGA Things* add-ons.
+* [AE2 Things Machines](ae2_things_machines.md): *AE2 Things*' Advanced Inscriber and Crystal Growth Chamber, and
+  their MEGA versions.
 * [Applied Mekanistics](appmek.md): *Mekanism*'s chemicals in the ME network, with their own storage cells and P2P
   tunnel. Needs Mekanism.
 * [Applied Soul](appsoul.md): *Industrial Foregoing Souls*' souls in the ME network, with their own storage cells, a

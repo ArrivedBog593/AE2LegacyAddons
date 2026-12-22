@@ -27,7 +27,7 @@ import java.util.function.Supplier;
  * The mod's creative tabs, one per part of it, side by side:
  * <ul>
  * <li>"MEGA Cells": MEGA's own content (item and fluid cells, crafting, interface...).</li>
- * <li>"AE2 Things": the Hard Drives (the counterpart of AE2 Things and AE2 MEGA Things).</li>
+ * <li>"AE2 Things": AE2 Things' machines and the Hard Drives (the counterpart of AE2 Things and AE2 MEGA Things).</li>
  * <li>One tab per integration with items (Applied Mekanistics for Mekanism, Applied Experienced...), only while the
  * mod it needs is installed: without it, its items are inert placeholders.</li>
  * <li>"MEGA Advanced Extended": the MEGA Extended and MEGA Advanced blocks, parts and upgrades together (ExtendedAE's
@@ -127,7 +127,12 @@ public final class AE2LegacyAddonsCreativeTabs {
     }
 
     private static void hardDrives(CreativeModeTab.ItemDisplayParameters params, CreativeModeTab.Output output) {
-        var items = new ArrayList<ItemLike>(HardDrives.getHousings());
+        var items = new ArrayList<ItemLike>();
+        for (var block : AE2ThingsBlocks.getBlocks()) {
+            items.add(block.item());
+        }
+        items.add(AE2ThingsBlocks.UNIVERSAL_PRESS);
+        items.addAll(HardDrives.getHousings());
         items.addAll(HardDrives.getDrives());
         accept(output, params, items);
     }

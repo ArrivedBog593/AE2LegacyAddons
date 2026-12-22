@@ -1,6 +1,7 @@
 package com.github.arrivedbog593.ae2legacyaddons.datagen;
 
 import appeng.core.definitions.BlockDefinition;
+import com.github.arrivedbog593.ae2legacyaddons.definition.AE2ThingsBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppBotBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.AppSoulBlocks;
 import com.github.arrivedbog593.ae2legacyaddons.definition.MEGABlocks;
@@ -29,11 +30,12 @@ public class MEGALootProvider extends LootTableProvider {
     }
 
     private static class BlockLoot extends BlockLootSubProvider {
-        // MEGA's blocks, Applied Soul's and Applied Botanics', which share the namespace.
+        // MEGA's blocks, Applied Soul's, Applied Botanics' and AE2 Things' machines, which share the namespace.
         private static List<BlockDefinition<?>> blocks() {
             var blocks = new ArrayList<>(MEGABlocks.getBlocks());
             blocks.addAll(AppSoulBlocks.getBlocks());
             blocks.addAll(AppBotBlocks.getBlocks());
+            blocks.addAll(AE2ThingsBlocks.getBlocks());
             return blocks;
         }
 
