@@ -82,6 +82,7 @@ public final class MEGABlocks {
                     .sound(SoundType.METAL),
             AEDecorativeBlock::new,
             (b, p) -> new AEBaseBlockItem(b, p.fireResistant()),
+            DummyIntegrationBlock::new,
             Addons.MEKANISM);
 
     public static final BlockDefinition<EnergyCellBlock> MEGA_ENERGY_CELL = block(
@@ -157,6 +158,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MEGAInterfaceBlock::new,
             AEBaseBlockItem::new,
+            DummyIntegrationBlock::new,
             Addons.EXTENDEDAE);
     public static final BlockDefinition<?> MEGA_OVERSIZE_INTERFACE = integrationBlock(
             "MEGA Oversize Interface",
@@ -164,6 +166,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MEGAInterfaceBlock::new,
             AEBaseBlockItem::new,
+            DummyIntegrationBlock::new,
             Addons.EXTENDEDAE);
     public static final BlockDefinition<?> MEGA_EXTENDED_PATTERN_PROVIDER = integrationBlock(
             "MEGA Extended Pattern Provider",
@@ -171,6 +174,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MEGAPatternProviderBlock::new,
             AEBaseBlockItem::new,
+            DummyIntegrationBlock.PatternProvider::new,
             Addons.EXTENDEDAE);
     public static final BlockDefinition<?> MEGA_EXTENDED_MOLECULAR_ASSEMBLER = integrationBlock(
             "MEGA Extended Molecular Assembler",
@@ -178,17 +182,19 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MEGAMolecularAssemblerBlock::new,
             AEBaseBlockItem::new,
+            DummyIntegrationBlock.MolecularAssembler::new,
             Addons.EXTENDEDAE);
 
-    // ExtendedAE 1.21.1's Extended Inscriber, which its 26.1 port dropped, and our MEGA one: inscribers of the same family
-    // as AE2 Things' Advanced Inscriber (see AE2ThingsBlocks), at AE2's speed; and ours, the MEGA Advanced Inscriber
-    // extended, at the Advanced one's.
+    // ExtendedAE 1.21.1's Extended Inscriber, which its 26.1 port dropped, and our MEGA one: inscribers of the same
+    // family as AE2 Things' Advanced Inscriber (see AE2ThingsBlocks), at AE2's speed; and ours, the MEGA Advanced
+    // Inscriber extended, at the Advanced one's.
     public static final BlockDefinition<?> EXTENDED_INSCRIBER = integrationBlock(
             "Extended Inscriber",
             "extended_inscriber",
             AEBaseBlock::metalProps,
             MultiInscriberBlock::new,
             AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.EXTENDED_INSCRIBER_JOBS),
+            DummyIntegrationBlock.Inscriber::new,
             Addons.EXTENDEDAE);
     public static final BlockDefinition<?> MEGA_EXTENDED_INSCRIBER = integrationBlock(
             "MEGA Extended Inscriber",
@@ -196,6 +202,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MultiInscriberBlock::new,
             AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS),
+            DummyIntegrationBlock.Inscriber::new,
             Addons.EXTENDEDAE);
     public static final BlockDefinition<?> MEGA_ADVANCED_EXTENDED_INSCRIBER = integrationBlock(
             "MEGA Advanced Extended Inscriber",
@@ -203,6 +210,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             MultiInscriberBlock::new,
             AE2ThingsBlocks.inscriberItem(AE2ThingsBlocks.MEGA_EXTENDED_INSCRIBER_JOBS),
+            DummyIntegrationBlock.Inscriber::new,
             Addons.EXTENDEDAE);
 
     // MEGA Advanced (with AdvancedAE): AdvancedAE's pattern provider block. Lambdas: a method reference would load
@@ -214,6 +222,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             p -> AdvancedAEIntegration.providerBlock(p),
             AEBaseBlockItem::new,
+            DummyIntegrationBlock.PatternProvider::new,
             Addons.ADVANCEDAE);
     @SuppressWarnings("Convert2MethodRef")
     public static final BlockDefinition<?> MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER = integrationBlock(
@@ -222,6 +231,7 @@ public final class MEGABlocks {
             AEBaseBlock::metalProps,
             p -> AdvancedAEIntegration.providerBlock(p),
             AEBaseBlockItem::new,
+            DummyIntegrationBlock.PatternProvider::new,
             Addons.ADVANCEDAE);
 
     public static final BlockDefinition<?> MEGA_EMC_INTERFACE = integration(
@@ -246,12 +256,14 @@ public final class MEGABlocks {
     }
 
     // props: the block's properties, kept by its placeholder too (the real block may add its own).
+    // placeholder: takes the block's place without the add-on, with the same block states.
     private static BlockDefinition<?> integrationBlock(
             String englishName,
             String id,
             Function<BlockBehaviour.Properties, BlockBehaviour.Properties> props,
             Function<BlockBehaviour.Properties, Block> blockFactory,
             BiFunction<Block, Item.Properties, BlockItem> itemFactory,
+            Function<BlockBehaviour.Properties, DummyIntegrationBlock> placeholder,
             Addons addon) {
         if (addon.isLoaded()) {
             return integration(block(englishName, id, p -> blockFactory.apply(props.apply(p)), itemFactory), addon);
@@ -261,7 +273,7 @@ public final class MEGABlocks {
                 block(
                         englishName,
                         id,
-                        p -> new DummyIntegrationBlock(props.apply(p)),
+                        p -> placeholder.apply(props.apply(p)),
                         (b, p) -> new DummyIntegrationBlock.Item(b, p, addon)),
                 addon);
     }
