@@ -160,6 +160,8 @@ jobs:
               {"slug": "soulplied-energistics", "projectID": 1143614, "type": "optionalDependency"},
               {"slug": "applied-flux", "projectID": 965012, "type": "optionalDependency"},
               {"slug": "applied-experienced", "projectID": 1157608, "type": "optionalDependency"},
+              {"slug": "ae2wtlib", "projectID": 304024, "type": "optionalDependency"},
+              {"slug": "jei", "projectID": 238222, "type": "optionalDependency"},
               {"slug": "applied-mekanistics", "projectID": 574300, "type": "incompatible"},
               {"slug": "modern-applied-mekanistics", "projectID": 1878001, "type": "incompatible"},
               {"slug": "applied-botanics-addon", "projectID": 610632, "type": "incompatible"}
