@@ -836,6 +836,7 @@ public class CrystalGrowthChamberBlockEntity extends AENetworkedPoweredBlockEnti
     @Override
     public void saveAdditional(ValueOutput data) {
         super.saveAdditional(data);
+        data.putInt("rows", rows.length);
         upgrades.writeToNBT(data, "upgrades");
         data.putIntArray("progress", progress.clone());
         data.putIntArray("renewProgress", renewProgress.clone());
@@ -856,6 +857,7 @@ public class CrystalGrowthChamberBlockEntity extends AENetworkedPoweredBlockEnti
     @Override
     public void loadTag(ValueInput data) {
         super.loadTag(data);
+        moveUpgradedCatalyst(data.getIntOr("rows", rows.length));
         upgrades.readFromNBT(data, "upgrades");
         data.getIntArray("progress").ifPresent(saved -> System.arraycopy(
                 saved, 0, progress, 0, Math.min(saved.length, progress.length)));
@@ -878,6 +880,17 @@ public class CrystalGrowthChamberBlockEntity extends AENetworkedPoweredBlockEnti
         } catch (IllegalArgumentException e) {
             redstoneMode = RedstoneMode.IGNORE;
         }
+    }
+
+    // The catalyst is saved after the rows. Upgraded from a chamber with fewer rows (MEGA Upgrade), it loads into the
+    // first slot of the first new row: move it to its own.
+    private void moveUpgradedCatalyst(int savedRows) {
+        if (savedRows <= 0 || savedRows >= rows.length) {
+            return;
+        }
+        var firstNewRow = rows[savedRows];
+        catalystInv.setItemDirect(0, firstNewRow.getStackInSlot(0));
+        firstNewRow.setItemDirect(0, ItemStack.EMPTY);
     }
 
     @Override
