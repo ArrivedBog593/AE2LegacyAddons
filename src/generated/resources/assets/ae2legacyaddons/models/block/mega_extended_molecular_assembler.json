@@ -1,7 +1,7 @@
 {
-  "parent": "ae2:block/molecular_assembler",
+  "parent": "ae2legacyaddons:block/molecular_assembler_outlined",
   "textures": {
-    "base": "ae2legacyaddons:block/mega_extended_molecular_assembler",
-    "particle": "ae2legacyaddons:block/mega_extended_molecular_assembler"
+    "base": "ae2legacyaddons:block/mega_molecular_assembler",
+    "inner": "ae2legacyaddons:block/mega_extended_molecular_assembler_inner"
   }
 }

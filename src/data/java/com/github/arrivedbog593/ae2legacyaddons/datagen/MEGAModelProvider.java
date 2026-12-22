@@ -159,7 +159,7 @@ public class MEGAModelProvider extends ModelProvider {
         patternProvider(MEGABlocks.MEGA_ADVANCED_PATTERN_PROVIDER.block());
         patternProvider(MEGABlocks.MEGA_EXTENDED_ADVANCED_PATTERN_PROVIDER.block());
         molecularAssembler(MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.block());
-        molecularAssembler(MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER.block());
+        extendedMolecularAssembler();
 
         itemModels.itemModelOutput.accept(
                 MEGAItems.CELL_DOCK.asItem(),
@@ -501,6 +501,23 @@ public class MEGAModelProvider extends ModelProvider {
     private void molecularAssembler(Block block) {
         var model = ModelLocationUtils.getModelLocation(block);
         rawModel(model, "ae2:block/molecular_assembler", Map.of("base", model, "particle", model));
+        molecularAssembler(block, model);
+    }
+
+    // The MEGA one with a purple outline inside its frame. AE2's model draws that outline with the pixels of the outer
+    // white edge, so ours (written by hand) is AE2's with a texture of its own for the frame's inner faces.
+    private void extendedMolecularAssembler() {
+        var block = MEGABlocks.MEGA_EXTENDED_MOLECULAR_ASSEMBLER.block();
+        var model = ModelLocationUtils.getModelLocation(block);
+        var base = ModelLocationUtils.getModelLocation(MEGABlocks.MEGA_MOLECULAR_ASSEMBLER.block());
+        rawModel(
+                model,
+                "ae2legacyaddons:block/molecular_assembler_outlined",
+                Map.of("base", base, "inner", model.withSuffix("_inner")));
+        molecularAssembler(block, model);
+    }
+
+    private void molecularAssembler(Block block, Identifier model) {
         blockModels.registerSimpleItemModel(block, model);
 
         blockModels.blockStateOutput.accept(MultiPartGenerator.multiPart(block)
