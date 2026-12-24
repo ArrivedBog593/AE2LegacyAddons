@@ -112,6 +112,24 @@ network, and whatever it gives out comes from there. Mana Spreaders fill it and 
 items thrown into it are infused with the network's mana, and the catalysts under it work as under any Mana Pool. Its
 Wand of the Forest switch between charging and draining mana items works too. It takes a channel.
 
+## Corporea
+
+A **Corporea Spark** on top of an <ItemLink id="ae2:interface" /> puts the ME network's items within reach of the
+Corporea network: a Corporea Index counts them and takes them out as it does with those of a chest. Leave the
+interface's configuration slots empty: with something set in them, it only offers the items it holds itself.
+
+A Corporea network needs one **Master Corporea Spark**, which never sees the block it sits on. Put it on a block with
+nothing to offer, such as a Corporea Block, and a plain Corporea Spark on the interface.
+
+To request items, stand next to a Corporea Index and write in the chat how many and which, such as `20 gold ingot`:
+
+* In a single-player world, names are in the language of your game. On a dedicated server they are always in English,
+  whatever your language is.
+* Words for amounts, such as `stack of` or `all`, are always in English. `count gold ingot` only counts, and `20 this`
+  asks for the item in your hand.
+* With no names at all: open an inventory, point at an item and press **C**. It asks for one; with **Ctrl** for half a
+  stack, with **Shift** for a whole one. The key can be changed in the controls.
+
 ## Botania's crafting with pattern providers
 
 A <ItemLink id="ae2:pattern_provider" /> touching one of these blocks on a face, not diagonally, crafts with them, and

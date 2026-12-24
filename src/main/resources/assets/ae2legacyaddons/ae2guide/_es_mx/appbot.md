@@ -114,6 +114,25 @@ ella, los objetos que se le tiran se infunden con el maná de la red, y los cata
 bajo cualquier Mana Pool. También funciona su cambio entre cargar y vaciar objetos de maná con la Wand of the Forest.
 Ocupa un canal.
 
+## Corporea
+
+Una **Corporea Spark** encima de una <ItemLink id="ae2:interface" /> pone los objetos de la red ME al alcance de la red
+de Corporea: un Corporea Index los cuenta y los saca como hace con los de un cofre. Deja vacías las ranuras de
+configuración de la interfaz: si tienen algo, solo ofrece los objetos que guarda ella misma.
+
+Una red de Corporea necesita una **Master Corporea Spark**, que nunca ve el bloque sobre el que está. Ponla en un bloque
+que no tenga nada que ofrecer, como un Corporea Block, y una Corporea Spark normal en la interfaz.
+
+Para pedir objetos, ponte junto a un Corporea Index y escribe en el chat cuántos y cuáles, por ejemplo
+`20 lingote de oro`:
+
+* En un mundo de un jugador, los nombres van en el idioma de tu juego, con sus acentos. En un servidor dedicado van
+  siempre en inglés (`20 gold ingot`), sea cual sea tu idioma.
+* Las palabras de cantidad, como `stack of` o `all`, van siempre en inglés. `count lingote de oro` solo cuenta, y
+  `20 this` pide el objeto que tengas en la mano.
+* Sin escribir nombres: abre un inventario, apunta a un objeto y pulsa **C**. Pide uno; con **Ctrl**, medio stack, y con
+  **Shift**, uno entero. La tecla se puede cambiar en los controles.
+
 ## Crafteos de Botania con proveedores de patrones
 
 Un <ItemLink id="ae2:pattern_provider" /> que toque uno de estos bloques por una cara, no en diagonal, craftea con

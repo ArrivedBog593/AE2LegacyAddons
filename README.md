@@ -54,7 +54,7 @@ Mekanism's **chemicals** in the ME network: buses, interfaces, pattern providers
 
 ### Applied Botanics
 
-Botania's **mana** in the ME network: storage cells from 1k to 256M, portable cells, a P2P tunnel and the **Fluix Mana Pool**, whose mana is the network's. New here: pattern providers craft with Mana Pools, the Runic Altar and the Terrestrial Agglomeration Plate and get the results back, and JEI encodes the mana into the pattern.
+Botania's **mana** in the ME network: storage cells from 1k to 256M, portable cells, a P2P tunnel and the **Fluix Mana Pool**, whose mana is the network's. A Corporea Spark on an ME Interface lets Corporea request the network's items. New here: pattern providers craft with Mana Pools, the Runic Altar and the Terrestrial Agglomeration Plate and get the results back, and JEI encodes the mana into the pattern.
 
 ### Applied Soul
 
@@ -89,10 +89,6 @@ Every one of these is optional. The versions are the ones the mod is developed a
 - **Not compatible with other ports of Applied Mekanistics (`appmek`) or Applied Botanics (`appbot`)**: this mod already includes them, and the game refuses to start with both
 - **Worlds** made with the original add-ons, or with MEGA Cells on its own, are not converted: everything here has new IDs
 - Ars Énergistique and AppliedE have no version for Minecraft 26.1.2 yet, so MEGA's cells for them are not available
-
-### Known issues
-
-- **Corporea does not work with the ME network**. Botania Revived 3.0.9's Corporea finds no items even in a plain chest, so requests come back empty with or without this mod
 
 ## Languages
 
